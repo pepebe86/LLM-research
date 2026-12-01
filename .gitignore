@@ -1,0 +1,35 @@
+# Build & OS artifacts
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+dist/
+
+# Interne Arbeitsdokumente & Archiv
+docs/archive/
+README_GITHUB.md
+HARDWARE_ENTSCHEIDUNG_UND_INFRASTRUKTUR.md
+KEY_FINDINGS_LLM_EVALUATION.md
+LLM_REZENSIONEN_INDEX.md
+LOKALE_OMLX_BENCHMARKS.md
+MODEL_EVAL_TESTCASES.md
+NOTEBOOKLM_GESAMTDOKUMENTATION.md
+OMLX_BENCHMARK_SYNTHESE_UND_MARKTUEBERSICHT.md
+RESEARCH_KONSOLIDIERUNG.md
+RESEARCH_SUMMARY.md
+SETUP_UND_MIGRATIONSPLAN.md
+TOP_20_LLM_HERMES_MAC.md
+ZIELARCHITEKTUR_UND_FINALE_ENTSCHEIDUNG.md
+reviews/
+*.ps1
+
+# Legacy-Prototypen im webapp/-Ordner (produktiv ist webapp/site/)
+webapp/bbench.html
+webapp/bbench_data.js
+webapp/bbench_standalone.html
+webapp/build_data.py
+webapp/build_data_v3.py
+webapp/glass.html
+webapp/glass_standalone.html
+webapp/index.html
+webapp/v2.html

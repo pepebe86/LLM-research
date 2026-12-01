@@ -1,0 +1,2016 @@
+{
+  "model": "claude-haiku-5.5 (Kiro)",
+  "benchmark": "ARC_CHALLENGE",
+  "sample_size": 200,
+  "dataset_total": 1172,
+  "accuracy": 96.0,
+  "correct": 192,
+  "total": 200,
+  "sum_e2e_s": 357.15,
+  "wall_s": 186.65,
+  "total_credits": 0.3995,
+  "updated_at": "2026-11-27T19:35:43.075596+00:00",
+  "offline_no_tools": true,
+  "results": [
+    {
+      "pos": 0,
+      "id": "Mercury_7043820",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.212,
+      "credits": 0.001750849751243782,
+      "raw_content": "B"
+    },
+    {
+      "pos": 1,
+      "id": "MCAS_2003_5_33",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.139,
+      "credits": 0.0017854766169154224,
+      "raw_content": "C"
+    },
+    {
+      "pos": 2,
+      "id": "Mercury_7219678",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.134,
+      "credits": 0.0018651184079602008,
+      "raw_content": "A"
+    },
+    {
+      "pos": 3,
+      "id": "AKDE&ED_2008_8_48",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.168,
+      "credits": 0.0017727800995024888,
+      "raw_content": "A"
+    },
+    {
+      "pos": 4,
+      "id": "Mercury_7210455",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.112,
+      "credits": 0.0017785512437810949,
+      "raw_content": "C"
+    },
+    {
+      "pos": 5,
+      "id": "Mercury_407517",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.054,
+      "credits": 0.001755466666666667,
+      "raw_content": "C"
+    },
+    {
+      "pos": 6,
+      "id": "TIMSS_2007_8_pg109",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.04,
+      "credits": 0.001760083582089552,
+      "raw_content": "C"
+    },
+    {
+      "pos": 7,
+      "id": "Mercury_SC_400134",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 4.69,
+      "credits": 0.003242113432835822,
+      "raw_content": "D"
+    },
+    {
+      "pos": 8,
+      "id": "Mercury_402501",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.158,
+      "credits": 0.0017866308457711436,
+      "raw_content": "B"
+    },
+    {
+      "pos": 9,
+      "id": "Mercury_400084",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 4.223,
+      "credits": 0.0030770587064676623,
+      "raw_content": "D"
+    },
+    {
+      "pos": 10,
+      "id": "Mercury_406777",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.145,
+      "credits": 0.0017820139303482588,
+      "raw_content": "A"
+    },
+    {
+      "pos": 11,
+      "id": "Mercury_SC_416529",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.251,
+      "credits": 0.001755466666666667,
+      "raw_content": "B"
+    },
+    {
+      "pos": 12,
+      "id": "Mercury_SC_413549",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.167,
+      "credits": 0.001797018905472638,
+      "raw_content": "B"
+    },
+    {
+      "pos": 13,
+      "id": "Mercury_SC_400162",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 3.387,
+      "credits": 0.0026292179104477607,
+      "raw_content": "D"
+    },
+    {
+      "pos": 14,
+      "id": "Mercury_7056823",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.049,
+      "credits": 0.0017450786069651758,
+      "raw_content": "B"
+    },
+    {
+      "pos": 15,
+      "id": "NAEP_2000_8_S11+10",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.962,
+      "credits": 0.0024399243781094517,
+      "raw_content": "A"
+    },
+    {
+      "pos": 16,
+      "id": "Mercury_7235638",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "e2e_s": 1.047,
+      "credits": 0.0018050985074626869,
+      "raw_content": "B"
+    },
+    {
+      "pos": 17,
+      "id": "Mercury_SC_LBS10662",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 0.979,
+      "credits": 0.0017577751243781094,
+      "raw_content": "C"
+    },
+    {
+      "pos": 18,
+      "id": "Mercury_175053",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 4.006,
+      "credits": 0.0034902726368159203,
+      "raw_content": "D"
+    },
+    {
+      "pos": 19,
+      "id": "TIMSS_2003_8_pg87",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 2.658,
+      "credits": 0.00222292935323383,
+      "raw_content": "B"
+    },
+    {
+      "pos": 20,
+      "id": "Mercury_SC_400052",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 0.972,
+      "credits": 0.0017404616915422876,
+      "raw_content": "B"
+    },
+    {
+      "pos": 21,
+      "id": "Mercury_7236740",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 2.737,
+      "credits": 0.002187148258706468,
+      "raw_content": "B"
+    },
+    {
+      "pos": 22,
+      "id": "VASoL_2009_3_23",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.128,
+      "credits": 0.00178316815920398,
+      "raw_content": "D"
+    },
+    {
+      "pos": 23,
+      "id": "Mercury_SC_407400",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.013,
+      "credits": 0.0017854766169154224,
+      "raw_content": "C"
+    },
+    {
+      "pos": 24,
+      "id": "Mercury_7068583",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.108,
+      "credits": 0.0017393074626865664,
+      "raw_content": "B"
+    },
+    {
+      "pos": 25,
+      "id": "Mercury_7139650",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "e2e_s": 1.012,
+      "credits": 0.0017912477611940288,
+      "raw_content": "B"
+    },
+    {
+      "pos": 26,
+      "id": "Mercury_SC_400985",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.03,
+      "credits": 0.0017912477611940288,
+      "raw_content": "C"
+    },
+    {
+      "pos": 27,
+      "id": "MCAS_2006_8_24",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 3.949,
+      "credits": 0.0029350885572139306,
+      "raw_content": "A"
+    },
+    {
+      "pos": 28,
+      "id": "Mercury_SC_405710",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.037,
+      "credits": 0.0017623920398009943,
+      "raw_content": "D"
+    },
+    {
+      "pos": 29,
+      "id": "ACTAAP_2014_7_5",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.212,
+      "credits": 0.001760083582089552,
+      "raw_content": "D"
+    },
+    {
+      "pos": 30,
+      "id": "Mercury_SC_412374",
+      "gold": "C",
+      "pred": "A",
+      "correct": false,
+      "e2e_s": 5.074,
+      "credits": 0.003923108457711442,
+      "raw_content": "A"
+    },
+    {
+      "pos": 31,
+      "id": "Mercury_SC_402985",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.043,
+      "credits": 0.0017577751243781094,
+      "raw_content": "B"
+    },
+    {
+      "pos": 32,
+      "id": "CSZ_2005_5_CSZ10021",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.062,
+      "credits": 0.0017981731343283591,
+      "raw_content": "B"
+    },
+    {
+      "pos": 33,
+      "id": "AKDE&ED_2008_4_35",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.602,
+      "credits": 0.0022298547263681573,
+      "raw_content": "D"
+    },
+    {
+      "pos": 34,
+      "id": "Mercury_7082758",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.123,
+      "credits": 0.0017496955223880609,
+      "raw_content": "B"
+    },
+    {
+      "pos": 35,
+      "id": "Mercury_7057103",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.097,
+      "credits": 0.0018039442786069657,
+      "raw_content": "C"
+    },
+    {
+      "pos": 36,
+      "id": "MCAS_2006_9_43",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.331,
+      "credits": 0.002071725373134328,
+      "raw_content": "C"
+    },
+    {
+      "pos": 37,
+      "id": "Mercury_7263183",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.076,
+      "credits": 0.0017566208955223882,
+      "raw_content": "B"
+    },
+    {
+      "pos": 38,
+      "id": "Mercury_184730",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 2.956,
+      "credits": 0.00218253134328358,
+      "raw_content": "B"
+    },
+    {
+      "pos": 39,
+      "id": "Mercury_7041423",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.12,
+      "credits": 0.0017681631840796006,
+      "raw_content": "A"
+    },
+    {
+      "pos": 40,
+      "id": "Mercury_SC_415073",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.041,
+      "credits": 0.0017335363184079603,
+      "raw_content": "A"
+    },
+    {
+      "pos": 41,
+      "id": "TIMSS_2003_4_pg7",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.072,
+      "credits": 0.0017450786069651758,
+      "raw_content": "D"
+    },
+    {
+      "pos": 42,
+      "id": "Mercury_7212888",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "e2e_s": 1.066,
+      "credits": 0.0018120238805970144,
+      "raw_content": "B"
+    },
+    {
+      "pos": 43,
+      "id": "Mercury_SC_408367",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.086,
+      "credits": 0.0017785512437810949,
+      "raw_content": "B"
+    },
+    {
+      "pos": 44,
+      "id": "Mercury_412673",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.018,
+      "credits": 0.001750849751243782,
+      "raw_content": "B"
+    },
+    {
+      "pos": 45,
+      "id": "Mercury_7172708",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 4.303,
+      "credits": 0.002890073631840796,
+      "raw_content": "B"
+    },
+    {
+      "pos": 46,
+      "id": "AKDE&ED_2012_8_6",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.318,
+      "credits": 0.0017635462686567155,
+      "raw_content": "A"
+    },
+    {
+      "pos": 47,
+      "id": "MCAS_2014_8_20",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.031,
+      "credits": 0.0018535761194029851,
+      "raw_content": "A"
+    },
+    {
+      "pos": 48,
+      "id": "Mercury_402539",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.091,
+      "credits": 0.001851267661691543,
+      "raw_content": "B"
+    },
+    {
+      "pos": 49,
+      "id": "VASoL_2007_5_21",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.019,
+      "credits": 0.001736999004975124,
+      "raw_content": "C"
+    },
+    {
+      "pos": 50,
+      "id": "Mercury_7212818",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 4.0,
+      "credits": 0.002706551243781093,
+      "raw_content": "B"
+    },
+    {
+      "pos": 51,
+      "id": "Mercury_7271758",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 4.527,
+      "credits": 0.0028704517412935313,
+      "raw_content": "B"
+    },
+    {
+      "pos": 52,
+      "id": "Mercury_SC_402616",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.173,
+      "credits": 0.001752003980099503,
+      "raw_content": "D"
+    },
+    {
+      "pos": 53,
+      "id": "Mercury_SC_407613",
+      "gold": "C",
+      "pred": "B",
+      "correct": false,
+      "e2e_s": 4.026,
+      "credits": 0.0031301532338308454,
+      "raw_content": "B"
+    },
+    {
+      "pos": 54,
+      "id": "Mercury_401763",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.026,
+      "credits": 0.001797018905472638,
+      "raw_content": "B"
+    },
+    {
+      "pos": 55,
+      "id": "MEA_2010_8_15",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.085,
+      "credits": 0.00177393432835821,
+      "raw_content": "A"
+    },
+    {
+      "pos": 56,
+      "id": "Mercury_SC_407247",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.554,
+      "credits": 0.00229795422885572,
+      "raw_content": "C"
+    },
+    {
+      "pos": 57,
+      "id": "Mercury_7267523",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.056,
+      "credits": 0.0017543124378109458,
+      "raw_content": "B"
+    },
+    {
+      "pos": 58,
+      "id": "NYSEDREGENTS_2008_8_32",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.113,
+      "credits": 0.002557655721393034,
+      "raw_content": "1"
+    },
+    {
+      "pos": 59,
+      "id": "Mercury_SC_408366",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.056,
+      "credits": 0.0017543124378109458,
+      "raw_content": "B"
+    },
+    {
+      "pos": 60,
+      "id": "Mercury_412463",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.044,
+      "credits": 0.001752003980099503,
+      "raw_content": "D"
+    },
+    {
+      "pos": 61,
+      "id": "LEAP__7_10351",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.018,
+      "credits": 0.001875506467661692,
+      "raw_content": "C"
+    },
+    {
+      "pos": 62,
+      "id": "Mercury_7268118",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.072,
+      "credits": 0.0018177950248756231,
+      "raw_content": "C"
+    },
+    {
+      "pos": 63,
+      "id": "Mercury_SC_409241",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.687,
+      "credits": 0.002194073631840796,
+      "raw_content": "C"
+    },
+    {
+      "pos": 64,
+      "id": "Mercury_191625",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.69,
+      "credits": 0.0021848398009950225,
+      "raw_content": "D"
+    },
+    {
+      "pos": 65,
+      "id": "Mercury_417465",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.817,
+      "credits": 0.0022171582089552206,
+      "raw_content": "C"
+    },
+    {
+      "pos": 66,
+      "id": "Mercury_7223493",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.058,
+      "credits": 0.0018224119402985085,
+      "raw_content": "A"
+    },
+    {
+      "pos": 67,
+      "id": "NCEOGA_2013_8_26",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.154,
+      "credits": 0.0017981731343283591,
+      "raw_content": "D"
+    },
+    {
+      "pos": 68,
+      "id": "MCAS_2005_8_7",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.067,
+      "credits": 0.001802790049751244,
+      "raw_content": "C"
+    },
+    {
+      "pos": 69,
+      "id": "Mercury_7064575",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 0.993,
+      "credits": 0.0017727800995024888,
+      "raw_content": "B"
+    },
+    {
+      "pos": 70,
+      "id": "Mercury_SC_406836",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.086,
+      "credits": 0.0018235661691542297,
+      "raw_content": "C"
+    },
+    {
+      "pos": 71,
+      "id": "Mercury_407125",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.673,
+      "credits": 0.002256401990049752,
+      "raw_content": "C"
+    },
+    {
+      "pos": 72,
+      "id": "Mercury_SC_401656",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.041,
+      "credits": 0.0017785512437810949,
+      "raw_content": "A"
+    },
+    {
+      "pos": 73,
+      "id": "Mercury_416646",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 3.934,
+      "credits": 0.00271924776119403,
+      "raw_content": "B"
+    },
+    {
+      "pos": 74,
+      "id": "NYSEDREGENTS_2008_8_30",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.049,
+      "credits": 0.001792401990049753,
+      "raw_content": "2"
+    },
+    {
+      "pos": 75,
+      "id": "MEAP_2005_8_13",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.047,
+      "credits": 0.0018085611940298503,
+      "raw_content": "D"
+    },
+    {
+      "pos": 76,
+      "id": "Mercury_7159303",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.695,
+      "credits": 0.0021548298507462703,
+      "raw_content": "A"
+    },
+    {
+      "pos": 77,
+      "id": "Mercury_SC_401360",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.018,
+      "credits": 0.0017300736318407964,
+      "raw_content": "A"
+    },
+    {
+      "pos": 78,
+      "id": "Mercury_411224",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 2.404,
+      "credits": 0.002232163184079603,
+      "raw_content": "B"
+    },
+    {
+      "pos": 79,
+      "id": "Mercury_416671",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.079,
+      "credits": 0.0018004815920398018,
+      "raw_content": "D"
+    },
+    {
+      "pos": 80,
+      "id": "Mercury_7017710",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.09,
+      "credits": 0.0017612378109452733,
+      "raw_content": "C"
+    },
+    {
+      "pos": 81,
+      "id": "Mercury_402364",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.521,
+      "credits": 0.0021929194029850743,
+      "raw_content": "D"
+    },
+    {
+      "pos": 82,
+      "id": "Mercury_7210210",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.722,
+      "credits": 0.0017439243781094515,
+      "raw_content": "C"
+    },
+    {
+      "pos": 83,
+      "id": "NYSEDREGENTS_2008_4_26",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.111,
+      "credits": 0.001801635820895523,
+      "raw_content": "C"
+    },
+    {
+      "pos": 84,
+      "id": "MCAS_2005_9_21",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 2.231,
+      "credits": 0.001936680597014924,
+      "raw_content": "B"
+    },
+    {
+      "pos": 85,
+      "id": "MCAS_2009_8_12",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.122,
+      "credits": 0.0017658547263681582,
+      "raw_content": "A"
+    },
+    {
+      "pos": 86,
+      "id": "Mercury_7017938",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.073,
+      "credits": 0.0017854766169154224,
+      "raw_content": "B"
+    },
+    {
+      "pos": 87,
+      "id": "Mercury_7069020",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.074,
+      "credits": 0.0017404616915422876,
+      "raw_content": "A"
+    },
+    {
+      "pos": 88,
+      "id": "Mercury_402341",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 4.181,
+      "credits": 0.002780421890547262,
+      "raw_content": "D"
+    },
+    {
+      "pos": 89,
+      "id": "Mercury_7130655",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.029,
+      "credits": 0.0018731980099502496,
+      "raw_content": "D"
+    },
+    {
+      "pos": 90,
+      "id": "Mercury_188335",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.086,
+      "credits": 0.001760083582089552,
+      "raw_content": "B"
+    },
+    {
+      "pos": 91,
+      "id": "MCAS_2012_5_23614",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.106,
+      "credits": 0.001788939303482586,
+      "raw_content": "C"
+    },
+    {
+      "pos": 92,
+      "id": "Mercury_188528",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.008,
+      "credits": 0.001746232835820897,
+      "raw_content": "D"
+    },
+    {
+      "pos": 93,
+      "id": "Mercury_409647",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.882,
+      "credits": 0.00239490945273632,
+      "raw_content": "D"
+    },
+    {
+      "pos": 94,
+      "id": "Mercury_7211680",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.374,
+      "credits": 0.002200999004975123,
+      "raw_content": "C"
+    },
+    {
+      "pos": 95,
+      "id": "NYSEDREGENTS_2015_4_29",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.036,
+      "credits": 0.001736999004975124,
+      "raw_content": "A"
+    },
+    {
+      "pos": 96,
+      "id": "NYSEDREGENTS_2008_8_27",
+      "gold": "3",
+      "pred": "3",
+      "correct": true,
+      "e2e_s": 3.558,
+      "credits": 0.0025922825870646747,
+      "raw_content": "3"
+    },
+    {
+      "pos": 97,
+      "id": "Mercury_404638",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.25,
+      "credits": 0.0019666905472636824,
+      "raw_content": "D"
+    },
+    {
+      "pos": 98,
+      "id": "NCEOGA_2013_5_20",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.049,
+      "credits": 0.0017381532338308452,
+      "raw_content": "B"
+    },
+    {
+      "pos": 99,
+      "id": "Mercury_7111178",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.413,
+      "credits": 0.0019147502487562205,
+      "raw_content": "C"
+    },
+    {
+      "pos": 100,
+      "id": "Mercury_401684",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.025,
+      "credits": 0.0017473870646766182,
+      "raw_content": "B"
+    },
+    {
+      "pos": 101,
+      "id": "Mercury_7270358",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.092,
+      "credits": 0.001835108457711442,
+      "raw_content": "D"
+    },
+    {
+      "pos": 102,
+      "id": "Mercury_SC_408251",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.001,
+      "credits": 0.001838571144278606,
+      "raw_content": "A"
+    },
+    {
+      "pos": 103,
+      "id": "Mercury_403907",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.034,
+      "credits": 0.001779705472636816,
+      "raw_content": "C"
+    },
+    {
+      "pos": 104,
+      "id": "Mercury_7213413",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.624,
+      "credits": 0.002113277611940299,
+      "raw_content": "D"
+    },
+    {
+      "pos": 105,
+      "id": "MCAS_2002_8_11",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.497,
+      "credits": 0.002108660696517411,
+      "raw_content": "C"
+    },
+    {
+      "pos": 106,
+      "id": "Mercury_SC_415473",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.476,
+      "credits": 0.00202324776119403,
+      "raw_content": "C"
+    },
+    {
+      "pos": 107,
+      "id": "Mercury_SC_401265",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.108,
+      "credits": 0.00178316815920398,
+      "raw_content": "D"
+    },
+    {
+      "pos": 108,
+      "id": "Mercury_405804",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.079,
+      "credits": 0.0017196855721393022,
+      "raw_content": "D"
+    },
+    {
+      "pos": 109,
+      "id": "Mercury_7098473",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 0.985,
+      "credits": 0.001755466666666667,
+      "raw_content": "B"
+    },
+    {
+      "pos": 110,
+      "id": "Mercury_SC_415476",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.065,
+      "credits": 0.001764700497512437,
+      "raw_content": "B"
+    },
+    {
+      "pos": 111,
+      "id": "Mercury_405464",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.123,
+      "credits": 0.0018131781094527352,
+      "raw_content": "A"
+    },
+    {
+      "pos": 112,
+      "id": "MCAS_2014_5_7",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.103,
+      "credits": 0.0018489592039801,
+      "raw_content": "C"
+    },
+    {
+      "pos": 113,
+      "id": "MDSA_2013_8_32",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.12,
+      "credits": 0.00178316815920398,
+      "raw_content": "D"
+    },
+    {
+      "pos": 114,
+      "id": "Mercury_7210508",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.394,
+      "credits": 0.001816640796019902,
+      "raw_content": "C"
+    },
+    {
+      "pos": 115,
+      "id": "Mercury_7133945",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.186,
+      "credits": 0.0017635462686567155,
+      "raw_content": "B"
+    },
+    {
+      "pos": 116,
+      "id": "Mercury_7263638",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.084,
+      "credits": 0.001788939303482586,
+      "raw_content": "B"
+    },
+    {
+      "pos": 117,
+      "id": "Mercury_SC_415407",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.151,
+      "credits": 0.0017866308457711436,
+      "raw_content": "A"
+    },
+    {
+      "pos": 118,
+      "id": "Mercury_7107328",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.077,
+      "credits": 0.0017577751243781094,
+      "raw_content": "B"
+    },
+    {
+      "pos": 119,
+      "id": "Mercury_7221620",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 3.27,
+      "credits": 0.002287566169154229,
+      "raw_content": "A"
+    },
+    {
+      "pos": 120,
+      "id": "Mercury_177748",
+      "gold": "D",
+      "pred": "B",
+      "correct": false,
+      "e2e_s": 1.108,
+      "credits": 0.0017843223880597012,
+      "raw_content": "B"
+    },
+    {
+      "pos": 121,
+      "id": "MCAS_2005_8_12",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.065,
+      "credits": 0.0017935562189054742,
+      "raw_content": "C"
+    },
+    {
+      "pos": 122,
+      "id": "Mercury_7159023",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.112,
+      "credits": 0.001876660696517413,
+      "raw_content": "C"
+    },
+    {
+      "pos": 123,
+      "id": "Mercury_SC_409171",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.086,
+      "credits": 0.001816640796019902,
+      "raw_content": "B"
+    },
+    {
+      "pos": 124,
+      "id": "MSA_2012_5_2",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.026,
+      "credits": 0.0017670089552238794,
+      "raw_content": "A"
+    },
+    {
+      "pos": 125,
+      "id": "Mercury_7172270",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.449,
+      "credits": 0.0018304915422885572,
+      "raw_content": "A"
+    },
+    {
+      "pos": 126,
+      "id": "MCAS_2004_9_15-v1",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.034,
+      "credits": 0.0018547303482587063,
+      "raw_content": "B"
+    },
+    {
+      "pos": 127,
+      "id": "MCAS_2005_5_34",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.039,
+      "credits": 0.0017785512437810949,
+      "raw_content": "B"
+    },
+    {
+      "pos": 128,
+      "id": "Mercury_7187373",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.844,
+      "credits": 0.0021571383084577097,
+      "raw_content": "D"
+    },
+    {
+      "pos": 129,
+      "id": "Mercury_7082443",
+      "gold": "B",
+      "pred": "D",
+      "correct": false,
+      "e2e_s": 4.386,
+      "credits": 0.005060023880597014,
+      "raw_content": "D"
+    },
+    {
+      "pos": 130,
+      "id": "Mercury_7136063",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.191,
+      "credits": 0.0018177950248756231,
+      "raw_content": "B"
+    },
+    {
+      "pos": 131,
+      "id": "Mercury_415086",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.026,
+      "credits": 0.001940143283582088,
+      "raw_content": "D"
+    },
+    {
+      "pos": 132,
+      "id": "LEAP_2002_4_10247",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.105,
+      "credits": 0.0018039442786069657,
+      "raw_content": "B"
+    },
+    {
+      "pos": 133,
+      "id": "AIMS_2009_8_14",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 3.772,
+      "credits": 0.0026246009950248754,
+      "raw_content": "A"
+    },
+    {
+      "pos": 134,
+      "id": "Mercury_7129640",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.047,
+      "credits": 0.001802790049751244,
+      "raw_content": "B"
+    },
+    {
+      "pos": 135,
+      "id": "Mercury_405947",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.051,
+      "credits": 0.0017981731343283591,
+      "raw_content": "C"
+    },
+    {
+      "pos": 136,
+      "id": "LEAP_2007_4_10280",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.127,
+      "credits": 0.0017947104477611957,
+      "raw_content": "A"
+    },
+    {
+      "pos": 137,
+      "id": "Mercury_7198468",
+      "gold": "A",
+      "pred": "B",
+      "correct": false,
+      "e2e_s": 1.165,
+      "credits": 0.0018605014925373129,
+      "raw_content": "B"
+    },
+    {
+      "pos": 138,
+      "id": "TIMSS_2007_4_pg19",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.016,
+      "credits": 0.0017773970149253737,
+      "raw_content": "A"
+    },
+    {
+      "pos": 139,
+      "id": "Mercury_7218015",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.188,
+      "credits": 0.0017981731343283591,
+      "raw_content": "D"
+    },
+    {
+      "pos": 140,
+      "id": "Mercury_180828",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.665,
+      "credits": 0.0022921830845771137,
+      "raw_content": "C"
+    },
+    {
+      "pos": 141,
+      "id": "CSZ30169",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.081,
+      "credits": 0.0017681631840796006,
+      "raw_content": "A"
+    },
+    {
+      "pos": 142,
+      "id": "Mercury_7154315",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.929,
+      "credits": 0.0023648995024875613,
+      "raw_content": "A"
+    },
+    {
+      "pos": 143,
+      "id": "Mercury_417150",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.036,
+      "credits": 0.0017947104477611957,
+      "raw_content": "B"
+    },
+    {
+      "pos": 144,
+      "id": "Mercury_7164623",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.052,
+      "credits": 0.0017808597014925375,
+      "raw_content": "C"
+    },
+    {
+      "pos": 145,
+      "id": "Mercury_SC_402171",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.869,
+      "credits": 0.00222292935323383,
+      "raw_content": "D"
+    },
+    {
+      "pos": 146,
+      "id": "NYSEDREGENTS_2008_4_11",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.032,
+      "credits": 0.0017300736318407964,
+      "raw_content": "C"
+    },
+    {
+      "pos": 147,
+      "id": "Mercury_7033845",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.049,
+      "credits": 0.0018039442786069657,
+      "raw_content": "B"
+    },
+    {
+      "pos": 148,
+      "id": "MCAS_2000_8_22",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.02,
+      "credits": 0.0019516855721393033,
+      "raw_content": "D"
+    },
+    {
+      "pos": 149,
+      "id": "MEAP_2005_5_15",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 3.578,
+      "credits": 0.0025195661691542297,
+      "raw_content": "B"
+    },
+    {
+      "pos": 150,
+      "id": "MDSA_2009_4_34",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.097,
+      "credits": 0.0019955462686567166,
+      "raw_content": "B"
+    },
+    {
+      "pos": 151,
+      "id": "MCAS_2005_9_17",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.372,
+      "credits": 0.001802790049751244,
+      "raw_content": "C"
+    },
+    {
+      "pos": 152,
+      "id": "Mercury_7283430",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 2.284,
+      "credits": 0.002160600995024873,
+      "raw_content": "B"
+    },
+    {
+      "pos": 153,
+      "id": "NYSEDREGENTS_2012_4_9",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.282,
+      "credits": 0.001996700497512438,
+      "raw_content": "A"
+    },
+    {
+      "pos": 154,
+      "id": "Mercury_400500",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.07,
+      "credits": 0.001764700497512437,
+      "raw_content": "C"
+    },
+    {
+      "pos": 155,
+      "id": "LEAP__7_10339",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.587,
+      "credits": 0.0022148497512437812,
+      "raw_content": "A"
+    },
+    {
+      "pos": 156,
+      "id": "Mercury_7174213",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.599,
+      "credits": 0.0023083422885572143,
+      "raw_content": "D"
+    },
+    {
+      "pos": 157,
+      "id": "Mercury_7068635",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.64,
+      "credits": 0.002104043781094526,
+      "raw_content": "C"
+    },
+    {
+      "pos": 158,
+      "id": "Mercury_7132405",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.086,
+      "credits": 0.0017681631840796006,
+      "raw_content": "D"
+    },
+    {
+      "pos": 159,
+      "id": "Mercury_7212993",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.069,
+      "credits": 0.001755466666666667,
+      "raw_content": "C"
+    },
+    {
+      "pos": 160,
+      "id": "TIMSS_1995_8_J1",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.032,
+      "credits": 0.0018489592039801,
+      "raw_content": "C"
+    },
+    {
+      "pos": 161,
+      "id": "Mercury_7201740",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.892,
+      "credits": 0.002282949253731341,
+      "raw_content": "A"
+    },
+    {
+      "pos": 162,
+      "id": "Mercury_SC_408321",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.078,
+      "credits": 0.001807406965174129,
+      "raw_content": "A"
+    },
+    {
+      "pos": 163,
+      "id": "Mercury_7013965",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.402,
+      "credits": 0.0021375164179104453,
+      "raw_content": "A"
+    },
+    {
+      "pos": 164,
+      "id": "Mercury_416645",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 3.149,
+      "credits": 0.0024953273631840808,
+      "raw_content": "D"
+    },
+    {
+      "pos": 165,
+      "id": "TIMSS_1995_8_J6",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.057,
+      "credits": 0.001802790049751244,
+      "raw_content": "B"
+    },
+    {
+      "pos": 166,
+      "id": "Mercury_416376",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.802,
+      "credits": 0.002344123383084576,
+      "raw_content": "D"
+    },
+    {
+      "pos": 167,
+      "id": "Mercury_7223370",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.03,
+      "credits": 0.001752003980099503,
+      "raw_content": "D"
+    },
+    {
+      "pos": 168,
+      "id": "Mercury_SC_402276",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 3.26,
+      "credits": 0.00228872039800995,
+      "raw_content": "D"
+    },
+    {
+      "pos": 169,
+      "id": "Mercury_7138460",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.047,
+      "credits": 0.0017750885572139312,
+      "raw_content": "C"
+    },
+    {
+      "pos": 170,
+      "id": "Mercury_7222460",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.893,
+      "credits": 0.0024041432835820897,
+      "raw_content": "A"
+    },
+    {
+      "pos": 171,
+      "id": "Mercury_187198",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.065,
+      "credits": 0.0017785512437810949,
+      "raw_content": "C"
+    },
+    {
+      "pos": 172,
+      "id": "LEAP_2009_8_10430",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.656,
+      "credits": 0.002167526368159204,
+      "raw_content": "A"
+    },
+    {
+      "pos": 173,
+      "id": "Mercury_417118",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 3.166,
+      "credits": 0.002367207960199004,
+      "raw_content": "C"
+    },
+    {
+      "pos": 174,
+      "id": "Mercury_7015995",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.127,
+      "credits": 0.0017393074626865664,
+      "raw_content": "B"
+    },
+    {
+      "pos": 175,
+      "id": "Mercury_SC_401661",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.659,
+      "credits": 0.002018630845771145,
+      "raw_content": "D"
+    },
+    {
+      "pos": 176,
+      "id": "NCEOGA_2013_8_43",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 12.526,
+      "credits": 0.0021652179104477615,
+      "raw_content": "A"
+    },
+    {
+      "pos": 177,
+      "id": "Mercury_7102323",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.029,
+      "credits": 0.001809715422885572,
+      "raw_content": "D"
+    },
+    {
+      "pos": 178,
+      "id": "Mercury_402502",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.075,
+      "credits": 0.0017496955223880609,
+      "raw_content": "D"
+    },
+    {
+      "pos": 179,
+      "id": "Mercury_SC_LBS10932",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.118,
+      "credits": 0.001810869651741293,
+      "raw_content": "B"
+    },
+    {
+      "pos": 180,
+      "id": "Mercury_SC_402256",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.162,
+      "credits": 0.0017612378109452733,
+      "raw_content": "C"
+    },
+    {
+      "pos": 181,
+      "id": "Mercury_7058135",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 3.468,
+      "credits": 0.0025691980099502463,
+      "raw_content": "B"
+    },
+    {
+      "pos": 182,
+      "id": "Mercury_7005005",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.162,
+      "credits": 0.0017981731343283591,
+      "raw_content": "C"
+    },
+    {
+      "pos": 183,
+      "id": "LEAP_2007_8_10417",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.616,
+      "credits": 0.0023787502487562194,
+      "raw_content": "A"
+    },
+    {
+      "pos": 184,
+      "id": "Mercury_7075040",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 0.982,
+      "credits": 0.0017935562189054742,
+      "raw_content": "C"
+    },
+    {
+      "pos": 185,
+      "id": "Mercury_7249708",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.109,
+      "credits": 0.001810869651741293,
+      "raw_content": "B"
+    },
+    {
+      "pos": 186,
+      "id": "Mercury_7081305",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 2.428,
+      "credits": 0.0020140139303482596,
+      "raw_content": "D"
+    },
+    {
+      "pos": 187,
+      "id": "Mercury_7034808",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 1.103,
+      "credits": 0.0017693174129353249,
+      "raw_content": "A"
+    },
+    {
+      "pos": 188,
+      "id": "Mercury_SC_406725",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.817,
+      "credits": 0.0022517850746268673,
+      "raw_content": "A"
+    },
+    {
+      "pos": 189,
+      "id": "Mercury_401912",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.765,
+      "credits": 0.0024006805970149263,
+      "raw_content": "A"
+    },
+    {
+      "pos": 190,
+      "id": "Mercury_7158935",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.078,
+      "credits": 0.001851267661691543,
+      "raw_content": "C"
+    },
+    {
+      "pos": 191,
+      "id": "Mercury_405685",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.028,
+      "credits": 0.0017612378109452733,
+      "raw_content": "D"
+    },
+    {
+      "pos": 192,
+      "id": "MCAS_2004_9_5",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 0.998,
+      "credits": 0.0017808597014925375,
+      "raw_content": "C"
+    },
+    {
+      "pos": 193,
+      "id": "Mercury_SC_402612",
+      "gold": "D",
+      "pred": "D",
+      "correct": true,
+      "e2e_s": 1.119,
+      "credits": 0.0017750885572139312,
+      "raw_content": "D"
+    },
+    {
+      "pos": 194,
+      "id": "Mercury_SC_401147",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.019,
+      "credits": 0.001770471641791046,
+      "raw_content": "C"
+    },
+    {
+      "pos": 195,
+      "id": "Mercury_7214498",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 2.222,
+      "credits": 0.001944760199004973,
+      "raw_content": "C"
+    },
+    {
+      "pos": 196,
+      "id": "Mercury_7029803",
+      "gold": "B",
+      "pred": "B",
+      "correct": true,
+      "e2e_s": 1.21,
+      "credits": 0.0018039442786069657,
+      "raw_content": "B"
+    },
+    {
+      "pos": 197,
+      "id": "Mercury_409085",
+      "gold": "A",
+      "pred": "A",
+      "correct": true,
+      "e2e_s": 2.421,
+      "credits": 0.0020394069651741274,
+      "raw_content": "A"
+    },
+    {
+      "pos": 198,
+      "id": "TAKS_2009_5_25",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.103,
+      "credits": 0.0017820139303482588,
+      "raw_content": "C"
+    },
+    {
+      "pos": 199,
+      "id": "Mercury_SC_400708",
+      "gold": "C",
+      "pred": "C",
+      "correct": true,
+      "e2e_s": 1.081,
+      "credits": 0.0017947104477611957,
+      "raw_content": "C"
+    }
+  ]
+}

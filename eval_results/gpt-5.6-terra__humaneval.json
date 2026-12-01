@@ -1,0 +1,1656 @@
+{
+  "model": "gpt-5.6-terra (Kiro)",
+  "benchmark": "HUMANEVAL",
+  "sample_size": 164,
+  "dataset_total": 164,
+  "accuracy": 93.29,
+  "correct": 153,
+  "total": 164,
+  "sum_e2e_s": 459.6,
+  "wall_s": 187.9,
+  "total_credits": 45.8793,
+  "updated_at": "2026-11-28T03:33:32.722139+00:00",
+  "offline_no_tools": true,
+  "results": [
+    {
+      "pos": 0,
+      "id": "HumanEval/0",
+      "entry_point": "has_close_elements",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.486,
+      "credits": 0.26406114504145944,
+      "raw_content": "def has_close_elements(numbers: List[float], threshold: float) -> bool:\n    \"\"\"Check whether any two values differ by less than ``threshold``.\"\"\"\n    ordered = sorted(numbers)\n    return any(\n        right - left < threshold\n        for left, right in zip(ordered, ordered[1:])\n    )"
+    },
+    {
+      "pos": 1,
+      "id": "HumanEval/1",
+      "entry_point": "separate_paren_groups",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.873,
+      "credits": 0.27341858053067997,
+      "raw_content": "def separate_paren_groups(paren_string: str) -> List[str]:\n    groups: List[str] = []\n    current: List[str] = []\n    depth = 0\n\n    for char in paren_string:\n        if char.isspace():\n            continue\n\n        current.append(char)\n\n        if char == \"(\":\n            depth += 1\n        elif char == \")\":\n            depth -= 1\n            if depth == 0:\n                groups.append(\"\".join(current))\n                current = []\n\n    return groups"
+    },
+    {
+      "pos": 2,
+      "id": "HumanEval/2",
+      "entry_point": "truncate_number",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.689,
+      "credits": 0.2674264299502488,
+      "raw_content": "def truncate_number(number: float) -> float:\n    \"\"\" Given a positive floating point number, it can be decomposed into\n    and integer part (largest integer smaller than given number) and decimals\n    (leftover part always smaller than 1).\n\n    Return the decimal part of the number.\n    >>> truncate_number(3.5)\n    0.5\n    \"\"\"\n    return number - int(number)"
+    },
+    {
+      "pos": 3,
+      "id": "HumanEval/3",
+      "entry_point": "below_zero",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.454,
+      "credits": 0.26161824278606965,
+      "raw_content": "def below_zero(operations: List[int]) -> bool:\n    \"\"\"Return whether the running account balance ever falls below zero.\"\"\"\n    balance = 0\n    for operation in operations:\n        balance += operation\n        if balance < 0:\n            return True\n    return False"
+    },
+    {
+      "pos": 4,
+      "id": "HumanEval/4",
+      "entry_point": "mean_absolute_deviation",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.569,
+      "credits": 0.26477798311774464,
+      "raw_content": "def mean_absolute_deviation(numbers: List[float]) -> float:\n    \"\"\"Calculate the mean absolute deviation around the dataset mean.\"\"\"\n    if not numbers:\n        raise ValueError(\"numbers must not be empty\")\n\n    mean = sum(numbers) / len(numbers)\n    return sum(abs(number - mean) for number in numbers) / len(numbers)"
+    },
+    {
+      "pos": 5,
+      "id": "HumanEval/5",
+      "entry_point": "intersperse",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.865,
+      "credits": 0.2759580886898839,
+      "raw_content": "def intersperse(numbers: List[int], delimeter: int) -> List[int]:\n    \"\"\"Insert `delimeter` between every two consecutive elements of `numbers`.\n\n    >>> intersperse([], 4)\n    []\n    >>> intersperse([1, 2, 3], 4)\n    [1, 4, 2, 4, 3]\n    \"\"\"\n    result: List[int] = []\n    for index, number in enumerate(numbers):\n        if index:\n            result.append(delimeter)\n        result.append(number)\n    return result"
+    },
+    {
+      "pos": 6,
+      "id": "HumanEval/6",
+      "entry_point": "parse_nested_parens",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.991,
+      "credits": 0.2924376582421227,
+      "raw_content": "def parse_nested_parens(paren_string: str) -> List[int]:\n    return [\n        max(\n            depth\n            for depth in __import__(\"itertools\").accumulate(\n                1 if char == \"(\" else -1 for char in group\n            )\n        )\n        for group in paren_string.split()\n    ]"
+    },
+    {
+      "pos": 7,
+      "id": "HumanEval/7",
+      "entry_point": "filter_by_substring",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.358,
+      "credits": 0.2585186241127695,
+      "raw_content": "def filter_by_substring(strings: List[str], substring: str) -> List[str]:\n    \"\"\"Filter an input list of strings for ones that contain the given substring.\"\"\"\n    return [string for string in strings if substring in string]"
+    },
+    {
+      "pos": 8,
+      "id": "HumanEval/8",
+      "entry_point": "sum_product",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.519,
+      "credits": 0.26278471051409624,
+      "raw_content": "def sum_product(numbers: List[int]) -> Tuple[int, int]:\n    \"\"\"For a given list of integers, return their sum and product.\"\"\"\n    total = 0\n    product = 1\n\n    for number in numbers:\n        total += number\n        product *= number\n\n    return total, product"
+    },
+    {
+      "pos": 9,
+      "id": "HumanEval/9",
+      "entry_point": "rolling_max",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.714,
+      "credits": 0.26630877923714763,
+      "raw_content": "def rolling_max(numbers: List[int]) -> List[int]:\n    \"\"\"Generate the running maximum for each position in a list of integers.\"\"\"\n    result: List[int] = []\n    current_max: int | None = None\n\n    for number in numbers:\n        if current_max is None or number > current_max:\n            current_max = number\n        result.append(current_max)\n\n    return result"
+    },
+    {
+      "pos": 10,
+      "id": "HumanEval/10",
+      "entry_point": "make_palindrome",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp970w02p3.py\", line 24, in <module>\n    check(make_palindrome)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp970w02p3.py\", line 18, in check\n    assert candidate('x') == 'x'\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp970w02p3.py\", line",
+      "e2e_s": 11.569,
+      "credits": 0.2621778392371476,
+      "raw_content": "def make_palindrome(string: str) -> str:\n    \"\"\"Find the shortest palindrome that begins with a supplied string.\"\"\"\n    for index in range(len(string)):\n        if is_palindrome(string[index:]):\n            return string + string[:index][::-1]\n    return string"
+    },
+    {
+      "pos": 11,
+      "id": "HumanEval/11",
+      "entry_point": "string_xor",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.609,
+      "credits": 0.26890892311774467,
+      "raw_content": "def string_xor(a: str, b: str) -> str:\n    \"\"\" Input are two strings a and b consisting only of 1s and 0s.\n    Perform binary XOR on these inputs and return result also as a string.\n    >>> string_xor('010', '110')\n    '100'\n    \"\"\"\n    return \"\".join(\"1\" if x != y else \"0\" for x, y in zip(a, b))"
+    },
+    {
+      "pos": 12,
+      "id": "HumanEval/12",
+      "entry_point": "longest",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.349,
+      "credits": 0.2620067226533997,
+      "raw_content": "def longest(strings: List[str]) -> Optional[str]:\n    \"\"\"Out of list of strings, return the longest one.\"\"\"\n    if not strings:\n        return None\n    return max(strings, key=len)"
+    },
+    {
+      "pos": 13,
+      "id": "HumanEval/13",
+      "entry_point": "greatest_common_divisor",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.592,
+      "credits": 0.2688601061028193,
+      "raw_content": "def greatest_common_divisor(a: int, b: int) -> int:\n    \"\"\"Return the greatest common divisor of two integers a and b.\n\n    >>> greatest_common_divisor(3, 5)\n    1\n    >>> greatest_common_divisor(25, 15)\n    5\n    \"\"\"\n    a, b = abs(a), abs(b)\n    while b:\n        a, b = b, a % b\n    return a"
+    },
+    {
+      "pos": 14,
+      "id": "HumanEval/14",
+      "entry_point": "all_prefixes",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.458,
+      "credits": 0.26262541263681594,
+      "raw_content": "def all_prefixes(string: str) -> List[str]:\n    \"\"\"Return list of all prefixes from shortest to longest of the input string.\n    >>> all_prefixes('abc')\n    ['a', 'ab', 'abc']\n    \"\"\"\n    return [string[:index] for index in range(1, len(string) + 1)]"
+    },
+    {
+      "pos": 15,
+      "id": "HumanEval/15",
+      "entry_point": "string_sequence",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.481,
+      "credits": 0.265384340331675,
+      "raw_content": "def string_sequence(n: int) -> str:\n    \"\"\" Return a string containing space-delimited numbers starting from 0 upto n inclusive.\n    >>> string_sequence(0)\n    '0'\n    >>> string_sequence(5)\n    '0 1 2 3 4 5'\n    \"\"\"\n    return \" \".join(str(i) for i in range(n + 1))"
+    },
+    {
+      "pos": 16,
+      "id": "HumanEval/16",
+      "entry_point": "count_distinct_characters",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.446,
+      "credits": 0.2645945337645108,
+      "raw_content": "def count_distinct_characters(string: str) -> int:\n    \"\"\" Given a string, find out how many distinct characters (regardless of case) does it consist of\n    >>> count_distinct_characters('xyzXYZ')\n    3\n    >>> count_distinct_characters('Jerry')\n    4\n    \"\"\"\n    return len(set(string.casefold()))"
+    },
+    {
+      "pos": 17,
+      "id": "HumanEval/17",
+      "entry_point": "parse_music",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.421,
+      "credits": 0.296571168557214,
+      "raw_content": "def parse_music(music_string: str) -> List[int]:\n    durations = {\"o\": 4, \"o|\": 2, \".|\": 1}\n    return [durations[note] for note in music_string.split()]"
+    },
+    {
+      "pos": 18,
+      "id": "HumanEval/18",
+      "entry_point": "how_many_times",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.517,
+      "credits": 0.2644126266003317,
+      "raw_content": "def how_many_times(string: str, substring: str) -> int:\n    \"\"\"Find how many times a substring occurs in a string, including overlaps.\"\"\"\n    if not substring:\n        return 0\n    return sum(\n        string.startswith(substring, index)\n        for index in range(len(string) - len(substring) + 1)\n    )"
+    },
+    {
+      "pos": 19,
+      "id": "HumanEval/19",
+      "entry_point": "sort_numbers",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.809,
+      "credits": 0.2905538383747927,
+      "raw_content": "def sort_numbers(numbers: str) -> str:\n    \"\"\"Input is a space-delimited string of numerals from 'zero' to 'nine'.\"\"\"\n    order = {\n        \"zero\": 0,\n        \"one\": 1,\n        \"two\": 2,\n        \"three\": 3,\n        \"four\": 4,\n        \"five\": 5,\n        \"six\": 6,\n        \"seven\": 7,\n        \"eight\": 8,\n        \"nine\": 9,\n    }\n    return \" \".join(sorted(numbers.split(), key=order.__getitem__))"
+    },
+    {
+      "pos": 20,
+      "id": "HumanEval/20",
+      "entry_point": "find_closest_elements",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.89,
+      "credits": 0.2721925052072969,
+      "raw_content": "def find_closest_elements(numbers: List[float]) -> Tuple[float, float]:\n    sorted_numbers = sorted(numbers)\n    return min(\n        zip(sorted_numbers, sorted_numbers[1:]),\n        key=lambda pair: pair[1] - pair[0],\n    )"
+    },
+    {
+      "pos": 21,
+      "id": "HumanEval/21",
+      "entry_point": "rescale_to_unit",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.894,
+      "credits": 0.26017223386401334,
+      "raw_content": "def rescale_to_unit(numbers: List[float]) -> List[float]:\n    minimum = min(numbers)\n    maximum = max(numbers)\n    scale = maximum - minimum\n    return [(number - minimum) / scale for number in numbers]"
+    },
+    {
+      "pos": 22,
+      "id": "HumanEval/22",
+      "entry_point": "filter_integers",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.677,
+      "credits": 0.27046489883913766,
+      "raw_content": "def filter_integers(values: List[Any]) -> List[int]:\n    \"\"\" Filter given list of any python values only for integers\n    >>> filter_integers(['a', 3.14, 5])\n    [5]\n    >>> filter_integers([1, 2, 3, 'abc', {}, []])\n    [1, 2, 3]\n    \"\"\"\n    return [value for value in values if type(value) is int]"
+    },
+    {
+      "pos": 23,
+      "id": "HumanEval/23",
+      "entry_point": "strlen",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.513,
+      "credits": 0.2593680382752902,
+      "raw_content": "def strlen(string: str) -> int:\n    \"\"\" Return length of given string\n    >>> strlen('')\n    0\n    >>> strlen('abc')\n    3\n    \"\"\"\n    length = 0\n    for _ in string:\n        length += 1\n    return length"
+    },
+    {
+      "pos": 24,
+      "id": "HumanEval/24",
+      "entry_point": "largest_divisor",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.335,
+      "credits": 0.30830778620232174,
+      "raw_content": "def largest_divisor(n: int) -> int:\n    \"\"\"For a given number n, find the largest number that divides n evenly, smaller than n.\n    \n    >>> largest_divisor(15)\n    5\n    \"\"\"\n    if n <= 1:\n        raise ValueError(\"n must be greater than 1\")\n\n    divisor = 2\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return n // divisor\n        divisor += 1\n\n    return 1"
+    },
+    {
+      "pos": 25,
+      "id": "HumanEval/25",
+      "entry_point": "factorize",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.364,
+      "credits": 0.29788254514096185,
+      "raw_content": "def factorize(n: int) -> List[int]:\n    factors = []\n    divisor = 2\n\n    while divisor * divisor <= n:\n        while n % divisor == 0:\n            factors.append(divisor)\n            n //= divisor\n        divisor += 1\n\n    if n > 1:\n        factors.append(n)\n\n    return factors"
+    },
+    {
+      "pos": 26,
+      "id": "HumanEval/26",
+      "entry_point": "remove_duplicates",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.767,
+      "credits": 0.2756903662023218,
+      "raw_content": "```python\ndef remove_duplicates(numbers: List[int]) -> List[int]:\n    \"\"\"From a list of integers, remove all elements that occur more than once.\n    Keep order of elements left the same as in the input.\n    >>> remove_duplicates([1, 2, 3, 2, 4])\n    [1, 3, 4]\n    \"\"\"\n    counts = {}\n    for number in numbers:\n        counts[number] = counts.get(number, 0) + 1\n\n    return [number for number in numbers if counts[number] == 1]\n```"
+    },
+    {
+      "pos": 27,
+      "id": "HumanEval/27",
+      "entry_point": "flip_case",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.344,
+      "credits": 0.2580921178109453,
+      "raw_content": "```python\ndef flip_case(string: str) -> str:\n    \"\"\"For a given string, flip lowercase characters to uppercase and uppercase to lowercase.\n    >>> flip_case('Hello')\n    'hELLO'\n    \"\"\"\n    return string.swapcase()\n```"
+    },
+    {
+      "pos": 28,
+      "id": "HumanEval/28",
+      "entry_point": "concatenate",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.296,
+      "credits": 0.25842047601990054,
+      "raw_content": "def concatenate(strings: List[str]) -> str:\n    \"\"\" Concatenate list of strings into a single string\n    >>> concatenate([])\n    ''\n    >>> concatenate(['a', 'b', 'c'])\n    'abc'\n    \"\"\"\n    return \"\".join(strings)"
+    },
+    {
+      "pos": 29,
+      "id": "HumanEval/29",
+      "entry_point": "filter_by_prefix",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.6,
+      "credits": 0.26878765167495855,
+      "raw_content": "def filter_by_prefix(strings: List[str], prefix: str) -> List[str]:\n    \"\"\" Filter an input list of strings only for ones that start with a given prefix.\n    >>> filter_by_prefix([], 'a')\n    []\n    >>> filter_by_prefix(['abc', 'bcd', 'cde', 'array'], 'a')\n    ['abc', 'array']\n    \"\"\"\n    return [string for string in strings if string.startswith(prefix)]"
+    },
+    {
+      "pos": 30,
+      "id": "HumanEval/30",
+      "entry_point": "get_positive",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.775,
+      "credits": 0.2772345232172471,
+      "raw_content": "def get_positive(l: list):\n    \"\"\"Return only positive numbers in the list.\n    >>> get_positive([-1, 2, -4, 5, 6])\n    [2, 5, 6]\n    >>> get_positive([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    [5, 3, 2, 3, 9, 123, 1]\n    \"\"\"\n    return [number for number in l if number > 0]"
+    },
+    {
+      "pos": 31,
+      "id": "HumanEval/31",
+      "entry_point": "is_prime",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.116,
+      "credits": 0.2905779898507463,
+      "raw_content": "def is_prime(n):\n    \"\"\"Return true if a given number is prime, and false otherwise.\n    >>> is_prime(6)\n    False\n    >>> is_prime(101)\n    True\n    >>> is_prime(11)\n    True\n    >>> is_prime(13441)\n    True\n    >>> is_prime(61)\n    True\n    >>> is_prime(4)\n    False\n    >>> is_prime(1)\n    False\n    \"\"\"\n    if not isinstance(n, int) or isinstance(n, bool) or n < 2:\n        return False\n    if n == 2:\n        return True\n    if n % 2 == 0:\n        return False\n\n    divisor = 3\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return False\n        divisor += 2\n\n    return True"
+    },
+    {
+      "pos": 32,
+      "id": "HumanEval/32",
+      "entry_point": "find_zero",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmppocdf2c_.py\", line 66, in <module>\n    check(find_zero)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmppocdf2c_.py\", line 62, in check\n    assert math.fabs(poly(coeffs, solution)) < 1e-4\nNameError: name 'poly' is not defined\n",
+      "e2e_s": 7.041,
+      "credits": 0.3817649423217247,
+      "raw_content": "def find_zero(xs: list):\n    coefficients = list(xs)\n    while coefficients and coefficients[-1] == 0:\n        coefficients.pop()\n\n    if not coefficients:\n        return 0.0\n\n    degree = len(coefficients) - 1\n    leading = coefficients[-1]\n    bound = 1 + max(abs(coefficient / leading) for coefficient in coefficients[:-1])\n\n    def evaluate(value):\n        result = 0.0\n        for coefficient in reversed(coefficients):\n            result = result * value + coefficient\n        return result\n\n    left, right = -bound, bound\n    left_value, right_value = evaluate(left), evaluate(right)\n\n    if left_value == 0:\n        return left\n    if right_value == 0:\n        return right\n\n    for _ in range(200):\n        middle = (left + right) / 2\n        middle_value = evaluate(middle)\n\n        if middle_value == 0 or middle == left or middle == right:\n            return middle\n\n        if (left_value < 0) == (middle_value < 0):\n            left, left_value = middle, middle_value\n        else:\n            right, right_value = middle, middle_value\n\n    return (left + right) / 2"
+    },
+    {
+      "pos": 33,
+      "id": "HumanEval/33",
+      "entry_point": "sort_third",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.618,
+      "credits": 0.30105513230514097,
+      "raw_content": "def sort_third(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the indicies that are not divisible by three, while its values at the indicies that are divisible by three are equal\n    to the values of the corresponding indicies of l, but sorted.\n    >>> sort_third([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_third([5, 6, 3, 4, 8, 9, 2])\n    [2, 6, 3, 4, 8, 9, 5]\n    \"\"\"\n    result = l.copy()\n    result[::3] = sorted(result[::3])\n    return result"
+    },
+    {
+      "pos": 34,
+      "id": "HumanEval/34",
+      "entry_point": "unique",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.498,
+      "credits": 0.26410841986733,
+      "raw_content": "def unique(l: list):\n    \"\"\"Return sorted unique elements in a list\n    >>> unique([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [0, 2, 3, 5, 9, 123]\n    \"\"\"\n    return sorted(set(l))"
+    },
+    {
+      "pos": 35,
+      "id": "HumanEval/35",
+      "entry_point": "max_element",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.342,
+      "credits": 0.2770757394029851,
+      "raw_content": "def max_element(l: list):\n    \"\"\"Return maximum element in the list.\n    >>> max_element([1, 2, 3])\n    3\n    >>> max_element([5, 3, -5, 2, -3, 3, 9, 0, 123, 1, -10])\n    123\n    \"\"\"\n    if not l:\n        raise ValueError(\"max_element() arg is an empty list\")\n\n    maximum = l[0]\n    for element in l[1:]:\n        if element > maximum:\n            maximum = element\n    return maximum"
+    },
+    {
+      "pos": 36,
+      "id": "HumanEval/36",
+      "entry_point": "fizz_buzz",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.316,
+      "credits": 0.3044317218573798,
+      "raw_content": "def fizz_buzz(n: int):\n    \"\"\"Return the number of times the digit 7 appears in integers less than n which are divisible by 11 or 13.\n    >>> fizz_buzz(50)\n    0\n    >>> fizz_buzz(78)\n    2\n    >>> fizz_buzz(79)\n    3\n    \"\"\"\n    return sum(\n        str(i).count(\"7\")\n        for i in range(n)\n        if i % 11 == 0 or i % 13 == 0\n    )"
+    },
+    {
+      "pos": 37,
+      "id": "HumanEval/37",
+      "entry_point": "sort_even",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.048,
+      "credits": 0.2819743907462687,
+      "raw_content": "def sort_even(l: list):\n    \"\"\"This function takes a list l and returns a list l' such that\n    l' is identical to l in the odd indicies, while its values at the even indicies are equal\n    to the values of the even indicies of l, but sorted.\n    >>> sort_even([1, 2, 3])\n    [1, 2, 3]\n    >>> sort_even([5, 6, 3, 4])\n    [3, 6, 5, 4]\n    \"\"\"\n    result = l.copy()\n    result[::2] = sorted(l[::2])\n    return result"
+    },
+    {
+      "pos": 38,
+      "id": "HumanEval/38",
+      "entry_point": "decode_cyclic",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpi33fdk7g.py\", line 26, in <module>\n    check(decode_cyclic)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpi33fdk7g.py\", line 21, in check\n    encoded_str = encode_cyclic(str)\nNameError: name 'encode_cyclic' is not defined\n",
+      "e2e_s": 2.04,
+      "credits": 0.28255865273631847,
+      "raw_content": "def decode_cyclic(s: str):\n    \"\"\"\n    takes as input string encoded with encode_cyclic function. Returns decoded string.\n    \"\"\"\n    groups = [s[3 * i:min(3 * i + 3, len(s))] for i in range((len(s) + 2) // 3)]\n    groups = [(group[-1] + group[:-1]) if len(group) == 3 else group for group in groups]\n    return \"\".join(groups)"
+    },
+    {
+      "pos": 39,
+      "id": "HumanEval/39",
+      "entry_point": "prime_fib",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.297,
+      "credits": 0.36435784948590383,
+      "raw_content": "def prime_fib(n: int):\n    \"\"\"\n    prime_fib returns n-th number that is a Fibonacci number and it's also prime.\n    >>> prime_fib(1)\n    2\n    >>> prime_fib(2)\n    3\n    >>> prime_fib(3)\n    5\n    >>> prime_fib(4)\n    13\n    >>> prime_fib(5)\n    89\n    \"\"\"\n    if not isinstance(n, int) or n < 1:\n        raise ValueError(\"n must be a positive integer\")\n\n    def is_prime(number):\n        if number < 2:\n            return False\n        if number == 2:\n            return True\n        if number % 2 == 0:\n            return False\n\n        divisor = 3\n        while divisor * divisor <= number:\n            if number % divisor == 0:\n                return False\n            divisor += 2\n        return True\n\n    count = 0\n    previous, current = 0, 1\n\n    while True:\n        previous, current = current, previous + current\n        if is_prime(current):\n            count += 1\n            if count == n:\n                return current"
+    },
+    {
+      "pos": 40,
+      "id": "HumanEval/40",
+      "entry_point": "triples_sum_to_zero",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.073,
+      "credits": 0.3199894228192372,
+      "raw_content": "def triples_sum_to_zero(l: list):\n    \"\"\"\n    triples_sum_to_zero takes a list of integers as an input.\n    it returns True if there are three distinct elements in the list that\n    sum to zero, and False otherwise.\n\n    >>> triples_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> triples_sum_to_zero([1, 3, -2, 1])\n    True\n    >>> triples_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> triples_sum_to_zero([2, 4, -5, 3, 9, 7])\n    True\n    >>> triples_sum_to_zero([1])\n    False\n    \"\"\"\n    values = sorted(l)\n\n    for i in range(len(values) - 2):\n        left, right = i + 1, len(values) - 1\n\n        while left < right:\n            total = values[i] + values[left] + values[right]\n\n            if total == 0:\n                return True\n            if total < 0:\n                left += 1\n            else:\n                right -= 1\n\n    return False"
+    },
+    {
+      "pos": 41,
+      "id": "HumanEval/41",
+      "entry_point": "car_race_collision",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.321,
+      "credits": 0.25764505847429525,
+      "raw_content": "def car_race_collision(n: int):\n    return n * n"
+    },
+    {
+      "pos": 42,
+      "id": "HumanEval/42",
+      "entry_point": "incr_list",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.707,
+      "credits": 0.27563024454394697,
+      "raw_content": "def incr_list(l: list):\n    \"\"\"Return list with elements incremented by 1.\n    >>> incr_list([1, 2, 3])\n    [2, 3, 4]\n    >>> incr_list([5, 3, 5, 2, 3, 3, 9, 0, 123])\n    [6, 4, 6, 3, 4, 4, 10, 1, 124]\n    \"\"\"\n    return [element + 1 for element in l]"
+    },
+    {
+      "pos": 43,
+      "id": "HumanEval/43",
+      "entry_point": "pairs_sum_to_zero",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.975,
+      "credits": 0.2934232469320066,
+      "raw_content": "def pairs_sum_to_zero(l):\n    \"\"\"\n    pairs_sum_to_zero takes a list of integers as an input.\n    it returns True if there are two distinct elements in the list that\n    sum to zero, and False otherwise.\n    >>> pairs_sum_to_zero([1, 3, 5, 0])\n    False\n    >>> pairs_sum_to_zero([1, 3, -2, 1])\n    False\n    >>> pairs_sum_to_zero([1, 2, 3, 7])\n    False\n    >>> pairs_sum_to_zero([2, 4, -5, 3, 5, 7])\n    True\n    >>> pairs_sum_to_zero([1])\n    False\n    \"\"\"\n    seen = set()\n    for number in l:\n        if -number in seen:\n            return True\n        seen.add(number)\n    return False"
+    },
+    {
+      "pos": 44,
+      "id": "HumanEval/44",
+      "entry_point": "change_base",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.543,
+      "credits": 0.30000839383084577,
+      "raw_content": "def change_base(x: int, base: int):\n    \"\"\"Change numerical base of input number x to base.\n    return string representation after the conversion.\n    base numbers are less than 10.\n    >>> change_base(8, 3)\n    '22'\n    >>> change_base(8, 2)\n    '1000'\n    >>> change_base(7, 2)\n    '111'\n    \"\"\"\n    if not 2 <= base < 10:\n        raise ValueError(\"base must be between 2 and 9\")\n\n    if x == 0:\n        return \"0\"\n\n    sign = \"-\" if x < 0 else \"\"\n    x = abs(x)\n    digits = []\n\n    while x:\n        digits.append(str(x % base))\n        x //= base\n\n    return sign + \"\".join(reversed(digits))"
+    },
+    {
+      "pos": 45,
+      "id": "HumanEval/45",
+      "entry_point": "triangle_area",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.29,
+      "credits": 0.25704692152570485,
+      "raw_content": "def triangle_area(a, h):\n    \"\"\"Given length of a side and high return area for a triangle.\n    >>> triangle_area(5, 3)\n    7.5\n    \"\"\"\n    return a * h / 2"
+    },
+    {
+      "pos": 46,
+      "id": "HumanEval/46",
+      "entry_point": "fib4",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.452,
+      "credits": 0.2815016377446103,
+      "raw_content": "def fib4(n: int):\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n\n    values = [0, 0, 2, 0]\n    if n < 4:\n        return values[n]\n\n    for _ in range(4, n + 1):\n        values.append(sum(values[-4:]))\n\n    return values[n]"
+    },
+    {
+      "pos": 47,
+      "id": "HumanEval/47",
+      "entry_point": "median",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.573,
+      "credits": 0.2751189510447761,
+      "raw_content": "def median(l: list):\n    \"\"\"Return median of elements in the list l.\n    >>> median([3, 1, 2, 4, 5])\n    3\n    >>> median([-10, 4, 6, 1000, 10, 20])\n    15.0\n    \"\"\"\n    values = sorted(l)\n    middle = len(values) // 2\n    if len(values) % 2:\n        return values[middle]\n    return (values[middle - 1] + values[middle]) / 2"
+    },
+    {
+      "pos": 48,
+      "id": "HumanEval/48",
+      "entry_point": "is_palindrome",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.464,
+      "credits": 0.26403545137645107,
+      "raw_content": "def is_palindrome(text: str):\n    \"\"\"\n    Checks if given string is a palindrome\n    >>> is_palindrome('')\n    True\n    >>> is_palindrome('aba')\n    True\n    >>> is_palindrome('aaaaa')\n    True\n    >>> is_palindrome('zbcd')\n    False\n    \"\"\"\n    return text == text[::-1]"
+    },
+    {
+      "pos": 49,
+      "id": "HumanEval/49",
+      "entry_point": "modp",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.134,
+      "credits": 0.2794097029850746,
+      "raw_content": "def modp(n: int, p: int):\n    \"\"\"Return 2^n modulo p (be aware of numerics).\n    >>> modp(3, 5)\n    3\n    >>> modp(1101, 101)\n    2\n    >>> modp(0, 101)\n    1\n    >>> modp(3, 11)\n    8\n    >>> modp(100, 101)\n    1\n    \"\"\"\n    return pow(2, n, p)"
+    },
+    {
+      "pos": 50,
+      "id": "HumanEval/50",
+      "entry_point": "decode_shift",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp3vicsbqs.py\", line 25, in <module>\n    check(decode_shift)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp3vicsbqs.py\", line 20, in check\n    encoded_str = encode_shift(str)\nNameError: name 'encode_shift' is not defined\n",
+      "e2e_s": 2.002,
+      "credits": 0.2688606201658375,
+      "raw_content": "def decode_shift(s: str):\n    \"\"\"\n    takes as input string encoded with encode_shift function. Returns decoded string.\n    \"\"\"\n    return \"\".join(chr(((ord(ch) - 5 - ord(\"a\")) % 26) + ord(\"a\")) for ch in s)"
+    },
+    {
+      "pos": 51,
+      "id": "HumanEval/51",
+      "entry_point": "remove_vowels",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.788,
+      "credits": 0.27900889034825876,
+      "raw_content": "def remove_vowels(text):\n    \"\"\"\n    remove_vowels is a function that takes string and returns string without vowels.\n    >>> remove_vowels('')\n    ''\n    >>> remove_vowels(\"abcdef\\nghijklm\")\n    'bcdf\\nghjklm'\n    >>> remove_vowels('abcdef')\n    'bcdf'\n    >>> remove_vowels('aaaaa')\n    ''\n    >>> remove_vowels('aaBAA')\n    'B'\n    >>> remove_vowels('zbcd')\n    'zbcd'\n    \"\"\"\n    return ''.join(char for char in text if char.lower() not in 'aeiou')"
+    },
+    {
+      "pos": 52,
+      "id": "HumanEval/52",
+      "entry_point": "below_threshold",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.53,
+      "credits": 0.26700095177446104,
+      "raw_content": "def below_threshold(l: list, t: int):\n    \"\"\"Return True if all numbers in the list l are below threshold t.\n    >>> below_threshold([1, 2, 4, 10], 100)\n    True\n    >>> below_threshold([1, 20, 4, 10], 5)\n    False\n    \"\"\"\n    return all(number < t for number in l)"
+    },
+    {
+      "pos": 53,
+      "id": "HumanEval/53",
+      "entry_point": "add",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.379,
+      "credits": 0.2582745390381427,
+      "raw_content": "def add(x: int, y: int):\n    \"\"\"Add two numbers x and y\n    >>> add(2, 3)\n    5\n    >>> add(5, 7)\n    12\n    \"\"\"\n    return x + y"
+    },
+    {
+      "pos": 54,
+      "id": "HumanEval/54",
+      "entry_point": "same_chars",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.913,
+      "credits": 0.2834938822222222,
+      "raw_content": "def same_chars(s0: str, s1: str):\n    \"\"\"\n    Check if two words have the same characters.\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddeddabc')\n    True\n    >>> same_chars('abcd', 'dddddddabc')\n    True\n    >>> same_chars('dddddddabc', 'abcd')\n    True\n    >>> same_chars('eabcd', 'dddddddabc')\n    False\n    >>> same_chars('abcd', 'dddddddabce')\n    False\n    >>> same_chars('eabcdzzzz', 'dddzzzzzzzddddabc')\n    False\n    \"\"\"\n    return set(s0) == set(s1)"
+    },
+    {
+      "pos": 55,
+      "id": "HumanEval/55",
+      "entry_point": "fib",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.728,
+      "credits": 0.27014784527363184,
+      "raw_content": "```python\ndef fib(n: int):\n    \"\"\"Return n-th Fibonacci number.\n    >>> fib(10)\n    55\n    >>> fib(1)\n    1\n    >>> fib(8)\n    21\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n\n    a, b = 0, 1\n    for _ in range(n):\n        a, b = b, a + b\n    return a\n```"
+    },
+    {
+      "pos": 56,
+      "id": "HumanEval/56",
+      "entry_point": "correct_bracketing",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.485,
+      "credits": 0.2806368064344942,
+      "raw_content": "def correct_bracketing(brackets: str):\n    \"\"\"brackets is a string of \"<\" and \">\".\n    Return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"<\")\n    False\n    >>> correct_bracketing(\"<>\")\n    True\n    >>> correct_bracketing(\"<<><>>\")\n    True\n    >>> correct_bracketing(\"><<>\")\n    False\n    \"\"\"\n    depth = 0\n    for bracket in brackets:\n        if bracket == \"<\":\n            depth += 1\n        else:\n            depth -= 1\n            if depth < 0:\n                return False\n    return depth == 0"
+    },
+    {
+      "pos": 57,
+      "id": "HumanEval/57",
+      "entry_point": "monotonic",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.753,
+      "credits": 0.2760063916417911,
+      "raw_content": "def monotonic(l: list):\n    \"\"\"Return True is list elements are monotonically increasing or decreasing.\n    >>> monotonic([1, 2, 4, 20])\n    True\n    >>> monotonic([1, 20, 4, 10])\n    False\n    >>> monotonic([4, 1, 0, -10])\n    True\n    \"\"\"\n    return all(a <= b for a, b in zip(l, l[1:])) or all(\n        a >= b for a, b in zip(l, l[1:])\n    )"
+    },
+    {
+      "pos": 58,
+      "id": "HumanEval/58",
+      "entry_point": "common",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.709,
+      "credits": 0.27678489356550584,
+      "raw_content": "def common(l1: list, l2: list):\n    \"\"\"Return sorted unique common elements for two lists.\n    >>> common([1, 4, 3, 34, 653, 2, 5], [5, 7, 1, 5, 9, 653, 121])\n    [1, 5, 653]\n    >>> common([5, 3, 2, 8], [3, 2])\n    [2, 3]\n\n    \"\"\"\n    return sorted(set(l1).intersection(l2))"
+    },
+    {
+      "pos": 59,
+      "id": "HumanEval/59",
+      "entry_point": "largest_prime_factor",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.636,
+      "credits": 0.29266735429519075,
+      "raw_content": "def largest_prime_factor(n: int):\n    \"\"\"Return the largest prime factor of n. Assume n > 1 and is not a prime.\n    >>> largest_prime_factor(13195)\n    29\n    >>> largest_prime_factor(2048)\n    2\n    \"\"\"\n    largest = 1\n\n    while n % 2 == 0:\n        largest = 2\n        n //= 2\n\n    factor = 3\n    while factor * factor <= n:\n        while n % factor == 0:\n            largest = factor\n            n //= factor\n        factor += 2\n\n    return max(largest, n)"
+    },
+    {
+      "pos": 60,
+      "id": "HumanEval/60",
+      "entry_point": "sum_to_n",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.645,
+      "credits": 0.27168018358208956,
+      "raw_content": "def sum_to_n(n: int):\n    \"\"\"sum_to_n is a function that sums numbers from 1 to n.\n    >>> sum_to_n(30)\n    465\n    >>> sum_to_n(100)\n    5050\n    >>> sum_to_n(5)\n    15\n    >>> sum_to_n(10)\n    55\n    >>> sum_to_n(1)\n    1\n    \"\"\"\n    return n * (n + 1) // 2"
+    },
+    {
+      "pos": 61,
+      "id": "HumanEval/61",
+      "entry_point": "correct_bracketing",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.666,
+      "credits": 0.2798346670978441,
+      "raw_content": "def correct_bracketing(brackets: str):\n    \"\"\" brackets is a string of \"(\" and \")\".\n    return True if every opening bracket has a corresponding closing bracket.\n\n    >>> correct_bracketing(\"(\")\n    False\n    >>> correct_bracketing(\"()\")\n    True\n    >>> correct_bracketing(\"(()())\")\n    True\n    >>> correct_bracketing(\")(()\")\n    False\n    \"\"\"\n    balance = 0\n    for bracket in brackets:\n        if bracket == \"(\":\n            balance += 1\n        else:\n            balance -= 1\n        if balance < 0:\n            return False\n    return balance == 0"
+    },
+    {
+      "pos": 62,
+      "id": "HumanEval/62",
+      "entry_point": "derivative",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.752,
+      "credits": 0.2772586746932007,
+      "raw_content": "def derivative(xs: list):\n    \"\"\" xs represent coefficients of a polynomial.\n    xs[0] + xs[1] * x + xs[2] * x^2 + ....\n     Return derivative of this polynomial in the same form.\n    >>> derivative([3, 1, 2, 4, 5])\n    [1, 4, 12, 20]\n    >>> derivative([1, 2, 3])\n    [2, 6]\n    \"\"\"\n    return [coefficient * power for power, coefficient in enumerate(xs[1:], start=1)]"
+    },
+    {
+      "pos": 63,
+      "id": "HumanEval/63",
+      "entry_point": "fibfib",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.305,
+      "credits": 0.29816260039801,
+      "raw_content": "def fibfib(n: int):\n    \"\"\"The FibFib number sequence is a sequence similar to the Fibbonacci sequnece that's defined as follows:\n    fibfib(0) == 0\n    fibfib(1) == 0\n    fibfib(2) == 1\n    fibfib(n) == fibfib(n-1) + fibfib(n-2) + fibfib(n-3).\n    Please write a function to efficiently compute the n-th element of the fibfib number sequence.\n    >>> fibfib(1)\n    0\n    >>> fibfib(5)\n    4\n    >>> fibfib(8)\n    24\n    \"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n\n    a, b, c = 0, 0, 1\n    for _ in range(n):\n        a, b, c = b, c, a + b + c\n    return a"
+    },
+    {
+      "pos": 64,
+      "id": "HumanEval/64",
+      "entry_point": "vowels_count",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.732,
+      "credits": 0.263818088092869,
+      "raw_content": "```python\ndef vowels_count(s):\n    \"\"\"Return the number of vowels in a word, counting final 'y' as a vowel.\"\"\"\n    return sum(char.lower() in \"aeiou\" for char in s) + (\n        bool(s) and s[-1].lower() == \"y\"\n    )\n```"
+    },
+    {
+      "pos": 65,
+      "id": "HumanEval/65",
+      "entry_point": "circular_shift",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.454,
+      "credits": 0.31718013592039807,
+      "raw_content": "def circular_shift(x, shift):\n    \"\"\"Circular shift the digits of the integer x, shift the digits right by shift\n    and return the result as a string.\n    If shift > number of digits, return digits reversed.\n    >>> circular_shift(12, 1)\n    \"21\"\n    >>> circular_shift(12, 2)\n    \"12\"\n    \"\"\"\n    digits = str(x)\n    if shift > len(digits):\n        return digits[::-1]\n    return digits[-shift:] + digits[:-shift]"
+    },
+    {
+      "pos": 66,
+      "id": "HumanEval/66",
+      "entry_point": "digitSum",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.25,
+      "credits": 0.2535850307131011,
+      "raw_content": "```python\ndef digitSum(s):\n    return sum(ord(char) for char in s if char.isupper())\n```"
+    },
+    {
+      "pos": 67,
+      "id": "HumanEval/67",
+      "entry_point": "fruit_distribution",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.405,
+      "credits": 0.2593844835489221,
+      "raw_content": "def fruit_distribution(s, n):\n    apples, oranges = map(int, (s.split()[0], s.split()[3]))\n    return n - apples - oranges"
+    },
+    {
+      "pos": 68,
+      "id": "HumanEval/68",
+      "entry_point": "pluck",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.605,
+      "credits": 0.2740434392703151,
+      "raw_content": "def pluck(arr):\n    smallest_value = None\n    smallest_index = -1\n\n    for index, value in enumerate(arr):\n        if value % 2 == 0 and (smallest_value is None or value < smallest_value):\n            smallest_value = value\n            smallest_index = index\n\n    return [] if smallest_value is None else [smallest_value, smallest_index]"
+    },
+    {
+      "pos": 69,
+      "id": "HumanEval/69",
+      "entry_point": "search",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.525,
+      "credits": 0.2686802551907131,
+      "raw_content": "def search(lst):\n    frequencies = {}\n    for value in lst:\n        frequencies[value] = frequencies.get(value, 0) + 1\n\n    return max(\n        (value for value, frequency in frequencies.items() if frequency >= value),\n        default=-1,\n    )"
+    },
+    {
+      "pos": 70,
+      "id": "HumanEval/70",
+      "entry_point": "strange_sort_list",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.17,
+      "credits": 0.29246232378109455,
+      "raw_content": "def strange_sort_list(lst):\n    '''\n    Given list of integers, return list in strange order.\n    Strange sorting, is when you start with the minimum value,\n    then maximum of the remaining integers, then minimum and so on.\n\n    Examples:\n    strange_sort_list([1, 2, 3, 4]) == [1, 4, 2, 3]\n    strange_sort_list([5, 5, 5, 5]) == [5, 5, 5, 5]\n    strange_sort_list([]) == []\n    '''\n    values = sorted(lst)\n    result = []\n\n    left, right = 0, len(values) - 1\n    while left <= right:\n        result.append(values[left])\n        left += 1\n        if left <= right:\n            result.append(values[right])\n            right -= 1\n\n    return result"
+    },
+    {
+      "pos": 71,
+      "id": "HumanEval/71",
+      "entry_point": "triangle_area",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.053,
+      "credits": 0.30401960457711447,
+      "raw_content": "def triangle_area(a, b, c):\n    if a <= 0 or b <= 0 or c <= 0:\n        return -1\n\n    if a + b <= c or a + c <= b or b + c <= a:\n        return -1\n\n    s = (a + b + c) / 2\n    return round((s * (s - a) * (s - b) * (s - c)) ** 0.5, 2)"
+    },
+    {
+      "pos": 72,
+      "id": "HumanEval/72",
+      "entry_point": "will_it_fly",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.229,
+      "credits": 0.25750117774461034,
+      "raw_content": "def will_it_fly(q, w):\n    return q == q[::-1] and sum(q) <= w"
+    },
+    {
+      "pos": 73,
+      "id": "HumanEval/73",
+      "entry_point": "smallest_change",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.015,
+      "credits": 0.2934232469320066,
+      "raw_content": "def smallest_change(arr):\n    \"\"\"\n    Given an array arr of integers, find the minimum number of elements that\n    need to be changed to make the array palindromic. A palindromic array is an array that\n    is read the same backwards and forwards. In one change, you can change one element to any other element.\n\n    For example:\n    smallest_change([1,2,3,5,4,7,9,6]) == 4\n    smallest_change([1, 2, 3, 4, 3, 2, 2]) == 1\n    smallest_change([1, 2, 3, 2, 1]) == 0\n    \"\"\"\n    return sum(\n        arr[i] != arr[-i - 1]\n        for i in range(len(arr) // 2)\n    )"
+    },
+    {
+      "pos": 74,
+      "id": "HumanEval/74",
+      "entry_point": "total_match",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.335,
+      "credits": 0.25852119442786076,
+      "raw_content": "def total_match(lst1, lst2):\n    return lst1 if sum(map(len, lst1)) <= sum(map(len, lst2)) else lst2"
+    },
+    {
+      "pos": 75,
+      "id": "HumanEval/75",
+      "entry_point": "is_multiply_prime",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.852,
+      "credits": 0.2724211731343284,
+      "raw_content": "def is_multiply_prime(a):\n    count = 0\n    divisor = 2\n\n    while divisor * divisor <= a:\n        while a % divisor == 0:\n            a //= divisor\n            count += 1\n        divisor += 1\n\n    if a > 1:\n        count += 1\n\n    return count == 3"
+    },
+    {
+      "pos": 76,
+      "id": "HumanEval/76",
+      "entry_point": "is_simple_power",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.567,
+      "credits": 0.3023552042454395,
+      "raw_content": "def is_simple_power(x, n):\n    if x == 1:\n        return True\n    if n in (0, 1, -1) or x == 0:\n        return x == n\n    while x % n == 0:\n        x //= n\n    return x == 1"
+    },
+    {
+      "pos": 77,
+      "id": "HumanEval/77",
+      "entry_point": "iscube",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.535,
+      "credits": 0.2878195762189055,
+      "raw_content": "def iscube(a):\n    if a < 0:\n        return iscube(-a)\n\n    low, high = 0, 1 << ((a.bit_length() + 2) // 3)\n\n    while low <= high:\n        mid = (low + high) // 2\n        cube = mid ** 3\n\n        if cube == a:\n            return True\n        if cube < a:\n            low = mid + 1\n        else:\n            high = mid - 1\n\n    return False"
+    },
+    {
+      "pos": 78,
+      "id": "HumanEval/78",
+      "entry_point": "hex_key",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.306,
+      "credits": 0.25971489800995023,
+      "raw_content": "def hex_key(num):\n    return sum(digit in \"2357BD\" for digit in num)"
+    },
+    {
+      "pos": 79,
+      "id": "HumanEval/79",
+      "entry_point": "decimal_to_binary",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.466,
+      "credits": 0.2575232729684909,
+      "raw_content": "def decimal_to_binary(decimal):\n    \"\"\"Convert a decimal number to a binary string wrapped in ``db``.\"\"\"\n    return f\"db{bin(decimal)[2:]}db\""
+    },
+    {
+      "pos": 80,
+      "id": "HumanEval/80",
+      "entry_point": "is_happy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.384,
+      "credits": 0.2600627811276949,
+      "raw_content": "```python\ndef is_happy(s):\n    return len(s) >= 3 and all(\n        len(set(s[i:i + 3])) == 3\n        for i in range(len(s) - 2)\n    )\n```"
+    },
+    {
+      "pos": 81,
+      "id": "HumanEval/81",
+      "entry_point": "numerical_letter_grade",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.278,
+      "credits": 0.30726824461028196,
+      "raw_content": "def numerical_letter_grade(grades):\n    def letter_grade(gpa):\n        if gpa == 4.0:\n            return \"A+\"\n        if gpa > 3.7:\n            return \"A\"\n        if gpa > 3.3:\n            return \"A-\"\n        if gpa > 3.0:\n            return \"B+\"\n        if gpa > 2.7:\n            return \"B\"\n        if gpa > 2.3:\n            return \"B-\"\n        if gpa > 2.0:\n            return \"C+\"\n        if gpa > 1.7:\n            return \"C\"\n        if gpa > 1.3:\n            return \"C-\"\n        if gpa > 1.0:\n            return \"D+\"\n        if gpa > 0.7:\n            return \"D\"\n        if gpa > 0.0:\n            return \"D-\"\n        return \"E\"\n\n    return [letter_grade(gpa) for gpa in grades]"
+    },
+    {
+      "pos": 82,
+      "id": "HumanEval/82",
+      "entry_point": "prime_length",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.864,
+      "credits": 0.2709628314427861,
+      "raw_content": "def prime_length(string):\n    \"\"\"Return True if the string length is a prime number.\"\"\"\n    length = len(string)\n\n    if length < 2:\n        return False\n\n    for divisor in range(2, int(length ** 0.5) + 1):\n        if length % divisor == 0:\n            return False\n\n    return True"
+    },
+    {
+      "pos": 83,
+      "id": "HumanEval/83",
+      "entry_point": "starts_one_ends",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp6wiw_0hj.py\", line 23, in <module>\n    check(starts_one_ends)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp6wiw_0hj.py\", line 13, in check\n    assert candidate(2) == 18\nAssertionError\n",
+      "e2e_s": 1.791,
+      "credits": 0.26697577217247104,
+      "raw_content": "```python\ndef starts_one_ends(n):\n    \"\"\"\n    Given a positive integer n, return the count of the numbers of n-digit\n    positive integers that start or end with 1.\n    \"\"\"\n    return 9 * 10 ** (n - 2) + 9 * 10 ** (n - 2) - 10 ** (n - 2) if n > 1 else 1\n```"
+    },
+    {
+      "pos": 84,
+      "id": "HumanEval/84",
+      "entry_point": "solve",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.818,
+      "credits": 0.26459607595356555,
+      "raw_content": "def solve(N):\n    return bin(sum(map(int, str(N))))[2:]"
+    },
+    {
+      "pos": 85,
+      "id": "HumanEval/85",
+      "entry_point": "add",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.366,
+      "credits": 0.25761833668325046,
+      "raw_content": "```python\ndef add(lst):\n    \"\"\"Return the sum of even elements at odd indices.\"\"\"\n    return sum(value for index, value in enumerate(lst) if index % 2 == 1 and value % 2 == 0)\n```"
+    },
+    {
+      "pos": 86,
+      "id": "HumanEval/86",
+      "entry_point": "anti_shuffle",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.158,
+      "credits": 0.2823998689220564,
+      "raw_content": "def anti_shuffle(s):\n    \"\"\"\n    Write a function that takes a string and returns an ordered version of it.\n    Ordered version of string, is a string where all words (separated by space)\n    are replaced by a new word where all the characters arranged in\n    ascending order based on ascii value.\n    Note: You should keep the order of words and blank spaces in the sentence.\n\n    For example:\n    anti_shuffle('Hi') returns 'Hi'\n    anti_shuffle('hello') returns 'ehllo'\n    anti_shuffle('Hello World!!!') returns 'Hello !!!Wdlor'\n    \"\"\"\n    return \" \".join(\"\".join(sorted(word)) for word in s.split(\" \"))"
+    },
+    {
+      "pos": 87,
+      "id": "HumanEval/87",
+      "entry_point": "get_row",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.438,
+      "credits": 0.2672486352902156,
+      "raw_content": "def get_row(lst, x):\n    return [\n        (row_index, column_index)\n        for row_index, row in enumerate(lst)\n        for column_index in range(len(row) - 1, -1, -1)\n        if row[column_index] == x\n    ]"
+    },
+    {
+      "pos": 88,
+      "id": "HumanEval/88",
+      "entry_point": "sort_array",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.833,
+      "credits": 0.26881488752902155,
+      "raw_content": "```python\ndef sort_array(array):\n    if not array:\n        return []\n\n    return sorted(array, reverse=(array[0] + array[-1]) % 2 == 0)\n```"
+    },
+    {
+      "pos": 89,
+      "id": "HumanEval/89",
+      "entry_point": "encrypt",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.042,
+      "credits": 0.3009446514427861,
+      "raw_content": "def encrypt(s):\n    \"\"\"Create a function encrypt that takes a string as an argument and\n    returns a string encrypted with the alphabet being rotated.\n    \"\"\"\n    result = []\n    for char in s:\n        if 'a' <= char <= 'z':\n            result.append(chr((ord(char) - ord('a') + 4) % 26 + ord('a')))\n        elif 'A' <= char <= 'Z':\n            result.append(chr((ord(char) - ord('A') + 4) % 26 + ord('A')))\n        else:\n            result.append(char)\n    return ''.join(result)"
+    },
+    {
+      "pos": 90,
+      "id": "HumanEval/90",
+      "entry_point": "next_smallest",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.905,
+      "credits": 0.2766636221227197,
+      "raw_content": "def next_smallest(lst):\n    smallest = None\n    second_smallest = None\n\n    for num in lst:\n        if smallest is None or num < smallest:\n            second_smallest = smallest\n            smallest = num\n        elif num != smallest and (second_smallest is None or num < second_smallest):\n            second_smallest = num\n\n    return second_smallest"
+    },
+    {
+      "pos": 91,
+      "id": "HumanEval/91",
+      "entry_point": "is_bored",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.766,
+      "credits": 0.28309204145936984,
+      "raw_content": "def is_bored(S):\n    return sum(\n        sentence.strip().split()[:1] == [\"I\"]\n        for sentence in S.replace(\"?\", \".\").replace(\"!\", \".\").split(\".\")\n    )"
+    },
+    {
+      "pos": 92,
+      "id": "HumanEval/92",
+      "entry_point": "any_int",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.108,
+      "credits": 0.2899469670978441,
+      "raw_content": "def any_int(x, y, z):\n    '''\n    Create a function that takes 3 numbers.\n    Returns true if one of the numbers is equal to the sum of the other two, and all numbers are integers.\n    Returns false in any other cases.\n    \n    Examples\n    any_int(5, 2, 7) ➞ True\n    \n    any_int(3, 2, 2) ➞ False\n\n    any_int(3, -2, 1) ➞ True\n    \n    any_int(3.6, -2.2, 2) ➞ False\n    '''\n    return (\n        all(type(value) is int for value in (x, y, z))\n        and (x + y == z or x + z == y or y + z == x)\n    )"
+    },
+    {
+      "pos": 93,
+      "id": "HumanEval/93",
+      "entry_point": "encode",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp7lcr1sx7.py\", line 21, in <module>\n    check(encode)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp7lcr1sx7.py\", line 11, in check\n    assert candidate('TEST') == 'tgst', \"This prints if this assert fails 1 (good for debugging!)\"\nAssertionError: This ",
+      "e2e_s": 2.422,
+      "credits": 0.2855955794361526,
+      "raw_content": "def encode(message):\n    vowels = {\"a\": \"c\", \"e\": \"g\", \"i\": \"k\", \"o\": \"q\", \"u\": \"w\"}\n    return \"\".join(\n        vowels[char.lower()].upper() if char.lower() in vowels else char.swapcase()\n        for char in message\n    )"
+    },
+    {
+      "pos": 94,
+      "id": "HumanEval/94",
+      "entry_point": "skjkasdkd",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.932,
+      "credits": 0.29541960391376454,
+      "raw_content": "def skjkasdkd(lst):\n    def is_prime(n):\n        if n < 2:\n            return False\n        if n == 2:\n            return True\n        if n % 2 == 0:\n            return False\n\n        divisor = 3\n        while divisor * divisor <= n:\n            if n % divisor == 0:\n                return False\n            divisor += 2\n        return True\n\n    largest_prime = max(n for n in lst if is_prime(n))\n    return sum(int(digit) for digit in str(largest_prime))"
+    },
+    {
+      "pos": 95,
+      "id": "HumanEval/95",
+      "entry_point": "check_dict_case",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.318,
+      "credits": 0.2622636545605307,
+      "raw_content": "def check_dict_case(dict):\n    if not dict or not all(isinstance(key, str) for key in dict):\n        return False\n\n    return all(key.islower() for key in dict) or all(key.isupper() for key in dict)"
+    },
+    {
+      "pos": 96,
+      "id": "HumanEval/96",
+      "entry_point": "count_up_to",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.522,
+      "credits": 0.28763818311774464,
+      "raw_content": "def count_up_to(n):\n    if n < 2:\n        return []\n\n    is_prime = [True] * n\n    is_prime[0] = is_prime[1] = False\n\n    for number in range(2, int(n ** 0.5) + 1):\n        if is_prime[number]:\n            is_prime[number * number:n:number] = [False] * len(\n                range(number * number, n, number)\n            )\n\n    return [number for number, prime in enumerate(is_prime) if prime]"
+    },
+    {
+      "pos": 97,
+      "id": "HumanEval/97",
+      "entry_point": "multiply",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.879,
+      "credits": 0.27377057615257056,
+      "raw_content": "def multiply(a, b):\n    \"\"\"Complete the function that takes two integers and returns \n    the product of their unit digits.\n    Assume the input is always valid.\n    Examples:\n    multiply(148, 412) should return 16.\n    multiply(19, 28) should return 72.\n    multiply(2020, 1851) should return 0.\n    multiply(14,-15) should return 20.\n    \"\"\"\n    return abs(a) % 10 * (abs(b) % 10)"
+    },
+    {
+      "pos": 98,
+      "id": "HumanEval/98",
+      "entry_point": "count_upper",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.096,
+      "credits": 0.28011369422885574,
+      "raw_content": "def count_upper(s):\n    \"\"\"\n    Given a string s, count the number of uppercase vowels in even indices.\n    \n    For example:\n    count_upper('aBCdEf') returns 1\n    count_upper('abcdefg') returns 0\n    count_upper('dBBE') returns 0\n    \"\"\"\n    return sum(char in \"AEIOU\" for index, char in enumerate(s) if index % 2 == 0)"
+    },
+    {
+      "pos": 99,
+      "id": "HumanEval/99",
+      "entry_point": "closest_integer",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.331,
+      "credits": 0.2574143342951907,
+      "raw_content": "def closest_integer(value):\n    from decimal import Decimal, ROUND_HALF_UP\n\n    return int(Decimal(value).to_integral_value(rounding=ROUND_HALF_UP))"
+    },
+    {
+      "pos": 100,
+      "id": "HumanEval/100",
+      "entry_point": "make_a_pile",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.652,
+      "credits": 0.2609137374792703,
+      "raw_content": "def make_a_pile(n):\n    return [n + 2 * i for i in range(n)]"
+    },
+    {
+      "pos": 101,
+      "id": "HumanEval/101",
+      "entry_point": "words_string",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.762,
+      "credits": 0.27661480510779435,
+      "raw_content": "def words_string(s):\n    \"\"\"\n    You will be given a string of words separated by commas or spaces. Your task is\n    to split the string into words and return an array of the words.\n\n    For example:\n    words_string(\"Hi, my name is John\") == [\"Hi\", \"my\", \"name\", \"is\", \"John\"]\n    words_string(\"One, two, three, four, five, six\") == [\"One\", \"two\", \"three\", \"four\", \"five\", \"six\"]\n    \"\"\"\n    return s.replace(\",\", \" \").split()"
+    },
+    {
+      "pos": 102,
+      "id": "HumanEval/102",
+      "entry_point": "choose_num",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.149,
+      "credits": 0.2694561867993367,
+      "raw_content": "def choose_num(x, y):\n    if x > y:\n        return -1\n\n    result = y if y % 2 == 0 else y - 1\n    return result if result >= x else -1"
+    },
+    {
+      "pos": 103,
+      "id": "HumanEval/103",
+      "entry_point": "rounded_avg",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpr32i_yiv.py\", line 28, in <module>\n    check(rounded_avg)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpr32i_yiv.py\", line 12, in check\n    assert candidate(964,977) == \"0b1111001010\"\nAssertionError\n",
+      "e2e_s": 1.493,
+      "credits": 0.26047644059701497,
+      "raw_content": "def rounded_avg(n, m):\n    \"\"\"Return the rounded average of integers from n through m as binary.\"\"\"\n    if n > m:\n        return -1\n    return bin((n + m + 1) // 2)"
+    },
+    {
+      "pos": 104,
+      "id": "HumanEval/104",
+      "entry_point": "unique_digits",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.609,
+      "credits": 0.2636716370480929,
+      "raw_content": "def unique_digits(x):\n    \"\"\"Given a list of positive integers x. return a sorted list of all\n    elements that hasn't any even digit.\n\n    Note: Returned list should be sorted in increasing order.\n    \"\"\"\n    return sorted(num for num in x if all(int(digit) % 2 for digit in str(num)))"
+    },
+    {
+      "pos": 105,
+      "id": "HumanEval/105",
+      "entry_point": "by_length",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.454,
+      "credits": 0.27005638,
+      "raw_content": "def by_length(arr):\n    names = [\n        \"One\", \"Two\", \"Three\", \"Four\", \"Five\",\n        \"Six\", \"Seven\", \"Eight\", \"Nine\"\n    ]\n    return [names[number - 1] for number in sorted(arr, reverse=True) if 1 <= number <= 9]"
+    },
+    {
+      "pos": 106,
+      "id": "HumanEval/106",
+      "entry_point": "f",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.522,
+      "credits": 0.2861428431177446,
+      "raw_content": "```python\ndef f(n):\n    result = []\n    factorial = 1\n    running_sum = 0\n\n    for i in range(1, n + 1):\n        factorial *= i\n        running_sum += i\n        result.append(factorial if i % 2 == 0 else running_sum)\n\n    return result\n```"
+    },
+    {
+      "pos": 107,
+      "id": "HumanEval/107",
+      "entry_point": "even_odd_palindrome",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.756,
+      "credits": 0.2763984699502488,
+      "raw_content": "def even_odd_palindrome(n):\n    even_count = 0\n    odd_count = 0\n\n    for number in range(1, n + 1):\n        if str(number) == str(number)[::-1]:\n            if number % 2 == 0:\n                even_count += 1\n            else:\n                odd_count += 1\n\n    return even_count, odd_count"
+    },
+    {
+      "pos": 108,
+      "id": "HumanEval/108",
+      "entry_point": "count_nums",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp942fvsi3.py\", line 24, in <module>\n    check(count_nums)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp942fvsi3.py\", line 15, in check\n    assert candidate([12, 23, 34, -45, -56, 0]) == 5\nAssertionError\n",
+      "e2e_s": 2.548,
+      "credits": 0.2764205651741294,
+      "raw_content": "def count_nums(arr):\n    return sum(\n        sum(int(digit) for digit in str(abs(num))) * (-1 if num < 0 else 1) > 0\n        for num in arr\n    )"
+    },
+    {
+      "pos": 109,
+      "id": "HumanEval/109",
+      "entry_point": "move_one_ball",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.566,
+      "credits": 0.304267288092869,
+      "raw_content": "def move_one_ball(arr):\n    if not arr:\n        return True\n\n    return sum(arr[i] > arr[(i + 1) % len(arr)] for i in range(len(arr))) <= 1"
+    },
+    {
+      "pos": 110,
+      "id": "HumanEval/110",
+      "entry_point": "exchange",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.695,
+      "credits": 0.26984775104477615,
+      "raw_content": "def exchange(lst1, lst2):\n    return \"YES\" if sum(num % 2 == 0 for num in lst1 + lst2) >= len(lst1) else \"NO\""
+    },
+    {
+      "pos": 111,
+      "id": "HumanEval/111",
+      "entry_point": "histogram",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.292,
+      "credits": 0.3014682777114428,
+      "raw_content": "def histogram(test):\n    \"\"\"Given a string representing a space separated lowercase letters, return a dictionary\n    of the letter with the most repetition and containing the corresponding count.\n    If several letters have the same occurrence, return all of them.\n\n    Example:\n    histogram('a b c') == {'a': 1, 'b': 1, 'c': 1}\n    histogram('a b b a') == {'a': 2, 'b': 2}\n    histogram('a b c a b') == {'a': 2, 'b': 2}\n    histogram('b b b b a') == {'b': 4}\n    histogram('') == {}\n\n    \"\"\"\n    counts = {}\n\n    for letter in test.split():\n        counts[letter] = counts.get(letter, 0) + 1\n\n    if not counts:\n        return {}\n\n    highest_count = max(counts.values())\n    return {\n        letter: count\n        for letter, count in counts.items()\n        if count == highest_count\n    }"
+    },
+    {
+      "pos": 112,
+      "id": "HumanEval/112",
+      "entry_point": "reverse_delete",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.809,
+      "credits": 0.26597014451077944,
+      "raw_content": "def reverse_delete(s, c):\n    result = ''.join(char for char in s if char not in c)\n    return result, result == result[::-1]"
+    },
+    {
+      "pos": 113,
+      "id": "HumanEval/113",
+      "entry_point": "odd_count",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.852,
+      "credits": 0.27820829320066337,
+      "raw_content": "def odd_count(lst):\n    return [\n        f\"the number of odd elements {sum(int(digit) % 2 for digit in string)}n \"\n        f\"the str{sum(int(digit) % 2 for digit in string)}ng \"\n        f\"{sum(int(digit) % 2 for digit in string)} of the \"\n        f\"{sum(int(digit) % 2 for digit in string)}nput.\"\n        for string in lst\n    ]"
+    },
+    {
+      "pos": 114,
+      "id": "HumanEval/114",
+      "entry_point": "minSubArraySum",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.095,
+      "credits": 0.28385718248756225,
+      "raw_content": "```python\ndef minSubArraySum(nums):\n    \"\"\"\n    Given an array of integers nums, find the minimum sum of any non-empty sub-array\n    of nums.\n    Example\n    minSubArraySum([2, 3, 4, 1, 2, 4]) == 1\n    minSubArraySum([-1, -2, -3]) == -6\n    \"\"\"\n    if not nums:\n        raise ValueError(\"nums must contain at least one element\")\n\n    current_sum = min_sum = nums[0]\n\n    for num in nums[1:]:\n        current_sum = min(num, current_sum + num)\n        min_sum = min(min_sum, current_sum)\n\n    return min_sum\n```"
+    },
+    {
+      "pos": 115,
+      "id": "HumanEval/115",
+      "entry_point": "max_fill",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.315,
+      "credits": 0.27614616461028196,
+      "raw_content": "def max_fill(grid, capacity):\n    import math\n\n    return sum(math.ceil(sum(well) / capacity) for well in grid)"
+    },
+    {
+      "pos": 116,
+      "id": "HumanEval/116",
+      "entry_point": "sort_array",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpqwdnwugg.py\", line 22, in <module>\n    check(sort_array)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpqwdnwugg.py\", line 8, in check\n    assert candidate([1,5,2,3,4]) == [1, 2, 4, 3, 5]\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpqwdn",
+      "e2e_s": 7.718,
+      "credits": 0.3809119297180763,
+      "raw_content": "def sort_array(arr):\n    return sorted(arr, key=lambda x: (x.bit_count(), x))"
+    },
+    {
+      "pos": 117,
+      "id": "HumanEval/117",
+      "entry_point": "select_words",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.446,
+      "credits": 0.26197229466003324,
+      "raw_content": "def select_words(s, n):\n    vowels = set(\"aeiouAEIOU\")\n    return [\n        word\n        for word in s.split()\n        if sum(char not in vowels for char in word) == n\n    ]"
+    },
+    {
+      "pos": 118,
+      "id": "HumanEval/118",
+      "entry_point": "get_closest_vowel",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.717,
+      "credits": 0.268473168424544,
+      "raw_content": "def get_closest_vowel(word):\n    vowels = \"aeiouAEIOU\"\n\n    for i in range(len(word) - 2, 0, -1):\n        if (\n            word[i] in vowels\n            and word[i - 1] not in vowels\n            and word[i + 1] not in vowels\n        ):\n            return word[i]\n\n    return \"\""
+    },
+    {
+      "pos": 119,
+      "id": "HumanEval/119",
+      "entry_point": "match_parens",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.941,
+      "credits": 0.28472201379767825,
+      "raw_content": "def match_parens(lst):\n    def is_good(s):\n        balance = 0\n        for char in s:\n            balance += 1 if char == '(' else -1\n            if balance < 0:\n                return False\n        return balance == 0\n\n    return 'Yes' if is_good(lst[0] + lst[1]) or is_good(lst[1] + lst[0]) else 'No'"
+    },
+    {
+      "pos": 120,
+      "id": "HumanEval/120",
+      "entry_point": "maximum",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.188,
+      "credits": 0.30582069349917085,
+      "raw_content": "def maximum(arr, k):\n    \"\"\"\n    Given an array arr of integers and a positive integer k, return a sorted list \n    of length k with the maximum k numbers in arr.\n\n    Example 1:\n\n        Input: arr = [-3, -4, 5], k = 3\n        Output: [-4, -3, 5]\n\n    Example 2:\n\n        Input: arr = [4, -4, 4], k = 2\n        Output: [4, 4]\n\n    Example 3:\n\n        Input: arr = [-3, 2, 1, 2, -1, -2, 1], k = 1\n        Output: [2]\n\n    Note:\n        1. The length of the array will be in the range of [1, 1000].\n        2. The elements in the array will be in the range of [-1000, 1000].\n        3. 0 <= k <= len(arr)\n    \"\"\"\n    return sorted(arr)[-k:] if k else []"
+    },
+    {
+      "pos": 121,
+      "id": "HumanEval/121",
+      "entry_point": "solution",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.732,
+      "credits": 0.2710604654726368,
+      "raw_content": "def solution(lst):\n    return sum(value for index, value in enumerate(lst) if index % 2 == 0 and value % 2 != 0)"
+    },
+    {
+      "pos": 122,
+      "id": "HumanEval/122",
+      "entry_point": "add_elements",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.937,
+      "credits": 0.28288598281923716,
+      "raw_content": "def add_elements(arr, k):\n    return sum(x for x in arr[:k] if -100 < x < 100)"
+    },
+    {
+      "pos": 123,
+      "id": "HumanEval/123",
+      "entry_point": "get_odd_collatz",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.485,
+      "credits": 0.2694597852404643,
+      "raw_content": "def get_odd_collatz(n):\n    odd_numbers = []\n\n    while n != 1:\n        if n % 2 == 1:\n            odd_numbers.append(n)\n            n = 3 * n + 1\n        else:\n            n //= 2\n\n    odd_numbers.append(1)\n    return sorted(odd_numbers)"
+    },
+    {
+      "pos": 124,
+      "id": "HumanEval/124",
+      "entry_point": "valid_date",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.474,
+      "credits": 0.3072559118407961,
+      "raw_content": "def valid_date(date):\n    if not isinstance(date, str) or not date:\n        return False\n\n    parts = date.split(\"-\")\n    if len(parts) != 3:\n        return False\n\n    month, day, year = parts\n\n    if len(month) != 2 or len(day) != 2 or len(year) != 4:\n        return False\n\n    if not (month.isdigit() and day.isdigit() and year.isdigit()):\n        return False\n\n    month = int(month)\n    day = int(day)\n\n    if not 1 <= month <= 12:\n        return False\n\n    days_in_month = {\n        1: 31, 2: 29, 3: 31, 4: 30,\n        5: 31, 6: 30, 7: 31, 8: 31,\n        9: 30, 10: 31, 11: 30, 12: 31,\n    }\n\n    return 1 <= day <= days_in_month[month]"
+    },
+    {
+      "pos": 125,
+      "id": "HumanEval/125",
+      "entry_point": "split_words",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.44,
+      "credits": 0.27724737004975125,
+      "raw_content": "def split_words(txt):\n    if any(char.isspace() for char in txt):\n        return txt.split()\n    if \",\" in txt:\n        return txt.split(\",\")\n    return sum(char.islower() and (ord(char) - ord(\"a\")) % 2 == 1 for char in txt)"
+    },
+    {
+      "pos": 126,
+      "id": "HumanEval/126",
+      "entry_point": "is_sorted",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.867,
+      "credits": 0.27757829857379773,
+      "raw_content": "def is_sorted(lst):\n    counts = {}\n\n    for i, number in enumerate(lst):\n        if i > 0 and number < lst[i - 1]:\n            return False\n\n        counts[number] = counts.get(number, 0) + 1\n        if counts[number] > 2:\n            return False\n\n    return True"
+    },
+    {
+      "pos": 127,
+      "id": "HumanEval/127",
+      "entry_point": "intersection",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.472,
+      "credits": 0.29789796228855725,
+      "raw_content": "def intersection(interval1, interval2):\n    start = max(interval1[0], interval2[0])\n    end = min(interval1[1], interval2[1])\n    length = end - start\n\n    if length < 2:\n        return \"NO\"\n\n    divisor = 2\n    while divisor * divisor <= length:\n        if length % divisor == 0:\n            return \"NO\"\n        divisor += 1\n\n    return \"YES\""
+    },
+    {
+      "pos": 128,
+      "id": "HumanEval/128",
+      "entry_point": "prod_signs",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.89,
+      "credits": 0.27634759668325043,
+      "raw_content": "def prod_signs(arr):\n    if not arr:\n        return None\n\n    sign_product = 1\n    magnitude_sum = 0\n\n    for number in arr:\n        magnitude_sum += abs(number)\n        if number == 0:\n            sign_product = 0\n        elif number < 0:\n            sign_product *= -1\n\n    return magnitude_sum * sign_product"
+    },
+    {
+      "pos": 129,
+      "id": "HumanEval/129",
+      "entry_point": "minPath",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 11, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmppy2qjffj.py\", line 1\n    from any cell, and in each step you can move to any of the neighbor cells,\nIndentationError: unexpected indent\n",
+      "e2e_s": 3.613,
+      "credits": 0.32693479034825873,
+      "raw_content": "def minPath(grid, k):\n    n = len(grid)\n    row = col = 0\n\n    for i in range(n):\n        for j in range(n):\n            if grid[i][j] < grid[row][col]:\n                row, col = i, j\n\n    path = [grid[row][col]]\n\n    for _ in range(k - 1):\n        neighbors = []\n        for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):\n            nr, nc = row + dr, col + dc\n            if 0 <= nr < n and 0 <= nc < n:\n                neighbors.append((grid[nr][nc], nr, nc))\n\n        _, row, col = min(neighbors)\n        path.append(grid[row][col])\n\n    return path"
+    },
+    {
+      "pos": 130,
+      "id": "HumanEval/130",
+      "entry_point": "tri",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.466,
+      "credits": 0.2942880782421227,
+      "raw_content": "def tri(n):\n    result = [1]\n    for i in range(1, n + 1):\n        if i == 1:\n            result.append(3)\n        elif i % 2 == 0:\n            result.append(1 + i // 2)\n        else:\n            result.append(result[i - 1] + result[i - 2] + (1 + (i + 1) // 2))\n    return result"
+    },
+    {
+      "pos": 131,
+      "id": "HumanEval/131",
+      "entry_point": "digits",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.853,
+      "credits": 0.2757021849087894,
+      "raw_content": "def digits(n):\n    \"\"\"Given a positive integer n, return the product of the odd digits.\n    Return 0 if all digits are even.\n    For example:\n    digits(1)  == 1\n    digits(4)  == 0\n    digits(235) == 15\n    \"\"\"\n    product = 1\n    found_odd = False\n\n    for digit in str(n):\n        value = int(digit)\n        if value % 2:\n            product *= value\n            found_odd = True\n\n    return product if found_odd else 0"
+    },
+    {
+      "pos": 132,
+      "id": "HumanEval/132",
+      "entry_point": "is_nested",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.017,
+      "credits": 0.320985288026534,
+      "raw_content": "def is_nested(string):\n    first_open = string.find('[')\n    second_open = string.find('[', first_open + 1)\n    if second_open == -1:\n        return False\n\n    first_close = string.find(']', second_open + 1)\n    return first_close != -1 and string.find(']', first_close + 1) != -1"
+    },
+    {
+      "pos": 133,
+      "id": "HumanEval/133",
+      "entry_point": "sum_squares",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.483,
+      "credits": 0.25866610328358214,
+      "raw_content": "def sum_squares(lst):\n    \"\"\"Return the sum of squares after rounding each value up.\"\"\"\n    import math\n\n    return sum(math.ceil(number) ** 2 for number in lst)"
+    },
+    {
+      "pos": 134,
+      "id": "HumanEval/134",
+      "entry_point": "check_if_last_char_is_a_letter",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.778,
+      "credits": 0.2703323227529022,
+      "raw_content": "def check_if_last_char_is_a_letter(txt):\n    return bool(txt) and txt[-1].isalpha() and (len(txt) == 1 or txt[-2] == \" \")"
+    },
+    {
+      "pos": 135,
+      "id": "HumanEval/135",
+      "entry_point": "can_arrange",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.028,
+      "credits": 0.27103631399668326,
+      "raw_content": "def can_arrange(arr):\n    \"\"\"Return the largest index whose element is less than its predecessor.\"\"\"\n    result = -1\n    for i in range(1, len(arr)):\n        if arr[i] < arr[i - 1]:\n            result = i\n    return result"
+    },
+    {
+      "pos": 136,
+      "id": "HumanEval/136",
+      "entry_point": "largest_smallest_integers",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.97,
+      "credits": 0.29579266663349923,
+      "raw_content": "def largest_smallest_integers(lst):\n    '''\n    Create a function that returns a tuple (a, b), where 'a' is\n    the largest of negative integers, and 'b' is the smallest\n    of positive integers in a list.\n    If there is no negative or positive integers, return them as None.\n\n    Examples:\n    largest_smallest_integers([2, 4, 1, 3, 5, 7]) == (None, 1)\n    largest_smallest_integers([]) == (None, None)\n    largest_smallest_integers([0]) == (None, None)\n    '''\n    negatives = [n for n in lst if n < 0]\n    positives = [n for n in lst if n > 0]\n\n    return (\n        max(negatives) if negatives else None,\n        min(positives) if positives else None,\n    )"
+    },
+    {
+      "pos": 137,
+      "id": "HumanEval/137",
+      "entry_point": "compare_one",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.532,
+      "credits": 0.26634629160862355,
+      "raw_content": "def compare_one(a, b):\n    def to_number(value):\n        if isinstance(value, str):\n            return float(value.replace(\",\", \".\"))\n        return float(value)\n\n    a_number = to_number(a)\n    b_number = to_number(b)\n\n    if a_number == b_number:\n        return None\n    return a if a_number > b_number else b"
+    },
+    {
+      "pos": 138,
+      "id": "HumanEval/138",
+      "entry_point": "is_equal_to_sum_even",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.586,
+      "credits": 0.2671710402321725,
+      "raw_content": "def is_equal_to_sum_even(n):\n    \"\"\"Evaluate whether the given number n can be written as the sum of exactly 4 positive even numbers.\"\"\"\n    return n >= 8 and n % 2 == 0"
+    },
+    {
+      "pos": 139,
+      "id": "HumanEval/139",
+      "entry_point": "special_factorial",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.098,
+      "credits": 0.26952915529021565,
+      "raw_content": "def special_factorial(n):\n    result = 1\n    factorial = 1\n\n    for i in range(1, n + 1):\n        factorial *= i\n        result *= factorial\n\n    return result"
+    },
+    {
+      "pos": 140,
+      "id": "HumanEval/140",
+      "entry_point": "fix_spaces",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.601,
+      "credits": 0.27746524739635164,
+      "raw_content": "def fix_spaces(text):\n    import re\n\n    text = re.sub(r\" {3,}\", \"-\", text)\n    return text.replace(\" \", \"_\")"
+    },
+    {
+      "pos": 141,
+      "id": "HumanEval/141",
+      "entry_point": "file_name_check",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.966,
+      "credits": 0.2833500014925373,
+      "raw_content": "def file_name_check(file_name):\n    \"\"\"Return 'Yes' when file_name meets the required naming rules, else 'No'.\"\"\"\n    if not isinstance(file_name, str) or file_name.count(\".\") != 1:\n        return \"No\"\n\n    name, extension = file_name.split(\".\")\n    if not name or not name[0].isalpha() or not name[0].isascii():\n        return \"No\"\n\n    if extension not in [\"txt\", \"exe\", \"dll\"]:\n        return \"No\"\n\n    return \"Yes\" if sum(char.isdigit() for char in file_name) <= 3 else \"No\""
+    },
+    {
+      "pos": 142,
+      "id": "HumanEval/142",
+      "entry_point": "sum_squares",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.075,
+      "credits": 0.28268043824212274,
+      "raw_content": "def sum_squares(lst):\n    return sum(\n        value ** 2 if index % 3 == 0\n        else value ** 3 if index % 4 == 0\n        else value\n        for index, value in enumerate(lst)\n    )"
+    },
+    {
+      "pos": 143,
+      "id": "HumanEval/143",
+      "entry_point": "words_in_sentence",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.437,
+      "credits": 0.2877111516086236,
+      "raw_content": "def words_in_sentence(sentence):\n    return \" \".join(\n        word\n        for word in sentence.split()\n        if len(word) > 1\n        and all(len(word) % divisor != 0 for divisor in range(2, int(len(word) ** 0.5) + 1))\n    )"
+    },
+    {
+      "pos": 144,
+      "id": "HumanEval/144",
+      "entry_point": "simplify",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.615,
+      "credits": 0.26248204597014924,
+      "raw_content": "def simplify(x, n):\n    x_num, x_den = map(int, x.split(\"/\"))\n    n_num, n_den = map(int, n.split(\"/\"))\n    return (x_num * n_num) % (x_den * n_den) == 0"
+    },
+    {
+      "pos": 145,
+      "id": "HumanEval/145",
+      "entry_point": "order_by_points",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpy95_zuu9.py\", line 19, in <module>\n    check(order_by_points)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpy95_zuu9.py\", line 7, in check\n    assert candidate([1, 11, -1, -11, -12]) == [-1, -11, 1, -12, 11]\nAssertionError\n",
+      "e2e_s": 1.723,
+      "credits": 0.26661298597014926,
+      "raw_content": "def order_by_points(nums):\n    return sorted(nums, key=lambda num: sum(map(int, str(abs(num)))))"
+    },
+    {
+      "pos": 146,
+      "id": "HumanEval/146",
+      "entry_point": "specialFilter",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.158,
+      "credits": 0.29422435814262027,
+      "raw_content": "def specialFilter(nums):\n    return sum(\n        n > 10 and str(n)[0] in \"13579\" and str(n)[-1] in \"13579\"\n        for n in nums\n    )"
+    },
+    {
+      "pos": 147,
+      "id": "HumanEval/147",
+      "entry_point": "get_max_triples",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.254,
+      "credits": 0.3046526835820896,
+      "raw_content": "def get_max_triples(n):\n    zeros = (n + 1) // 3\n    ones = n - zeros\n    return zeros * (zeros - 1) * (zeros - 2) // 6 + ones * (ones - 1) * (ones - 2) // 6"
+    },
+    {
+      "pos": 148,
+      "id": "HumanEval/148",
+      "entry_point": "bf",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.75,
+      "credits": 0.2757057833499171,
+      "raw_content": "```python\ndef bf(planet1, planet2):\n    planets = (\n        \"Mercury\", \"Venus\", \"Earth\", \"Mars\",\n        \"Jupiter\", \"Saturn\", \"Uranus\", \"Neptune\",\n    )\n    \n    if planet1 not in planets or planet2 not in planets:\n        return ()\n    \n    start, end = sorted((planets.index(planet1), planets.index(planet2)))\n    return planets[start + 1:end]\n```"
+    },
+    {
+      "pos": 149,
+      "id": "HumanEval/149",
+      "entry_point": "sorted_list_sum",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.25,
+      "credits": 0.25927451674958546,
+      "raw_content": "def sorted_list_sum(lst):\n    return sorted((word for word in lst if len(word) % 2 == 0), key=lambda word: (len(word), word))"
+    },
+    {
+      "pos": 150,
+      "id": "HumanEval/150",
+      "entry_point": "x_or_y",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.254,
+      "credits": 0.29107592245439473,
+      "raw_content": "```python\ndef x_or_y(n, x, y):\n    \"\"\"A simple program which should return the value of x if n is\n    a prime number and should return the value of y otherwise.\n\n    Examples:\n    for x_or_y(7, 34, 12) == 34\n    for x_or_y(15, 8, 5) == 5\n    \"\"\"\n    if n < 2:\n        return y\n    if n == 2:\n        return x\n    if n % 2 == 0:\n        return y\n\n    divisor = 3\n    while divisor * divisor <= n:\n        if n % divisor == 0:\n            return y\n        divisor += 2\n\n    return x\n```"
+    },
+    {
+      "pos": 151,
+      "id": "HumanEval/151",
+      "entry_point": "double_the_difference",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.275,
+      "credits": 0.259394760066335,
+      "raw_content": "def double_the_difference(lst):\n    return sum(x ** 2 for x in lst if isinstance(x, int) and not isinstance(x, bool) and x > 0 and x % 2 != 0)"
+    },
+    {
+      "pos": 152,
+      "id": "HumanEval/152",
+      "entry_point": "compare",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.317,
+      "credits": 0.2620586240464345,
+      "raw_content": "def compare(game, guess):\n    return [abs(score - prediction) for score, prediction in zip(game, guess)]"
+    },
+    {
+      "pos": 153,
+      "id": "HumanEval/153",
+      "entry_point": "Strongest_Extension",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.911,
+      "credits": 0.2837646890878939,
+      "raw_content": "def Strongest_Extension(class_name, extensions):\n    \"\"\"Return the class name with its strongest extension.\"\"\"\n    strongest = extensions[0]\n    strongest_strength = sum(1 if char.isupper() else -1 if char.islower() else 0\n                             for char in strongest)\n\n    for extension in extensions[1:]:\n        strength = sum(1 if char.isupper() else -1 if char.islower() else 0\n                       for char in extension)\n        if strength > strongest_strength:\n            strongest = extension\n            strongest_strength = strength\n\n    return f\"{class_name}.{strongest}\""
+    },
+    {
+      "pos": 154,
+      "id": "HumanEval/154",
+      "entry_point": "cycpattern_check",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.08,
+      "credits": 0.30253711140961864,
+      "raw_content": "def cycpattern_check(a, b):\n    return any((b[i:] + b[:i]) in a for i in range(len(b))) or b == \"\""
+    },
+    {
+      "pos": 155,
+      "id": "HumanEval/155",
+      "entry_point": "even_odd_count",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.029,
+      "credits": 0.2794816433499171,
+      "raw_content": "def even_odd_count(num):\n    \"\"\"Given an integer. return a tuple that has the number of even and odd digits respectively.\n\n     Example:\n        even_odd_count(-12) ==> (1, 1)\n        even_odd_count(123) ==> (1, 2)\n    \"\"\"\n    even = odd = 0\n\n    for digit in str(abs(num)):\n        if int(digit) % 2 == 0:\n            even += 1\n        else:\n            odd += 1\n\n    return even, odd"
+    },
+    {
+      "pos": 156,
+      "id": "HumanEval/156",
+      "entry_point": "int_to_mini_roman",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.812,
+      "credits": 0.3129150776451078,
+      "raw_content": "def int_to_mini_roman(number):\n    \"\"\"\n    Given a positive integer, obtain its roman numeral equivalent as a string,\n    and return it in lowercase.\n    Restrictions: 1 <= num <= 1000\n\n    Examples:\n    >>> int_to_mini_roman(19) == 'xix'\n    >>> int_to_mini_roman(152) == 'clii'\n    >>> int_to_mini_roman(426) == 'cdxxvi'\n    \"\"\"\n    numerals = (\n        (1000, \"m\"),\n        (900, \"cm\"),\n        (500, \"d\"),\n        (400, \"cd\"),\n        (100, \"c\"),\n        (90, \"xc\"),\n        (50, \"l\"),\n        (40, \"xl\"),\n        (10, \"x\"),\n        (9, \"ix\"),\n        (5, \"v\"),\n        (4, \"iv\"),\n        (1, \"i\"),\n    )\n\n    result = []\n    for value, numeral in numerals:\n        count, number = divmod(number, value)\n        result.append(numeral * count)\n\n    return \"\".join(result)"
+    },
+    {
+      "pos": 157,
+      "id": "HumanEval/157",
+      "entry_point": "right_angle_triangle",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.586,
+      "credits": 0.26732982404643446,
+      "raw_content": "```python\ndef right_angle_triangle(a, b, c):\n    sides = sorted((a, b, c))\n    return (\n        sides[0] > 0\n        and sides[0] + sides[1] > sides[2]\n        and sides[0] ** 2 + sides[1] ** 2 == sides[2] ** 2\n    )\n```"
+    },
+    {
+      "pos": 158,
+      "id": "HumanEval/158",
+      "entry_point": "find_max",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.252,
+      "credits": 0.2531842180762853,
+      "raw_content": "def find_max(words):\n    return min(words, key=lambda word: (-len(set(word)), word))"
+    },
+    {
+      "pos": 159,
+      "id": "HumanEval/159",
+      "entry_point": "eat",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.702,
+      "credits": 0.3239785383416252,
+      "raw_content": "def eat(number, need, remaining):\n    \"\"\"\n    You're a hungry rabbit, and you already have eaten a certain number of carrots,\n    but now you need to eat more carrots to complete the day's meals.\n    you should return an array of [ total number of eaten carrots after your meals,\n                                    the number of carrots left after your meals ]\n    if there are not enough remaining carrots, you will eat all remaining carrots, but will still be hungry.\n    \n    Example:\n    * eat(5, 6, 10) -> [11, 4]\n    * eat(4, 8, 9) -> [12, 1]\n    * eat(1, 10, 10) -> [11, 0]\n    * eat(2, 11, 5) -> [7, 0]\n    \n    Variables:\n    @number : integer\n        the number of carrots that you have eaten.\n    @need : integer\n        the number of carrots that you need to eat.\n    @remaining : integer\n        the number of remaining carrots thet exist in stock\n    \n    Constrain:\n    * 0 <= number <= 1000\n    * 0 <= need <= 1000\n    * 0 <= remaining <= 1000\n\n    Have fun :)\n    \"\"\"\n    eaten = min(need, remaining)\n    return [number + eaten, remaining - eaten]"
+    },
+    {
+      "pos": 160,
+      "id": "HumanEval/160",
+      "entry_point": "do_algebra",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.128,
+      "credits": 0.3421939345273632,
+      "raw_content": "def do_algebra(operator, operand):\n    precedence = {\"+\": 1, \"-\": 1, \"*\": 2, \"//\": 2, \"**\": 3}\n    right_associative = {\"**\"}\n\n    values = [operand[0]]\n    operators = []\n\n    def apply_operator():\n        op = operators.pop()\n        right = values.pop()\n        left = values.pop()\n\n        if op == \"+\":\n            values.append(left + right)\n        elif op == \"-\":\n            values.append(left - right)\n        elif op == \"*\":\n            values.append(left * right)\n        elif op == \"//\":\n            values.append(left // right)\n        else:\n            values.append(left ** right)\n\n    for op, value in zip(operator, operand[1:]):\n        while operators and (\n            precedence[operators[-1]] > precedence[op]\n            or (\n                precedence[operators[-1]] == precedence[op]\n                and op not in right_associative\n            )\n        ):\n            apply_operator()\n\n        operators.append(op)\n        values.append(value)\n\n    while operators:\n        apply_operator()\n\n    return values[0]"
+    },
+    {
+      "pos": 161,
+      "id": "HumanEval/161",
+      "entry_point": "solve",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.88,
+      "credits": 0.2648627703150912,
+      "raw_content": "def solve(s):\n    return s.swapcase() if any(char.isalpha() for char in s) else s[::-1]"
+    },
+    {
+      "pos": 162,
+      "id": "HumanEval/162",
+      "entry_point": "string_to_md5",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.877,
+      "credits": 0.27564154918739636,
+      "raw_content": "def string_to_md5(text):\n    \"\"\"\n    Given a string 'text', return its md5 hash equivalent string.\n    If 'text' is an empty string, return None.\n\n    >>> string_to_md5('Hello world') == '3e25960a79dbc69b674cd4ec67a72c62'\n    \"\"\"\n    import hashlib\n\n    if text == \"\":\n        return None\n\n    return hashlib.md5(text.encode(\"utf-8\")).hexdigest()"
+    },
+    {
+      "pos": 163,
+      "id": "HumanEval/163",
+      "entry_point": "generate_integers",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.258,
+      "credits": 0.2755937602985075,
+      "raw_content": "def generate_integers(a, b):\n    return [n for n in range(max(2, min(a, b)), min(8, max(a, b)) + 1) if n % 2 == 0]"
+    }
+  ]
+}

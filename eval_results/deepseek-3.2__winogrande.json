@@ -1,0 +1,2016 @@
+{
+  "model": "deepseek-3.2 (Kiro)",
+  "benchmark": "WINOGRANDE",
+  "sample_size": 200,
+  "dataset_total": 1267,
+  "accuracy": 66.0,
+  "correct": 132,
+  "total": 200,
+  "sum_e2e_s": 1031.68,
+  "wall_s": 370.02,
+  "total_credits": 13.9514,
+  "updated_at": "2026-11-28T07:50:19.459537+00:00",
+  "offline_no_tools": true,
+  "results": [
+    {
+      "pos": 0,
+      "id": "228",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 12.716,
+      "credits": 0.06976690215588723,
+      "raw_content": "The correct answer is 2.\n\nCarrie's computer would run slower if Carrie downloaded less files, so Victoria's computer running faster than Carrie's suggests that Carrie downloaded less files.\n\nAnswer: 2"
+    },
+    {
+      "pos": 1,
+      "id": "51",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 14.858,
+      "credits": 0.07164690878938641,
+      "raw_content": "Looking at this sentence completion question:\n\nThe sentence is: \"Judy bought new brushes to paint the etched glasses crack but it didn't fit. The _ was too narrow.\"\n\nLet me analyze:\n1. She bought brushes to paint the \"etched glasses crack\" \n2. The brushes didn't fit because something was \"too narrow\"\n3. The most logical completion is that the \"crack\" was too narrow for the brush to fit into\n\nThis makes sense because:\n- She's painting an etched crack in glasses\n- Brushes are used for painting\n- If the crack is too narrow, the brush wouldn't fit\n\nSo \"crack\" logically completes the sentence.\n\nAnswer: 2"
+    },
+    {
+      "pos": 2,
+      "id": "563",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.799,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 3,
+      "id": "501",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.441,
+      "credits": 0.06981567164179105,
+      "raw_content": "Based on the context of the sentence, the smoke rose from the house but had subsided at the barn, indicating the fire was extinguished at the location where the smoke was no longer rising.\n\n2"
+    },
+    {
+      "pos": 4,
+      "id": "457",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.766,
+      "credits": 0.06911836152570482,
+      "raw_content": "2"
+    },
+    {
+      "pos": 5,
+      "id": "285",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 4.498,
+      "credits": 0.07141040796019901,
+      "raw_content": "Let's analyze the sentence:\n\n\"The dog that Laura found was dirtier than Amy's dog, since _ dog lived in the street.\"\n\nThe sentence says:\n- Laura found a dog\n- That dog was dirtier than Amy's dog\n- The reason given is that \"___ dog lived in the street\"\n\nThe logical connection is: The dog that was dirtier (Laura's dog) must be the one that lived in the street, which explains why it was dirtier than Amy's dog.\n\nTherefore, the blank should be filled with \"Laura\" to indicate that Laura's dog (the one she found) lived in the street.\n\n2"
+    },
+    {
+      "pos": 6,
+      "id": "209",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.398,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 7,
+      "id": "1116",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 11.904,
+      "credits": 0.06924638142620233,
+      "raw_content": "2"
+    },
+    {
+      "pos": 8,
+      "id": "178",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.796,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 9,
+      "id": "1209",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.458,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 10,
+      "id": "864",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 10.956,
+      "credits": 0.06913665008291874,
+      "raw_content": "2"
+    },
+    {
+      "pos": 11,
+      "id": "65",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 20.657,
+      "credits": 0.06912445771144281,
+      "raw_content": "1"
+    },
+    {
+      "pos": 12,
+      "id": "61",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.839,
+      "credits": 0.0690939767827529,
+      "raw_content": "1"
+    },
+    {
+      "pos": 13,
+      "id": "191",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.736,
+      "credits": 0.06910007296849088,
+      "raw_content": "2"
+    },
+    {
+      "pos": 14,
+      "id": "447",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 2.545,
+      "credits": 0.06975490215588724,
+      "raw_content": "Based on the sentence \"James walked into a ditch while trying to catch the ball thrown at him. The _ is farther,\" the logical completion is:\n\n1. ditch\n\nAnswer: 1"
+    },
+    {
+      "pos": 15,
+      "id": "476",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 15.538,
+      "credits": 0.07090692537313432,
+      "raw_content": "Let me think about this logically. The sentence says \"Christopher taught Hunter to play go fish so that _ had someone to play with.\"\n\nThe phrase \"so that\" indicates a purpose. Christopher taught Hunter to play the game. The purpose was for someone to have someone to play with. Since Christopher was the one who taught Hunter, he was presumably lonely or wanted a play partner. Therefore, Christopher taught Hunter so that Christopher would have someone to play with.\n\nThe correct answer is: 1\n\nAnswer: 1"
+    },
+    {
+      "pos": 16,
+      "id": "1034",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.671,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 17,
+      "id": "1232",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 3.031,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 18,
+      "id": "54",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 11.941,
+      "credits": 0.06910616915422886,
+      "raw_content": "1"
+    },
+    {
+      "pos": 19,
+      "id": "1149",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.746,
+      "credits": 0.06999778772802653,
+      "raw_content": "The morgue scenes are full of silence. The sentence is comparing: actors practiced parking lot scenes MORE THAN morgue scenes because the morgue scenes are full of silence (so they don't need as much practice).\n\n2"
+    },
+    {
+      "pos": 20,
+      "id": "407",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 8.635,
+      "credits": 0.07072519402985075,
+      "raw_content": "Based on the structure of the sentence: \"Samantha had to use the potty while Felicia used the restroom because _ is a grownup.\"\n\nThe sentence contrasts \"potty\" (typically for children) with \"restroom\" (for adults), and states that the person is a grownup. Since Felicia used the restroom, and restrooms are used by adults, Felicia would be the grownup.\n\nAnswer: 2"
+    },
+    {
+      "pos": 21,
+      "id": "859",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.755,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 22,
+      "id": "451",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.666,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 23,
+      "id": "919",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.925,
+      "credits": 0.07011855721393036,
+      "raw_content": "Based on the sentence structure and logic, the blank should be filled with the option that caused pain. The sentence states the toddler kicked both soft furniture and a hard toy, but only one caused pain. Logically, the hard toy would cause more pain than soft furniture when kicked.\n\nAnswer: 2"
+    },
+    {
+      "pos": 24,
+      "id": "1206",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 13.562,
+      "credits": 0.06986405638474297,
+      "raw_content": "Based on the sentence context, the pool was great for Adam but not for Christopher because Adam had a large back yard (making the pool suitable for him), whereas Christopher likely didn't have enough space.\n\nAnswer: 1"
+    },
+    {
+      "pos": 25,
+      "id": "569",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 6.159,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 26,
+      "id": "13",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 2.956,
+      "credits": 0.07013713432835822,
+      "raw_content": "Based on the logical flow of the sentence, he went to the cafe because his paper (which would be worked on at the library) could wait. The paper-related work would happen at the library, so if it can wait, he would choose the cafe instead.\n\nAnswer: 1"
+    },
+    {
+      "pos": 27,
+      "id": "326",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 6.774,
+      "credits": 0.07088882918739636,
+      "raw_content": "Let's analyze the sentence:\n\n\"Hunter bought a vehicle to commute in but not Dennis because _ had a driving distance to work.\"\n\nThe logic is: Hunter bought a vehicle, but Dennis didn't. The \"because\" clause explains why one of them bought a vehicle (commuting/driving distance). Since Hunter bought the vehicle, he must be the one who had a driving distance to work that necessitated buying a vehicle.\n\nTherefore, the blank should be filled with \"Hunter\".\n\nAnswer: 1"
+    },
+    {
+      "pos": 28,
+      "id": "865",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 13.08,
+      "credits": 0.07004578772802655,
+      "raw_content": "Based on the sentence structure and typical pronoun reference patterns, the blank refers to the person whose wedding date is being asked about. Since Jeffrey is asking Hunter about \"the date set for the wedding,\" the wedding belongs to the person being asked (Hunter).\n\nThe correct answer is:\n\n2"
+    },
+    {
+      "pos": 29,
+      "id": "696",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.7,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 30,
+      "id": "318",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.74,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 31,
+      "id": "440",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.697,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 32,
+      "id": "689",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.062,
+      "credits": 0.07022780762852404,
+      "raw_content": "Based on the sentence structure: \"Kenneth had worse skin than Craig so _ had to use more of the moisturizer.\"\n\nThe pronoun \"he\" is referring back to Kenneth because Kenneth is the one with worse skin who would need more moisturizer. So the blank should be \"Kenneth.\"\n\n1\n\nAnswer: 1"
+    },
+    {
+      "pos": 33,
+      "id": "189",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 2.267,
+      "credits": 0.06952430514096186,
+      "raw_content": "The correct option is 1. The puncture healed quicker than the cut because the cut was a more superficial wound.\n\nAnswer: 1"
+    },
+    {
+      "pos": 34,
+      "id": "778",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.768,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 35,
+      "id": "198",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.718,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 36,
+      "id": "735",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.685,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 37,
+      "id": "704",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.707,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 38,
+      "id": "1236",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.781,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 39,
+      "id": "541",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.795,
+      "credits": 0.06905130348258706,
+      "raw_content": "2"
+    },
+    {
+      "pos": 40,
+      "id": "88",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.346,
+      "credits": 0.06953049751243782,
+      "raw_content": "The correct option is 2. Natalie\n\nNatalie could not be convinced to see the similarity that Amy thought existed.\n\n2"
+    },
+    {
+      "pos": 41,
+      "id": "940",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 11.916,
+      "credits": 0.06923418905472636,
+      "raw_content": "1"
+    },
+    {
+      "pos": 42,
+      "id": "1098",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 2.426,
+      "credits": 0.06967003648424545,
+      "raw_content": "The correct option is 1. Mary.\n\nMary didn't know what the currency of Mexico was but Lindsey knew **Mary** had never been to Mexico before.\n\n1"
+    },
+    {
+      "pos": 43,
+      "id": "255",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 5.357,
+      "credits": 0.07230183416252073,
+      "raw_content": "Based on the context of commodities trading and arbitrage, when a trader decides to \"buy wool and sell cotton\" simultaneously, they're likely engaging in a pairs trading strategy where they expect the relative prices to converge. The sentence suggests the trader is buying one commodity and selling another, which implies they expect the commodity that is \"priced low\" relative to its normal relationship with the other to increase in value.\n\nThe sentence says: \"buy wool and sell cotton because the _ was priced low.\" This means they're buying wool (expecting it to go up) and selling cotton (expecting it to go down) because something is priced low. Since they're buying wool, they must believe wool is underpriced (priced low) relative to its normal value or relative to cotton.\n\nTherefore, the blank should be filled with \"wool\".\n\nAnswer with just the number: 1"
+    },
+    {
+      "pos": 44,
+      "id": "775",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 10.329,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 45,
+      "id": "161",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 2.327,
+      "credits": 0.06962745936981758,
+      "raw_content": "Based on the sentence structure, William likes to be outside more than Kyle, so William would spend time arguing for getting a pool. The correct answer is:\n\n1"
+    },
+    {
+      "pos": 46,
+      "id": "1130",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 5.186,
+      "credits": 0.06984596019900498,
+      "raw_content": "Based on the context, Joel was impatient while Robert wasn't. An impatient person would be more likely to use bronzer to quickly get a tan look. Therefore, Joel used bronzer.\n\nAnswer: 1"
+    },
+    {
+      "pos": 47,
+      "id": "600",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 4.566,
+      "credits": 0.06973670978441128,
+      "raw_content": "Based on the pronoun reference and sentence structure, \"he\" refers to Lawrence being excited about Neil's training. Lawrence is excited about Neil becoming a race car driver.\n\nAnswer: 2"
+    },
+    {
+      "pos": 48,
+      "id": "1266",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 15.976,
+      "credits": 0.0748184776119403,
+      "raw_content": "Let me analyze the sentence structure and logic:\n\nThe sentence is: \"She chose the black car over the green car, because the _ has more brighter color.\"\n\nThe phrase \"more brighter\" is incorrect grammar (should be either \"brighter\" or \"more bright\"), but looking at the logical flow:\n- She chose the black car OVER the green car\n- The reason given is \"because the _ has more brighter color\"\n- If she chose the black car, it must be because the black car has the brighter color\n\nHowever, wait - if she chose the black car OVER the green car, then the black car is her preference. The reason would typically explain why she prefers the black car, meaning the black car should have the brighter color.\n\nBut actually, looking more carefully: \"has more brighter color\" suggests a comparison where one color is brighter. If she chose the black car, then presumably the black car has some desirable quality that made her choose it. So the blank should be \"black car\".\n\nLet me check: \"She chose the black car over the green car, because the black car has more brighter color.\"\n\nThat makes logical sense - she chose the black car because it has a brighter color.\n\nIf it were \"green car\": \"She chose the black car over the green car, because the green car has more brighter color.\" That doesn't make sense - why would she choose the black car if the green car has a brighter color?\n\nSo the correct answer is:\n\n1. black car\n\nTherefore, I should answer with just the number:\n\n1"
+    },
+    {
+      "pos": 49,
+      "id": "740",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 3.65,
+      "credits": 0.07070700165837479,
+      "raw_content": "Looking at the sentence structure and logic:\n\n\"The market was going out of business so they sold their products but not the lots as the _ were useless.\"\n\nThe sentence says they sold their products but NOT the lots, because the lots were useless. The blank needs to refer to the things they didn't sell (the lots), not the things they did sell (the products).\n\nIf the lots were useless, that explains why they didn't sell them.\n\n2"
+    },
+    {
+      "pos": 50,
+      "id": "1182",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 11.884,
+      "credits": 0.06911226533996684,
+      "raw_content": "2"
+    },
+    {
+      "pos": 51,
+      "id": "393",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 11.842,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 52,
+      "id": "142",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.881,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 53,
+      "id": "93",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.719,
+      "credits": 0.06910007296849088,
+      "raw_content": "1"
+    },
+    {
+      "pos": 54,
+      "id": "466",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 6.471,
+      "credits": 0.0709131177446103,
+      "raw_content": "Based on the sentence structure, \"the\" refers to something that was too tiny. Since the speaker says \"I did not see the sign on the billboard on the highway because the ______ was too tiny,\" the most logical thing that could be too tiny is the sign itself, not the billboard.\n\nIf the billboard was too tiny, the speaker would likely have noticed it. But if the sign on the billboard was too tiny, that explains why they didn't see it.\n\nAnswer: 1"
+    },
+    {
+      "pos": 55,
+      "id": "592",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.724,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 56,
+      "id": "163",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.91,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 57,
+      "id": "206",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 4.754,
+      "credits": 0.07157404311774461,
+      "raw_content": "Let's analyze the sentence logically:\n\n\"Paint was applied to the chairs but not the tables, since the _ were old.\"\n\nThe word \"since\" introduces a reason or explanation for why paint was applied to the chairs but not the tables. If the chairs were old, that would explain why paint was applied to them (to refresh/restore them). If the tables were old, that wouldn't explain why paint was NOT applied to them - actually, if tables were old, you might expect paint to be applied to them too.\n\nTherefore, the logical completion is that the chairs were old, which explains why paint was applied to them but not to the (presumably newer) tables.\n\n2"
+    },
+    {
+      "pos": 58,
+      "id": "928",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 3.529,
+      "credits": 0.07068261691542288,
+      "raw_content": "Let's analyze the sentence:\n\n\"Although Amy worked harder and longer than Rebecca, _ was a more wealthy person overall.\"\n\nThe word \"Although\" introduces a contrast. The first part says Amy worked harder and longer than Rebecca. The second part contrasts with that by saying someone is more wealthy.\n\nTypically, the contrast would be: although Amy worked harder, Rebecca was wealthier. So the blank should be \"Rebecca\".\n\n**Answer:** 2"
+    },
+    {
+      "pos": 59,
+      "id": "747",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 11.965,
+      "credits": 0.06910616915422886,
+      "raw_content": "2"
+    },
+    {
+      "pos": 60,
+      "id": "333",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.792,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 61,
+      "id": "758",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.832,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 62,
+      "id": "727",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.899,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 63,
+      "id": "429",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.75,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 64,
+      "id": "546",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.859,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 65,
+      "id": "146",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.69,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 66,
+      "id": "1247",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.765,
+      "credits": 0.06905739966832504,
+      "raw_content": "2"
+    },
+    {
+      "pos": 67,
+      "id": "350",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 6.859,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 68,
+      "id": "1093",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.231,
+      "credits": 0.07045250082918741,
+      "raw_content": "The correct answer is 2. Benjamin. \n\nThe sentence reads: \"While shopping at the mall, Kevin asked Benjamin to help find a red shirt to wear because _ was great at clothing budgeting.\" Since Kevin asked Benjamin for help, it follows that Benjamin is the one who is great at clothing budgeting, making him the logical choice for the blank.\n\nAnswer: 2"
+    },
+    {
+      "pos": 69,
+      "id": "334",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.94,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 70,
+      "id": "946",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 2.229,
+      "credits": 0.0690452072968491,
+      "raw_content": "2"
+    },
+    {
+      "pos": 71,
+      "id": "777",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.85,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 72,
+      "id": "552",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.695,
+      "credits": 0.07167129353233831,
+      "raw_content": "Based on the sentence structure and logical analysis:\n\nThe sentence states \"The children were not vaccinated, which was fine with Betty but annoyed Mary.\" This tells us that Betty was fine with the children not being vaccinated, while Mary was annoyed by it.\n\nThe second part \"_ knew they didn't make kids autistic\" refers to someone who knew that vaccines didn't make kids autistic. Logically, this would be Betty - because she was fine with the children not being vaccinated, meaning she likely believed vaccines were safe (didn't cause autism). Mary, being annoyed, would presumably want them vaccinated, which might suggest she believed the opposite.\n\nTherefore, Betty is the one who knew vaccines didn't make kids autistic.\n\n2"
+    },
+    {
+      "pos": 73,
+      "id": "1140",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 4.405,
+      "credits": 0.07029457711442787,
+      "raw_content": "This is a pronoun reference question. The blank needs a pronoun that refers to whose excitement is being described. The sentence says \"Brett's street\" - the street belongs to Brett. Jason is driving on Brett's street. The excitement would logically be Brett's excitement at seeing Jason zooming down his street too fast.\n\nAnswer: 2"
+    },
+    {
+      "pos": 74,
+      "id": "449",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.809,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 75,
+      "id": "664",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.827,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 76,
+      "id": "114",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 3.633,
+      "credits": 0.07054317412935325,
+      "raw_content": "Looking at the sentence: \"Betty drank chocolate shakes while Elena drank carrot juice, and _ had a very healthy diet.\"\n\nThe logical reasoning is:\n- Chocolate shakes are typically not considered very healthy\n- Carrot juice is generally considered healthy\n- Therefore, the person with the healthy diet would be Elena, who drank carrot juice\n\nThe correct option to fill in the blank is Elena.\n\nAnswer: 2"
+    },
+    {
+      "pos": 77,
+      "id": "469",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 3.009,
+      "credits": 0.0701672305140962,
+      "raw_content": "Based on the sentence structure: \"Joel complained to Ian about the condition of the house. _ preferred a messy space.\"\n\nJoel is the one complaining about the condition, so it's Joel who doesn't like the messy space. Therefore, Ian must be the one who prefers a messy space.\n\n2"
+    },
+    {
+      "pos": 78,
+      "id": "646",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.859,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 79,
+      "id": "821",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.806,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 80,
+      "id": "548",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.453,
+      "credits": 0.07150156218905473,
+      "raw_content": "Looking at the sentence structure:\n\n\"Anxiety is a feeling Rebecca gets when she has face Erin who is a probation officer, _ does not a fear of authority.\"\n\nThe blank should logically refer to \"Rebecca\" because:\n- The anxiety is described as a feeling Rebecca gets\n- The clause after the comma should connect back to Rebecca to explain that despite facing Erin (the probation officer), Rebecca does NOT have a fear of authority\n\nIf Erin didn't have a fear of authority, that wouldn't contrast with Rebecca's anxiety about facing her. The contrast is between Rebecca's anxiety and the fact that she doesn't actually have a fear of authority.\n\n2"
+    },
+    {
+      "pos": 81,
+      "id": "135",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.701,
+      "credits": 0.06910007296849088,
+      "raw_content": "1"
+    },
+    {
+      "pos": 82,
+      "id": "432",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 7.275,
+      "credits": 0.0712283880597015,
+      "raw_content": "Looking at the sentence: \"John decided to grow a new breed of plant in his garden but the _ is big.\"\n\nThe blank refers to something that is \"big\" in the context of John's gardening activity. The sentence structure suggests the blank refers to the new element he's introducing - \"a new breed of plant\" - not the garden itself. The contrast word \"but\" indicates that despite his decision to grow this new plant, there's something about it that's \"big\" (likely referring to its size or growth potential).\n\nSo the correct answer is: plant\n\nAnswer: 2"
+    },
+    {
+      "pos": 83,
+      "id": "1161",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 4.417,
+      "credits": 0.07024609618573797,
+      "raw_content": "Based on the sentence, the blank should refer to what became smooth. The sentence says \"The floor started to have scratches when people's shoe started dragging on it.\" Then it says \"The _ was smooth.\" This implies that before it got scratches, the floor was smooth.\n\nSo the correct option is: 1\n\n1"
+    },
+    {
+      "pos": 84,
+      "id": "644",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.72,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 85,
+      "id": "435",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 23.182,
+      "credits": 0.0700094991708126,
+      "raw_content": "Based on the sentence structure, the pronoun \"_\" refers to the last person mentioned before it. The sentence says \"Angela loved to wear sun glasses but Jessica didn't.\" The last person mentioned is \"Jessica,\" so the blank should be filled with Jessica.\n\n2"
+    },
+    {
+      "pos": 86,
+      "id": "1022",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 15.091,
+      "credits": 0.07786298839137645,
+      "raw_content": "Let's analyze this logically. The sentence says John signed a warranty contract for the tablet, but did NOT purchase insurance for the phone. The reason given is \"because the _ was likely to be damaged.\"\n\nSince he already has a warranty for the tablet (which typically covers damage or defects), he wouldn't need insurance for it. But he didn't purchase insurance for the phone, implying the phone is NOT likely to be damaged, so insurance would be unnecessary.\n\nHowever, looking at the sentence structure: \"because the _ was likely to be damaged\" - if we put \"phone\" in the blank, it would mean he didn't buy insurance for the phone because the phone was likely to be damaged. That doesn't make sense - if something is likely to be damaged, you WOULD want insurance.\n\nIf we put \"tablet\" in the blank, it would mean he didn't buy insurance for the phone because the tablet was likely to be damaged. That also doesn't make sense because the tablet already has a warranty.\n\nWait, let me reconsider. The sentence is a bit ambiguous, but I think the most logical reading is: He didn't purchase insurance for the phone because the phone was NOT likely to be damaged (implied). But the blank says \"was likely to be damaged\" - so we need the opposite meaning.\n\nActually, re-reading: \"because the _ was likely to be damaged.\" If we put \"tablet\" in the blank, it suggests he didn't buy insurance for the phone because the tablet (not the phone) was likely to be damaged. That's illogical because the tablet's damage likelihood doesn't relate to phone insurance.\n\nIf we put \"phone\" in the blank, it suggests he didn't buy insurance for the phone because the phone was likely to be damaged. That's contradictory - why wouldn't you insure something likely to be damaged?\n\nI think there might be a double negative or implicit reasoning: He didn't buy insurance for the phone BECAUSE [it was the tablet that was likely to be damaged, not the phone]. So he focused protection on the tablet (with warranty) and didn't bother with phone insurance since the phone wasn't the risk.\n\nSo the blank should be \"tablet\" - the tablet was likely to be damaged, so he got a warranty for it, but didn't get insurance for the phone.\n\n1"
+    },
+    {
+      "pos": 87,
+      "id": "810",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 3.06,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 88,
+      "id": "939",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.735,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 89,
+      "id": "292",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.754,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 90,
+      "id": "542",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.733,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 91,
+      "id": "505",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.65,
+      "credits": 0.07077977114427861,
+      "raw_content": "Looking at this sentence, we need to determine who stuck to their routine. The sentence structure shows a contrast: Ian was tired of trying new diets **while** Steven had luck with one. \n\nThe word \"so\" indicates a consequence or result. Since Steven had luck with his diet, it would make sense that Steven stuck to his routine (the one that worked for him). Ian, being tired of trying new diets, would likely not stick to a routine.\n\n2"
+    },
+    {
+      "pos": 92,
+      "id": "1103",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.677,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 93,
+      "id": "538",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 2.23,
+      "credits": 0.06930599668325041,
+      "raw_content": "Based on the sentence structure and logical flow, the correct option is:\n\n1"
+    },
+    {
+      "pos": 94,
+      "id": "1197",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.87,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 95,
+      "id": "877",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.962,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 96,
+      "id": "1195",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.856,
+      "credits": 0.06906349585406302,
+      "raw_content": "1"
+    },
+    {
+      "pos": 97,
+      "id": "817",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.719,
+      "credits": 0.06908178441127696,
+      "raw_content": "1"
+    },
+    {
+      "pos": 98,
+      "id": "741",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.347,
+      "credits": 0.0704341160862355,
+      "raw_content": "Based on the sentence structure:\n\n\"Patricia has a trouble with training her horse and wants Tanya's help, because _ wants her horse to behave.\"\n\nThe blank refers to the person who wants the horse to behave. Since Patricia is the one having trouble training her horse and wants Tanya's help, it's Patricia who wants her horse to behave.\n\nAnswer: 1"
+    },
+    {
+      "pos": 99,
+      "id": "283",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 4.597,
+      "credits": 0.0698702487562189,
+      "raw_content": "The pronoun \"_\" refers back to the person who will be going on vacation, which is Brian (since he asked Nick to feed the rabbit). So the blank should be filled with \"Brian\".\n\nAnswer: 1"
+    },
+    {
+      "pos": 100,
+      "id": "1043",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.758,
+      "credits": 0.06905739966832504,
+      "raw_content": "1"
+    },
+    {
+      "pos": 101,
+      "id": "1010",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.83,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 102,
+      "id": "186",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.734,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 103,
+      "id": "96",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 12.056,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 104,
+      "id": "224",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 5.694,
+      "credits": 0.07258691210613599,
+      "raw_content": "Let me analyze this sentence to determine the correct option.\n\nThe sentence structure is: \"It seemed more likely that Brett would wear a fedora rather than Justin because _ did not often dress stylishly.\"\n\nThe logic: If it's more likely that Brett would wear a fedora rather than Justin, then we need to explain why Brett is the more likely one. The \"because\" clause should provide the reason for Brett being more likely to wear the fedora.\n\nIf Brett \"did not often dress stylishly,\" that would make him LESS likely to wear a stylish fedora, not more likely. So that doesn't make sense.\n\nIf Justin \"did not often dress stylishly,\" then Brett (who presumably does dress stylishly) would be more likely to wear a fedora. This makes logical sense.\n\nTherefore, the blank should be \"Justin\" to complete the reasoning that Brett is more likely to wear a fedora because Justin doesn't dress stylishly.\n\n2"
+    },
+    {
+      "pos": 105,
+      "id": "313",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.763,
+      "credits": 0.06910007296849088,
+      "raw_content": "1"
+    },
+    {
+      "pos": 106,
+      "id": "327",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.787,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 107,
+      "id": "1221",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.688,
+      "credits": 0.06911226533996684,
+      "raw_content": "2"
+    },
+    {
+      "pos": 108,
+      "id": "130",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 3.7,
+      "credits": 0.06955459369817579,
+      "raw_content": "2\n\nThe sentence structure indicates that the stronger health is attributed to not being a cigar smoker, so William must be the cigar smoker."
+    },
+    {
+      "pos": 109,
+      "id": "788",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 2.826,
+      "credits": 0.06998530679933666,
+      "raw_content": "Based on the sentence context: Maria planned to spring clean and told Katrina they should help too. The blank follows with \"_ expected her help.\" The \"her\" refers to Maria, so the person expecting Maria's help would be Katrina.\n\nAnswer: 2"
+    },
+    {
+      "pos": 110,
+      "id": "781",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 12.045,
+      "credits": 0.07060994361525705,
+      "raw_content": "Let's analyze the sentence structure:\n\n\"Adam decided to shave Denniss beard before the reuinion, but _ thought it was too short.\"\n\nThe pronoun \"it\" refers to Dennis's beard (which Adam shaved). So the person who thought the beard was too short would be the person whose beard was shaved - Dennis.\n\nTherefore the blank should be filled with \"Dennis\" (option 2).\n\n2"
+    },
+    {
+      "pos": 111,
+      "id": "1220",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.828,
+      "credits": 0.06911226533996684,
+      "raw_content": "2"
+    },
+    {
+      "pos": 112,
+      "id": "958",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.699,
+      "credits": 0.06911836152570482,
+      "raw_content": "2"
+    },
+    {
+      "pos": 113,
+      "id": "1083",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.734,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 114,
+      "id": "514",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.871,
+      "credits": 0.07009446102819238,
+      "raw_content": "2\n\nThe answer is 2 because the sentence logically implies that the brush is soft, which would explain why it couldn't clean the stain effectively. A soft brush would be ineffective at removing a tough stain, while a stain being soft doesn't explain why it couldn't be cleaned."
+    },
+    {
+      "pos": 115,
+      "id": "1133",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 7.329,
+      "credits": 0.07175606301824212,
+      "raw_content": "Let me analyze this sentence carefully.\n\nThe sentence says: \"The lady was blushing when she walked passed Amy but not Carrie because _ was intrigued by her.\"\n\nThe key logical relationship is:\n- The lady was blushing when she walked passed Amy\n- She was NOT blushing when she walked passed Carrie\n- The reason given is \"because _ was intrigued by her\"\n\nFor the lady to blush, she would need to be intrigued by someone. If she blushed when passing Amy but not when passing Carrie, then she must be intrigued by Amy, not Carrie. So \"Amy\" must be the one who was intrigued by her, causing her to blush.\n\nTherefore, the blank should be filled with \"Amy\".\n\nAnswer: 1"
+    },
+    {
+      "pos": 116,
+      "id": "23",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 15.01,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 117,
+      "id": "234",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 15.645,
+      "credits": 0.07151346600331675,
+      "raw_content": "Let me analyze this sentence carefully:\n\n\"Elena enjoyed yoga classes while Amy preferred other forms of exercise; this was because _ was inflexible.\"\n\nThe key is understanding who \"this\" refers to. The sentence sets up a contrast between Elena (who enjoyed yoga) and Amy (who preferred other forms of exercise). The reason given is \"because _ was inflexible.\"\n\nIf someone is inflexible, they would be less likely to enjoy yoga (which requires flexibility), and would therefore prefer other forms of exercise. Since Amy preferred other forms of exercise, the logical implication is that Amy was inflexible.\n\nTherefore, the blank should be filled with \"Amy\".\n\nAnswer: 2"
+    },
+    {
+      "pos": 118,
+      "id": "1099",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 2.504,
+      "credits": 0.06982167164179105,
+      "raw_content": "Based on the sentence structure and context:\n\nMegan is the one who sentenced Jennifer to probation, meaning Megan is enforcing/obeying the laws that are written.\n\nTherefore, the correct answer is:\n\n1"
+    },
+    {
+      "pos": 119,
+      "id": "601",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.821,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 120,
+      "id": "890",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 10.298,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 121,
+      "id": "323",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 5.658,
+      "credits": 0.07110704145936982,
+      "raw_content": "Looking at the sentence: \"The girl used the comb to try and brush her hair but the _ was too soft.\"\n\nThe girl is using a comb to brush her hair. The comb is the tool being used, and if it's \"too soft,\" that would mean the comb itself (the bristles) is too soft to effectively brush hair. Hair can be soft, but in this context, it's the comb's property that's being described as too soft for brushing.\n\nTherefore, the correct word to fill in the blank is \"comb\".\n\nAnswer: 2"
+    },
+    {
+      "pos": 122,
+      "id": "929",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 6.045,
+      "credits": 0.07030105804311776,
+      "raw_content": "Based on the sentence: \"James wanted to write a list of what he can do for Christmas and he ended up using all the pages in the notepad. The _ is long.\"\n\nThe logical choice is \"list\" because James was writing a list that filled all the pages, suggesting the list itself is long.\n\n2"
+    },
+    {
+      "pos": 123,
+      "id": "6",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.07,
+      "credits": 0.07022800000000001,
+      "raw_content": "Based on the sentence structure and meaning, the correct word to fill in the blank is \"home\" (option 1).\n\nThe sentence contrasts \"my parents' home\" with \"my house now\", suggesting the quality difference comes from the parents' home being sophisticated, not the physical house itself.\n\nAnswer: 1"
+    },
+    {
+      "pos": 124,
+      "id": "539",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.779,
+      "credits": 0.06908178441127696,
+      "raw_content": "1"
+    },
+    {
+      "pos": 125,
+      "id": "1025",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 12.163,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 126,
+      "id": "365",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.04,
+      "credits": 0.06935486235489222,
+      "raw_content": "2\n\nPaper cups are strong, which is why Mark prefers them."
+    },
+    {
+      "pos": 127,
+      "id": "1039",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 20.799,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 128,
+      "id": "217",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.793,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 129,
+      "id": "611",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 10.238,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 130,
+      "id": "765",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.741,
+      "credits": 0.06911836152570482,
+      "raw_content": "1"
+    },
+    {
+      "pos": 131,
+      "id": "330",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 7.601,
+      "credits": 0.07090702155887232,
+      "raw_content": "Based on the grammatical structure and logical reasoning:\n\nThe sentence states: \"In the accident the vehicle of Nelson received more damage than that of Justin, since _ vehicle was bigger.\"\n\nThe blank should refer to the person whose vehicle was bigger. Since Nelson's vehicle received more damage, and the reason given is that someone's vehicle was bigger, the logical connection is that Nelson's vehicle was bigger (which would cause it to receive more damage in an accident).\n\nTherefore, the correct answer is Nelson.\n\nAnswer: 1"
+    },
+    {
+      "pos": 132,
+      "id": "1104",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.728,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 133,
+      "id": "1086",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 23.065,
+      "credits": 0.07018542288557214,
+      "raw_content": "Based on the sentence structure, the blank refers to the person who is currently working. The sentence states \"Tanya recently finished filling out a job application but not Megan because _ is currently working.\"\n\nThe logical interpretation is that Megan is currently working, so she didn't need to fill out a job application.\n\n2"
+    },
+    {
+      "pos": 134,
+      "id": "1",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 11.943,
+      "credits": 0.0690452072968491,
+      "raw_content": "2"
+    },
+    {
+      "pos": 135,
+      "id": "1226",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 12.05,
+      "credits": 0.06915445771144278,
+      "raw_content": "2\n\nAnswer: 2"
+    },
+    {
+      "pos": 136,
+      "id": "663",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.783,
+      "credits": 0.06905130348258706,
+      "raw_content": "2"
+    },
+    {
+      "pos": 137,
+      "id": "1000",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 7.841,
+      "credits": 0.07288399004975124,
+      "raw_content": "Let me analyze this sentence carefully:\n\n\"The doctor felt more sympathy for Aaron than Ryan because _ had a curable illness and great insurance.\"\n\nThe structure is comparing sympathy for Aaron vs Ryan. The doctor felt more sympathy for Aaron than Ryan. The reason given is \"because _ had a curable illness and great insurance.\"\n\nIf the doctor feels more sympathy for Aaron, it would be because Aaron has the curable illness and great insurance. The doctor feels sympathy for the person who is sick but has good insurance, which would make the situation more sympathetic (having insurance reduces financial burden, so the sympathy is more about the illness itself).\n\nHowever, looking at the logic: \"The doctor felt more sympathy for Aaron than Ryan because _ had a curable illness and great insurance.\" This means the blank refers to the person who has the curable illness and insurance. The doctor feels more sympathy for the person with the illness (Aaron) compared to Ryan.\n\nTherefore, the blank should be \"Aaron\" who has the curable illness and insurance.\n\nAnswer: 1"
+    },
+    {
+      "pos": 138,
+      "id": "39",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 16.586,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 139,
+      "id": "229",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.709,
+      "credits": 0.0690452072968491,
+      "raw_content": "2"
+    },
+    {
+      "pos": 140,
+      "id": "743",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.348,
+      "credits": 0.07057384742951907,
+      "raw_content": "Looking at the sentence structure: Randy was going to see an X-rated film but was stopped on the sidewalk and yelled at by Nick. The anger showed on _'s face.\n\nThe sentence says Randy was yelled at by Nick. The person who yelled (Nick) would be angry, not the person who was yelled at (Randy). Therefore, the anger would show on Nick's face.\n\n2"
+    },
+    {
+      "pos": 141,
+      "id": "629",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.936,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 142,
+      "id": "490",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 6.48,
+      "credits": 0.07040982752902157,
+      "raw_content": "Based on the context of the sentence, \"Cynthia had to pee after one large coffee but Betty did not as ___ had a very small bladder,\" the logical answer is that Cynthia is the one with the very small bladder, since she had to pee after the coffee while Betty did not.\n\nTherefore, the blank should be filled with option 1 (Cynthia).\n\n1"
+    },
+    {
+      "pos": 143,
+      "id": "118",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 2.687,
+      "credits": 0.069833864013267,
+      "raw_content": "The correct answer is 2 because the sentence says \"they didn't fit because the ____ were too massive,\" referring to the books being too large for the leaves to fit inside them.\n\nAnswer: 2"
+    },
+    {
+      "pos": 144,
+      "id": "493",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 11.508,
+      "credits": 0.07007017247097845,
+      "raw_content": "The correct answer is 2. The sentence contrasts Robert with Joel, stating Robert was \"not as stoic as Joel\" and that \"_ tended to handle things gracefully.\" Since Joel is described as more stoic, he would be the one handling things gracefully.\n\nAnswer: 2"
+    },
+    {
+      "pos": 145,
+      "id": "175",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 6.075,
+      "credits": 0.07114361857379768,
+      "raw_content": "Based on logical reasoning:\n\nThe sentence says \"The history of the village is more intriguing than the history of the city because the _ is very new.\" \n\nIf the history of the village is more intriguing than the history of the city, it suggests that the village has more interesting history. The reason given is \"because the _ is very new.\" This implies that whatever is \"very new\" doesn't have much history, so it would be the city that is very new and therefore has less intriguing history.\n\nThe blank should be \"city\" (option 2).\n\n2"
+    },
+    {
+      "pos": 146,
+      "id": "995",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 12.038,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 147,
+      "id": "141",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 12.021,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 148,
+      "id": "1090",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 11.057,
+      "credits": 0.07361187728026534,
+      "raw_content": "Let me analyze this sentence carefully.\n\nThe sentence structure is: \"When it came to taking care of elderly people, Adam was suited for the job more than Brian because _ lived with younger people longer.\"\n\nThe key information: Adam is better suited for taking care of elderly people because someone \"lived with younger people longer.\"\n\nIf someone lived with younger people longer, they would have more experience with younger people, not elderly people. For taking care of elderly people, you'd want someone who has lived with elderly people longer, not younger people.\n\nWait, let me think about this differently. The sentence says Adam is MORE suited than Brian for taking care of ELDERLY people because someone lived with YOUNGER people longer. This seems contradictory - living with younger people would make someone better at dealing with younger people, not elderly people.\n\nActually, I think the sentence might be poorly constructed. But based on logic: if Adam is better suited for elderly care, then he probably lived with elderly people longer, not younger people. So the blank should refer to Brian - Brian lived with younger people longer, which makes him less suited for elderly care.\n\nTherefore, Brian lived with younger people longer, making Adam relatively better suited for elderly care.\n\n2"
+    },
+    {
+      "pos": 149,
+      "id": "257",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 5.656,
+      "credits": 0.07120458043117744,
+      "raw_content": "Let's analyze the sentence:\n\n\"I was told my eyes are failing so I need to get glasses or contacts. I don't think I'll get the contacts since the _ seem less comfortable.\"\n\nThe speaker is considering both glasses and contacts, but decides not to get contacts because \"the _ seem less comfortable.\" The blank should refer to contacts because the speaker is explaining why they're choosing against contacts.\n\nThe logic is: \"I don't think I'll get the contacts since the contacts seem less comfortable.\"\n\nTherefore, the correct answer is: 2\n\nAnswer: 2"
+    },
+    {
+      "pos": 150,
+      "id": "262",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 8.86,
+      "credits": 0.07412097512437811,
+      "raw_content": "Based on the sentence structure and logical reasoning: \"The woman moved the urn in front of the vase on the shelf because the ______ was attractive.\"\n\nThe woman moved the urn in front of the vase, which suggests she positioned the urn where it could be seen better or showcased. If she moved the urn in front of something else, it's likely because the urn itself is attractive and she wants to display it prominently by putting it in front of the vase.\n\nHowever, let's think carefully: She moved the urn in front of the vase. The prepositional phrase \"in front of\" indicates spatial positioning. If she's placing the urn in front of the vase, she's making the urn more visible. The reason given is \"because the ______ was attractive.\" If the vase was attractive, she might move it to the front, not put something else in front of it. If the urn was attractive, she would move it to a prominent position (in front of the vase).\n\nBut there's also the possibility that the vase is attractive and she wants to showcase it, so she moves the urn out of the way (in front of the vase would actually block it). That doesn't make sense - if the vase is attractive, you wouldn't put something in front of it.\n\nTherefore, the urn must be attractive, and she positions it prominently by moving it in front of the vase.\n\n2"
+    },
+    {
+      "pos": 151,
+      "id": "973",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 13.126,
+      "credits": 0.07020380762852405,
+      "raw_content": "Based on the sentence structure and logical reasoning:\n\nThe sentence says Megan wanted to be a welder (which typically requires trade school) and Patricia wanted to be an engineer (which typically requires university). The blank refers to who went to trade school instead of university, which would be Megan.\n\nAnswer: 1"
+    },
+    {
+      "pos": 152,
+      "id": "1125",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.715,
+      "credits": 0.0703128656716418,
+      "raw_content": "Based on the sentence structure and meaning:\n\nThe sentence says \"Logan could eat gluten while Adam could not\" - this means Adam has dietary restrictions. Then it says \"_ always had a smaller variety of foods to choose from.\" The logical conclusion is that the person with dietary restrictions (who cannot eat gluten) would have fewer food options.\n\n2"
+    },
+    {
+      "pos": 153,
+      "id": "338",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.84,
+      "credits": 0.06911226533996684,
+      "raw_content": "2"
+    },
+    {
+      "pos": 154,
+      "id": "1080",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.454,
+      "credits": 0.06917265008291874,
+      "raw_content": "The correct answer is: 1"
+    },
+    {
+      "pos": 155,
+      "id": "1242",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.744,
+      "credits": 0.06917322719734662,
+      "raw_content": "2"
+    },
+    {
+      "pos": 156,
+      "id": "866",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 10.28,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 157,
+      "id": "433",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.741,
+      "credits": 0.06907568822553899,
+      "raw_content": "1"
+    },
+    {
+      "pos": 158,
+      "id": "411",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.687,
+      "credits": 0.06905739966832504,
+      "raw_content": "2"
+    },
+    {
+      "pos": 159,
+      "id": "638",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.771,
+      "credits": 0.06910007296849088,
+      "raw_content": "1"
+    },
+    {
+      "pos": 160,
+      "id": "764",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 2.777,
+      "credits": 0.07002169154228856,
+      "raw_content": "The musician liked playing at the auditorium more than at the park because he sounded louder at the auditorium. The blank should be filled with \"auditorium\" (option 1) since that's the place where he sounded louder and thus preferred playing.\n\n1"
+    },
+    {
+      "pos": 161,
+      "id": "897",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.739,
+      "credits": 0.06914884245439469,
+      "raw_content": "2"
+    },
+    {
+      "pos": 162,
+      "id": "1059",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 10.409,
+      "credits": 0.06924541956882255,
+      "raw_content": "The correct answer is 1.\n\nAnswer: 1"
+    },
+    {
+      "pos": 163,
+      "id": "924",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.809,
+      "credits": 0.06910616915422886,
+      "raw_content": "2"
+    },
+    {
+      "pos": 164,
+      "id": "247",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.742,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 165,
+      "id": "507",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 6.202,
+      "credits": 0.07094340630182422,
+      "raw_content": "Based on the sentence structure, the pronoun \"he\" in the relative clause \"since he had frequently experienced childhood abuse\" refers to the person who experienced the abuse. The sentence says that Nick struggled with unresolved trauma that Ian couldn't understand. For Ian to not understand Nick's trauma due to childhood abuse, it would make sense that Ian had not experienced it himself. Therefore, the person who frequently experienced childhood abuse would be Nick.\n\nThe blank should be filled with \"Nick\" (option 1).\n\nAnswer: 1"
+    },
+    {
+      "pos": 166,
+      "id": "460",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 12.133,
+      "credits": 0.07453339966832505,
+      "raw_content": "Looking at the sentence structure: \"The girl put her money in the bag instead of her pocket although the bully would look in the _ .\"\n\nThe word \"instead of\" creates a contrast between two options - the bag and the pocket. The girl chose the bag \"instead of\" her pocket. The \"although\" clause introduces a reason why this choice might not make sense - because the bully would look in the place where she actually put the money (the bag).\n\nIf the girl put the money in the bag (not in her pocket), and she did this \"although the bully would look in the [bag]\", then her action doesn't seem logical. However, if she put the money in the bag \"although the bully would look in the [pocket]\", then her action makes more sense - she's putting it in the bag even though the bully would check the pocket.\n\nBut let me read it carefully: \"The girl put her money in the bag instead of her pocket although the bully would look in the _.\"\n\nThe \"although\" indicates that despite the bully's expected action, she still chose the bag. If the bully would look in the bag, why would she put her money there? That would be illogical. If the bully would look in the pocket, then putting money in the bag makes sense as an avoidance strategy.\n\nSo the logical completion is that the bully would look in the pocket, making her choice to use the bag a smart one.\n\nAnswer: 1\n\n2"
+    },
+    {
+      "pos": 167,
+      "id": "131",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.951,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 168,
+      "id": "692",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 10.408,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 169,
+      "id": "43",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 10.329,
+      "credits": 0.06914274626865671,
+      "raw_content": "2"
+    },
+    {
+      "pos": 170,
+      "id": "1204",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.837,
+      "credits": 0.06913665008291874,
+      "raw_content": "1"
+    },
+    {
+      "pos": 171,
+      "id": "1134",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.535,
+      "credits": 0.069845864013267,
+      "raw_content": "Based on the context, the sentence mentions that Dennis's home burned down, but Donald's was spared. The phrase \"now ______ is grateful\" logically refers to Donald, whose home was spared from the fire.\n\n2"
+    },
+    {
+      "pos": 172,
+      "id": "471",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 1.812,
+      "credits": 0.06911226533996684,
+      "raw_content": "1"
+    },
+    {
+      "pos": 173,
+      "id": "1205",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 2.014,
+      "credits": 0.06934886235489222,
+      "raw_content": "The correct option is 2. cars\n\nAnswer: 2"
+    },
+    {
+      "pos": 174,
+      "id": "14",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.719,
+      "credits": 0.06913665008291874,
+      "raw_content": "2"
+    },
+    {
+      "pos": 175,
+      "id": "145",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.713,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 176,
+      "id": "120",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.669,
+      "credits": 0.06907568822553899,
+      "raw_content": "2"
+    },
+    {
+      "pos": 177,
+      "id": "468",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.845,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 178,
+      "id": "138",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.7,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 179,
+      "id": "64",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.749,
+      "credits": 0.06915493864013268,
+      "raw_content": "2"
+    },
+    {
+      "pos": 180,
+      "id": "676",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.711,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 181,
+      "id": "1052",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.743,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 182,
+      "id": "487",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 2.599,
+      "credits": 0.06983976782752903,
+      "raw_content": "Based on the sentence structure and pronoun reference, \"Lindsey\" is the one who went into the woods to French kiss deer each year, which is why she was considered more masculine than Amy.\n\nAnswer: 1"
+    },
+    {
+      "pos": 183,
+      "id": "570",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.724,
+      "credits": 0.07084044444444444,
+      "raw_content": "Let's analyze the sentence logically:\n\n\"The wound responded quickly to the rubbing alcohol, but slowly to the ointment because the _ is more efficient.\"\n\nThe sentence structure shows a contrast: the wound responded quickly to rubbing alcohol and slowly to ointment. The reason given is \"because the _ is more efficient.\" Since rubbing alcohol produced a quick response, it must be the more efficient option.\n\nThe blank should be filled with \"rubbing alcohol\" (option 1).\n\nAnswer: 1"
+    },
+    {
+      "pos": 184,
+      "id": "994",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.732,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 185,
+      "id": "438",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 6.608,
+      "credits": 0.07076757877280267,
+      "raw_content": "Let's analyze the sentence logic:\n\n\"Christine had really good grammar but Cynthia didn't have good grammar because _ studied math in college.\"\n\nThe sentence structure implies that the reason Cynthia didn't have good grammar is because someone studied math in college. Since Christine had good grammar, it must be Cynthia who studied math in college, which explains why Cynthia didn't have good grammar.\n\nThe blank refers to the person who studied math, and that's Cynthia.\n\nAnswer: 2"
+    },
+    {
+      "pos": 186,
+      "id": "270",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 10.378,
+      "credits": 0.06908788059701493,
+      "raw_content": "2"
+    },
+    {
+      "pos": 187,
+      "id": "1169",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 10.303,
+      "credits": 0.06908178441127696,
+      "raw_content": "2"
+    },
+    {
+      "pos": 188,
+      "id": "1180",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 9.078,
+      "credits": 0.07185912106135987,
+      "raw_content": "Based on analyzing the sentence structure, we need to understand who hated to use a hookah. The sentence establishes that:\n\n1. \"Joseph loved to smoke cigarettes\"\n2. \"Derrick did not\" (implying Derrick did not love to smoke cigarettes)\n3. The blank refers to who \"hated to use a hookah\"\n\nThe word \"although\" indicates a contrast. Since Joseph loves cigarettes (one form of smoking), it would contrast if he hated hookahs (another form of smoking). Derrick doesn't love cigarettes, so it wouldn't be a strong contrast if he also hated hookahs.\n\nThe logical contrast is: Joseph loved cigarettes (smoking) **although** he hated hookahs (another smoking device).\n\nAnswer: 1\n\n2"
+    },
+    {
+      "pos": 189,
+      "id": "968",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 1.859,
+      "credits": 0.06906959203980101,
+      "raw_content": "2"
+    },
+    {
+      "pos": 190,
+      "id": "497",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.72,
+      "credits": 0.06906349585406302,
+      "raw_content": "2"
+    },
+    {
+      "pos": 191,
+      "id": "833",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 3.325,
+      "credits": 0.07043392371475954,
+      "raw_content": "The correct answer is 1 (Justin). \n\nThe sentence \"Justin went with Donald to the game because _ wanted to be the designated driver\" logically refers to Justin as the one who wanted to be the designated driver. Since Justin is the subject of the sentence and is going with Donald, it makes sense that Justin would be the one taking the responsibility of being the designated driver.\n\n1"
+    },
+    {
+      "pos": 192,
+      "id": "389",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 10.315,
+      "credits": 0.06912445771144281,
+      "raw_content": "2"
+    },
+    {
+      "pos": 193,
+      "id": "193",
+      "gold": "2",
+      "pred": "1",
+      "correct": false,
+      "e2e_s": 1.688,
+      "credits": 0.06905739966832504,
+      "raw_content": "1"
+    },
+    {
+      "pos": 194,
+      "id": "882",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.791,
+      "credits": 0.06910616915422886,
+      "raw_content": "2"
+    },
+    {
+      "pos": 195,
+      "id": "725",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 11.882,
+      "credits": 0.06906959203980101,
+      "raw_content": "1"
+    },
+    {
+      "pos": 196,
+      "id": "867",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 1.757,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 197,
+      "id": "841",
+      "gold": "1",
+      "pred": "2",
+      "correct": false,
+      "e2e_s": 2.92,
+      "credits": 0.0690939767827529,
+      "raw_content": "2"
+    },
+    {
+      "pos": 198,
+      "id": "956",
+      "gold": "1",
+      "pred": "1",
+      "correct": true,
+      "e2e_s": 7.849,
+      "credits": 0.07257462354892205,
+      "raw_content": "Let me think through this logically.\n\nThe sentence says: \"James could not lift the bottle of water up to the table top because the _ is tall.\"\n\nWe need to determine what is tall that would make it difficult to lift the bottle to the table top.\n\n- If the **table** is tall, then lifting a bottle to a tall table would be difficult.\n- If the **bottle** is tall, that doesn't logically explain why James couldn't lift it up to the table top. The bottle being tall doesn't affect the ability to lift it; in fact, if anything, a taller bottle might be heavier but the sentence says \"tall\" not \"heavy.\"\n\nThe phrase \"because the _ is tall\" suggests the characteristic (tallness) makes lifting to the table top difficult. A tall table makes reaching the top difficult, whereas a tall bottle wouldn't necessarily prevent lifting it.\n\nSo the correct answer is **table**.\n\nAnswer: 1"
+    },
+    {
+      "pos": 199,
+      "id": "110",
+      "gold": "2",
+      "pred": "2",
+      "correct": true,
+      "e2e_s": 4.077,
+      "credits": 0.07099807960199006,
+      "raw_content": "Looking at the sentence structure and logic:\n\n\"Throughout the practice Rachel pushed the limits of Megan to get ready for the game because _ was the athlete.\"\n\nThe phrase \"pushed the limits of Megan\" indicates Rachel was pushing Megan's limits. The reason given is \"because _ was the athlete.\" Since Rachel is pushing Megan's limits, and the reason is that someone is \"the athlete,\" it makes sense that Megan is the athlete and needs to be pushed to get ready.\n\nTherefore, Megan is the athlete.\n\nAnswer: 2"
+    }
+  ]
+}

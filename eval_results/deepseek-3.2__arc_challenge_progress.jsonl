@@ -1,0 +1,200 @@
+{"pos": 2, "id": "Mercury_7219678", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.71, "credits": 0.06948413266998342, "raw_content": "A"}
+{"pos": 0, "id": "Mercury_7043820", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.725, "credits": 0.06907568822553899, "raw_content": "B"}
+{"pos": 3, "id": "AKDE&ED_2008_8_48", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.722, "credits": 0.06914274626865671, "raw_content": "A"}
+{"pos": 1, "id": "MCAS_2003_5_33", "gold": "C", "pred": "C", "correct": true, "e2e_s": 3.181, "credits": 0.06923418905472636, "raw_content": "C"}
+{"pos": 6, "id": "TIMSS_2007_8_pg109", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.705, "credits": 0.0690939767827529, "raw_content": "C"}
+{"pos": 4, "id": "Mercury_7210455", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.727, "credits": 0.06920980431177447, "raw_content": "C"}
+{"pos": 5, "id": "Mercury_407517", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.216, "credits": 0.06913665008291874, "raw_content": "C"}
+{"pos": 8, "id": "Mercury_402501", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.962, "credits": 0.06915493864013268, "raw_content": "B"}
+{"pos": 7, "id": "Mercury_SC_400134", "gold": "D", "pred": "A", "correct": false, "e2e_s": 5.713, "credits": 0.0719202752902156, "raw_content": "To investigate the life cycle of a monarch butterfly, you would need a tool that allows you to observe the various stages (egg, caterpillar, chrysalis, adult butterfly) without harming the organism. \n\nA sharp knife (A) could be used for dissection but would kill the butterfly.  \nA magnifying glass (B) would help observe small details like eggs or tiny caterpillars.  \nA long piece of string (C) is not relevant to observing life cycles.  \nA large jar with air holes (D) could be used to temporarily house and observe caterpillars as they grow and form chrysalises, allowing close-up observation of the entire life cycle.\n\nThe most helpful tool would be **D. a large jar with air holes in the top**."}
+{"pos": 10, "id": "Mercury_406777", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.511, "credits": 0.06914274626865671, "raw_content": "A"}
+{"pos": 11, "id": "Mercury_SC_416529", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.744, "credits": 0.06910616915422886, "raw_content": "B"}
+{"pos": 9, "id": "Mercury_400084", "gold": "D", "pred": "D", "correct": true, "e2e_s": 7.535, "credits": 0.07368589718076286, "raw_content": "Let's balance the chemical equation:\n\nGiven: CH₄ + □ O₂ → 2CO₂ + 4H₂O\n\nLeft side:\n- C: 1\n- H: 4  \n- O: 2□\n\nRight side:\n- C: 2\n- H: 8\n- O: (from CO₂) 4 + (from H₂O) 4 = 8\n\nTo balance:\n- Hydrogen: Left has 4, right has 8 → need 2CH₄ to match hydrogen\n- Carbon: With 2CH₄, left has 2C → matches right side's 2C\n- Oxygen: Right side has 8 oxygen atoms → need 4O₂ molecules (4 × 2 = 8 oxygen atoms)\n\nSo the balanced equation is: 2CH₄ + 4O₂ → 2CO₂ + 4H₂O\n\nTherefore, for the given equation with 1CH₄ on left and products as shown (2CO₂ + 4H₂O), we need 4 molecules of O₂ to balance it.\n\nD. 4"}
+{"pos": 13, "id": "Mercury_SC_400162", "gold": "D", "pred": "C", "correct": false, "e2e_s": 2.429, "credits": 0.06908178441127696, "raw_content": "C"}
+{"pos": 12, "id": "Mercury_SC_413549", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.919, "credits": 0.06930124709784412, "raw_content": "B"}
+{"pos": 14, "id": "Mercury_7056823", "gold": "B", "pred": "D", "correct": false, "e2e_s": 1.733, "credits": 0.06906349585406302, "raw_content": "D"}
+{"pos": 15, "id": "NAEP_2000_8_S11+10", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.764, "credits": 0.06915465008291874, "raw_content": "A. a magnet"}
+{"pos": 16, "id": "Mercury_7235638", "gold": "C", "pred": "B", "correct": false, "e2e_s": 1.967, "credits": 0.06919151575456053, "raw_content": "B"}
+{"pos": 19, "id": "TIMSS_2003_8_pg87", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.859, "credits": 0.06932563184079603, "raw_content": "B"}
+{"pos": 20, "id": "Mercury_SC_400052", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.784, "credits": 0.06905130348258706, "raw_content": "B"}
+{"pos": 21, "id": "Mercury_7236740", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.805, "credits": 0.06925857379767829, "raw_content": "B"}
+{"pos": 18, "id": "Mercury_175053", "gold": "D", "pred": "D", "correct": true, "e2e_s": 7.196, "credits": 0.0692829585406302, "raw_content": "D"}
+{"pos": 22, "id": "VASoL_2009_3_23", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.81, "credits": 0.06915493864013268, "raw_content": "D"}
+{"pos": 23, "id": "Mercury_SC_407400", "gold": "C", "pred": "A", "correct": false, "e2e_s": 2.033, "credits": 0.06933705472636816, "raw_content": "C. Make a table for recording data."}
+{"pos": 24, "id": "Mercury_7068583", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.86, "credits": 0.06903301492537316, "raw_content": "B"}
+{"pos": 17, "id": "Mercury_SC_LBS10662", "gold": "C", "pred": "C", "correct": true, "e2e_s": 12.038, "credits": 0.0690939767827529, "raw_content": "C"}
+{"pos": 25, "id": "Mercury_7139650", "gold": "C", "pred": "B", "correct": false, "e2e_s": 1.751, "credits": 0.0692280928689884, "raw_content": "B"}
+{"pos": 27, "id": "MCAS_2006_8_24", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.726, "credits": 0.0695694792703151, "raw_content": "A"}
+{"pos": 26, "id": "Mercury_SC_400985", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.729, "credits": 0.06920980431177447, "raw_content": "C"}
+{"pos": 28, "id": "Mercury_SC_405710", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.733, "credits": 0.06907568822553899, "raw_content": "D"}
+{"pos": 29, "id": "ACTAAP_2014_7_5", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.772, "credits": 0.06911226533996684, "raw_content": "D"}
+{"pos": 32, "id": "CSZ_2005_5_CSZ10021", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.696, "credits": 0.06924638142620233, "raw_content": "B"}
+{"pos": 30, "id": "Mercury_SC_412374", "gold": "C", "pred": "A", "correct": false, "e2e_s": 1.743, "credits": 0.06915493864013268, "raw_content": "A"}
+{"pos": 31, "id": "Mercury_SC_402985", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.759, "credits": 0.06907568822553899, "raw_content": "B"}
+{"pos": 33, "id": "AKDE&ED_2008_4_35", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.716, "credits": 0.06917932338308458, "raw_content": "D"}
+{"pos": 34, "id": "Mercury_7082758", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.808, "credits": 0.0690939767827529, "raw_content": "B"}
+{"pos": 35, "id": "Mercury_7057103", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.81, "credits": 0.06924028524046434, "raw_content": "C"}
+{"pos": 37, "id": "Mercury_7263183", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.795, "credits": 0.06910616915422886, "raw_content": "B"}
+{"pos": 36, "id": "MCAS_2006_9_43", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.702, "credits": 0.0702048656716418, "raw_content": "Momentum = mass × velocity  \nGiven: mass = 0.15 kg, velocity = 40 m/s  \nMomentum = 0.15 kg × 40 m/s = 6.0 kg·m/s  \n\nC"}
+{"pos": 38, "id": "Mercury_184730", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.739, "credits": 0.06936220895522388, "raw_content": "B"}
+{"pos": 39, "id": "Mercury_7041423", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.695, "credits": 0.06910616915422886, "raw_content": "A"}
+{"pos": 40, "id": "Mercury_SC_415073", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.732, "credits": 0.06900253399668325, "raw_content": "A"}
+{"pos": 41, "id": "TIMSS_2003_4_pg7", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.761, "credits": 0.0690939767827529, "raw_content": "D"}
+{"pos": 44, "id": "Mercury_412673", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.809, "credits": 0.0690939767827529, "raw_content": "B"}
+{"pos": 43, "id": "Mercury_SC_408367", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.991, "credits": 0.06918541956882257, "raw_content": "B"}
+{"pos": 42, "id": "Mercury_7212888", "gold": "A", "pred": "B", "correct": false, "e2e_s": 1.848, "credits": 0.06922199668325042, "raw_content": "B"}
+{"pos": 45, "id": "Mercury_7172708", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.998, "credits": 0.06930076616915423, "raw_content": "B. It is modified."}
+{"pos": 47, "id": "MCAS_2014_8_20", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.815, "credits": 0.06953899834162522, "raw_content": "A"}
+{"pos": 46, "id": "AKDE&ED_2012_8_6", "gold": "A", "pred": "D", "correct": false, "e2e_s": 1.729, "credits": 0.06910007296849088, "raw_content": "D"}
+{"pos": 49, "id": "VASoL_2007_5_21", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.752, "credits": 0.06902691873963517, "raw_content": "C"}
+{"pos": 48, "id": "Mercury_402539", "gold": "B", "pred": "B", "correct": true, "e2e_s": 4.679, "credits": 0.07066005970149253, "raw_content": "The correct answer is B. The molecules inside the balloon gained energy from the heat.\n\nWhen a balloon is heated, the air molecules inside gain kinetic energy from the heat, causing them to move faster and collide more frequently with the inner surface of the balloon. This increased pressure causes the balloon to expand, resulting in the increased circumference observed in the experiment.\n\nB"}
+{"pos": 50, "id": "Mercury_7212818", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.737, "credits": 0.06919151575456053, "raw_content": "B"}
+{"pos": 52, "id": "Mercury_SC_402616", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.686, "credits": 0.06908788059701493, "raw_content": "D"}
+{"pos": 51, "id": "Mercury_7271758", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.787, "credits": 0.0692829585406302, "raw_content": "B"}
+{"pos": 54, "id": "Mercury_401763", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.683, "credits": 0.0692829585406302, "raw_content": "B"}
+{"pos": 53, "id": "Mercury_SC_407613", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.364, "credits": 0.06906959203980101, "raw_content": "C"}
+{"pos": 56, "id": "Mercury_SC_407247", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.736, "credits": 0.0692829585406302, "raw_content": "C"}
+{"pos": 55, "id": "MEA_2010_8_15", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.751, "credits": 0.06914274626865671, "raw_content": "A"}
+{"pos": 58, "id": "NYSEDREGENTS_2008_8_32", "gold": "1", "pred": "", "correct": false, "e2e_s": 1.741, "credits": 0.06912445771144281, "raw_content": "A"}
+{"pos": 57, "id": "Mercury_7267523", "gold": "B", "pred": "A", "correct": false, "e2e_s": 2.888, "credits": 0.07010065339966833, "raw_content": "Based on the question about which natural disaster creates the most narrow path of destruction through a forest:\n\nB. a tornado\n\nTornados typically create narrow, concentrated paths of destruction (usually just hundreds of yards wide), while floods, hurricanes, and earthquakes typically affect much broader areas."}
+{"pos": 60, "id": "Mercury_412463", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.786, "credits": 0.0691668424543947, "raw_content": "D. 7"}
+{"pos": 59, "id": "Mercury_SC_408366", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.881, "credits": 0.07013703814262025, "raw_content": "The correct answer is B. producers.\n\nAll animals, including those at a beach ecosystem, need producers (plants, algae, phytoplankton) for survival because producers convert sunlight into chemical energy through photosynthesis, forming the base of the food chain that animals rely on for energy and nutrients.\n\nAnswer: B"}
+{"pos": 61, "id": "LEAP__7_10351", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.868, "credits": 0.06930124709784412, "raw_content": "C"}
+{"pos": 63, "id": "Mercury_SC_409241", "gold": "C", "pred": "D", "correct": false, "e2e_s": 1.734, "credits": 0.06924028524046434, "raw_content": "D"}
+{"pos": 62, "id": "Mercury_7268118", "gold": "C", "pred": "C", "correct": true, "e2e_s": 3.75, "credits": 0.0692280928689884, "raw_content": "C"}
+{"pos": 65, "id": "Mercury_417465", "gold": "C", "pred": "D", "correct": false, "e2e_s": 1.739, "credits": 0.06914274626865671, "raw_content": "D"}
+{"pos": 64, "id": "Mercury_191625", "gold": "D", "pred": "D", "correct": true, "e2e_s": 4.013, "credits": 0.06990053731343285, "raw_content": "The correct answer is D. by reducing the herd population. Harsh winters can benefit some species like deer by reducing herd population through natural selection, which reduces competition for resources and strengthens the remaining population.\n\n**Answer: D**"}
+{"pos": 66, "id": "Mercury_7223493", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.704, "credits": 0.06929515091210614, "raw_content": "A"}
+{"pos": 67, "id": "NCEOGA_2013_8_26", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.746, "credits": 0.06923418905472636, "raw_content": "D"}
+{"pos": 69, "id": "Mercury_7064575", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.718, "credits": 0.06908788059701493, "raw_content": "B"}
+{"pos": 68, "id": "MCAS_2005_8_7", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.524, "credits": 0.06925857379767829, "raw_content": "C"}
+{"pos": 70, "id": "Mercury_SC_406836", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.741, "credits": 0.06939268988391377, "raw_content": "C"}
+{"pos": 71, "id": "Mercury_407125", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.75, "credits": 0.06917932338308458, "raw_content": "C"}
+{"pos": 72, "id": "Mercury_SC_401656", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.806, "credits": 0.06913055389718077, "raw_content": "A"}
+{"pos": 74, "id": "NYSEDREGENTS_2008_8_30", "gold": "2", "pred": "2", "correct": true, "e2e_s": 2.392, "credits": 0.0698103449419569, "raw_content": "The matching fossils within the same rock layers on opposite coasts of South America and Africa provide evidence that these continents were once:\n\n2. joined together as one landmass"}
+{"pos": 75, "id": "MEAP_2005_8_13", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.792, "credits": 0.06922199668325042, "raw_content": "D"}
+{"pos": 76, "id": "Mercury_7159303", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.815, "credits": 0.06935001658374794, "raw_content": "A"}
+{"pos": 77, "id": "Mercury_SC_401360", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.841, "credits": 0.06902691873963517, "raw_content": "A"}
+{"pos": 79, "id": "Mercury_416671", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.733, "credits": 0.06917932338308458, "raw_content": "D"}
+{"pos": 73, "id": "Mercury_416646", "gold": "B", "pred": "B", "correct": true, "e2e_s": 10.391, "credits": 0.07489849751243782, "raw_content": "Let me think through this biology question. Both euglenas and volvox are plant-like protists, but volvox has more structures in common with plants. I need to identify which plant cell structure is found in volvox but not in euglenas.\n\nLet me recall what I know:\n- Euglenas have chloroplasts, an eyespot (photoreceptor), but they lack a cell wall - they have a pellicle instead.\n- Volvox is a colonial green alga that has chloroplasts and a cell wall made of cellulose (similar to plants).\n- Both have chloroplasts, so that's not the differentiator.\n- Eyespots are found in both euglenas and volvox for phototaxis.\n- Central vacuoles: plant cells have large central vacuoles, but I'm not sure about protists.\n\nThe key difference: euglenas lack a true cell wall (they have a flexible pellicle), while volvox has a cell wall made of cellulose similar to plants.\n\nLooking at the options:\nA. eyespot - both have this\nB. cell wall - volvox has it, euglenas don't (they have pellicle)\nC. chloroplast - both have this\nD. central vacuole - I think both may have vacuoles, but not necessarily large central ones like plants\n\nThe structure found in plant cells that volvox has but euglenas don't is the cell wall.\n\nB"}
+{"pos": 78, "id": "Mercury_411224", "gold": "B", "pred": "B", "correct": true, "e2e_s": 4.334, "credits": 0.07163121724709784, "raw_content": "Let's calculate this step by step:\n\n1. Initial volume on Day 1: 150 mL\n2. Final volume on Day 2: 148.5 mL\n3. Volume of water evaporated = Initial volume - Final volume = 150 mL - 148.5 mL = 1.5 mL\n4. Density of water = 1.0 g/mL\n5. Mass of water evaporated = Volume evaporated × Density = 1.5 mL × 1.0 g/mL = 1.5 g\n\nThe answer is B.\n\nB"}
+{"pos": 81, "id": "Mercury_402364", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.698, "credits": 0.06927686235489221, "raw_content": "D"}
+{"pos": 82, "id": "Mercury_7210210", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.751, "credits": 0.06905739966832504, "raw_content": "C"}
+{"pos": 83, "id": "NYSEDREGENTS_2008_4_26", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.725, "credits": 0.06920980431177447, "raw_content": "C"}
+{"pos": 85, "id": "MCAS_2009_8_12", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.77, "credits": 0.06911226533996684, "raw_content": "A"}
+{"pos": 84, "id": "MCAS_2005_9_21", "gold": "B", "pred": "B", "correct": true, "e2e_s": 3.634, "credits": 0.07027115422885573, "raw_content": "Power (P) = Energy (E) / Time (t)\n\nGiven: E = 240,000 J, t = 1,800 s\n\nP = 240,000 J / 1,800 s = 133.33... W ≈ 133 W\n\nB"}
+{"pos": 86, "id": "Mercury_7017938", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.738, "credits": 0.06917322719734662, "raw_content": "B"}
+{"pos": 80, "id": "Mercury_7017710", "gold": "C", "pred": "C", "correct": true, "e2e_s": 11.931, "credits": 0.06911226533996684, "raw_content": "C"}
+{"pos": 88, "id": "Mercury_402341", "gold": "D", "pred": "B", "correct": false, "e2e_s": 1.755, "credits": 0.06914884245439469, "raw_content": "B"}
+{"pos": 87, "id": "Mercury_7069020", "gold": "A", "pred": "A", "correct": true, "e2e_s": 2.084, "credits": 0.06907568822553899, "raw_content": "A"}
+{"pos": 89, "id": "Mercury_7130655", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.659, "credits": 0.06947194029850746, "raw_content": "D"}
+{"pos": 90, "id": "Mercury_188335", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.734, "credits": 0.06912445771144281, "raw_content": "B"}
+{"pos": 91, "id": "MCAS_2012_5_23614", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.746, "credits": 0.06921590049751246, "raw_content": "C"}
+{"pos": 92, "id": "Mercury_188528", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.835, "credits": 0.0690452072968491, "raw_content": "D"}
+{"pos": 93, "id": "Mercury_409647", "gold": "D", "pred": "D", "correct": true, "e2e_s": 4.43, "credits": 0.07060577114427859, "raw_content": "Based on the scenario described, the most likely outcome is:\n\nD. Bottom dwellers will die and fish will swim away.\n\nThe oxygen depletion caused by algae decay creates hypoxic or anoxic conditions (dead zones) where marine organisms cannot survive, causing death of bottom-dwelling organisms and forcing mobile fish to leave the area."}
+{"pos": 94, "id": "Mercury_7211680", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.796, "credits": 0.06926466998341627, "raw_content": "C"}
+{"pos": 95, "id": "NYSEDREGENTS_2015_4_29", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.056, "credits": 0.06997921061359869, "raw_content": "The correct answer is A. sunlight.\n\nThe main source of energy for all organisms in most food chains is sunlight, as it provides the initial energy that is captured by producers (green plants) through photosynthesis and then transferred through the food chain.\n\nAnswer: A"}
+{"pos": 97, "id": "Mercury_404638", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.609, "credits": 0.06911226533996684, "raw_content": "D"}
+{"pos": 98, "id": "NCEOGA_2013_5_20", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.696, "credits": 0.06906959203980101, "raw_content": "B"}
+{"pos": 99, "id": "Mercury_7111178", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.723, "credits": 0.06965482587064677, "raw_content": "C"}
+{"pos": 96, "id": "NYSEDREGENTS_2008_8_27", "gold": "3", "pred": "3", "correct": true, "e2e_s": 6.027, "credits": 0.0705077512437811, "raw_content": "**3. 20 N**\n\nUsing Newton's second law, F = ma. For the first case: 10 N = m × 3 m/s² → m = 10/3 kg.\nFor acceleration of 6 m/s²: F = (10/3 kg) × 6 m/s² = 20 N."}
+{"pos": 100, "id": "Mercury_401684", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.807, "credits": 0.06906959203980101, "raw_content": "B"}
+{"pos": 101, "id": "Mercury_7270358", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.718, "credits": 0.06930734328358211, "raw_content": "D"}
+{"pos": 103, "id": "Mercury_403907", "gold": "C", "pred": "C", "correct": true, "e2e_s": 3.072, "credits": 0.06955517081260365, "raw_content": "The discovery of fossilized coral reefs on land is evidence that **the sea level has changed over time**.\n\nC."}
+{"pos": 105, "id": "MCAS_2002_8_11", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.695, "credits": 0.0694109784411277, "raw_content": "C"}
+{"pos": 102, "id": "Mercury_SC_408251", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.729, "credits": 0.06933172802653399, "raw_content": "A"}
+{"pos": 106, "id": "Mercury_SC_415473", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.837, "credits": 0.06912445771144281, "raw_content": "C"}
+{"pos": 107, "id": "Mercury_SC_401265", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.769, "credits": 0.06916713101160864, "raw_content": "D"}
+{"pos": 108, "id": "Mercury_405804", "gold": "D", "pred": "D", "correct": true, "e2e_s": 2.408, "credits": 0.06896595688225539, "raw_content": "D"}
+{"pos": 104, "id": "Mercury_7213413", "gold": "D", "pred": "D", "correct": true, "e2e_s": 6.155, "credits": 0.06952584411276949, "raw_content": "D. dissolve the salt by adding water to the mixture"}
+{"pos": 109, "id": "Mercury_7098473", "gold": "B", "pred": "D", "correct": false, "e2e_s": 1.826, "credits": 0.06908788059701493, "raw_content": "D"}
+{"pos": 110, "id": "Mercury_SC_415476", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.056, "credits": 0.06918541956882257, "raw_content": "B"}
+{"pos": 111, "id": "Mercury_405464", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.736, "credits": 0.06933782421227198, "raw_content": "A"}
+{"pos": 112, "id": "MCAS_2014_5_7", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.972, "credits": 0.06975701824212271, "raw_content": "The answer is C. to store food that will be eaten over the winter months"}
+{"pos": 114, "id": "Mercury_7210508", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.83, "credits": 0.06933782421227198, "raw_content": "C"}
+{"pos": 116, "id": "Mercury_7263638", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.668, "credits": 0.06921590049751246, "raw_content": "B"}
+{"pos": 115, "id": "Mercury_7133945", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.313, "credits": 0.06917322719734662, "raw_content": "B"}
+{"pos": 117, "id": "Mercury_SC_415407", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.555, "credits": 0.06922199668325042, "raw_content": "A"}
+{"pos": 118, "id": "Mercury_7107328", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.616, "credits": 0.06912445771144281, "raw_content": "B"}
+{"pos": 119, "id": "Mercury_7221620", "gold": "A", "pred": "B", "correct": false, "e2e_s": 1.713, "credits": 0.06931343946932007, "raw_content": "B"}
+{"pos": 120, "id": "Mercury_177748", "gold": "D", "pred": "B", "correct": false, "e2e_s": 2.572, "credits": 0.06920370812603649, "raw_content": "B"}
+{"pos": 122, "id": "Mercury_7159023", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.754, "credits": 0.06945365174129353, "raw_content": "C"}
+{"pos": 123, "id": "Mercury_SC_409171", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.066, "credits": 0.06930734328358211, "raw_content": "B"}
+{"pos": 124, "id": "MSA_2012_5_2", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.813, "credits": 0.06913665008291874, "raw_content": "A"}
+{"pos": 126, "id": "MCAS_2004_9_15-v1", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.756, "credits": 0.0692829585406302, "raw_content": "B"}
+{"pos": 125, "id": "Mercury_7172270", "gold": "A", "pred": "B", "correct": false, "e2e_s": 2.297, "credits": 0.06937440132669984, "raw_content": "B"}
+{"pos": 127, "id": "MCAS_2005_5_34", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.78, "credits": 0.06919761194029851, "raw_content": "B"}
+{"pos": 128, "id": "Mercury_7187373", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.58, "credits": 0.06925857379767829, "raw_content": "D"}
+{"pos": 113, "id": "MDSA_2013_8_32", "gold": "D", "pred": "D", "correct": true, "e2e_s": 21.996, "credits": 0.06919761194029851, "raw_content": "D"}
+{"pos": 129, "id": "Mercury_7082443", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.785, "credits": 0.06913665008291874, "raw_content": "B"}
+{"pos": 130, "id": "Mercury_7136063", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.7, "credits": 0.06927076616915423, "raw_content": "B"}
+{"pos": 131, "id": "Mercury_415086", "gold": "D", "pred": "D", "correct": true, "e2e_s": 2.814, "credits": 0.07017419237147597, "raw_content": "To find average speed, we use the formula:\n\nAverage speed = Total distance ÷ Total time\n\nGiven:\n- Distance = 840 km\n- Time = 4 hours\n\nAverage speed = 840 km ÷ 4 hours = 210 km/h\n\nD"}
+{"pos": 132, "id": "LEAP_2002_4_10247", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.741, "credits": 0.06926466998341627, "raw_content": "B"}
+{"pos": 133, "id": "AIMS_2009_8_14", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.273, "credits": 0.07075111774461029, "raw_content": "B\n\n(Explanation: Bromine is a liquid at room temperature, so its melting point must be below 25°C and its boiling point must be above 25°C. Oxygen is a gas at room temperature, so its boiling point must be below 25°C. Therefore, statement A is true: The boiling point of oxygen is colder than room temperature.)"}
+{"pos": 121, "id": "MCAS_2005_8_12", "gold": "C", "pred": "D", "correct": false, "e2e_s": 21.956, "credits": 0.06920980431177447, "raw_content": "D"}
+{"pos": 134, "id": "Mercury_7129640", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.422, "credits": 0.06924028524046434, "raw_content": "B"}
+{"pos": 137, "id": "Mercury_7198468", "gold": "A", "pred": "D", "correct": false, "e2e_s": 1.749, "credits": 0.06943536318407961, "raw_content": "D"}
+{"pos": 136, "id": "LEAP_2007_4_10280", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.041, "credits": 0.07034373134328359, "raw_content": "When you breathe out on a cold day, the warm, moist air from your lungs meets the cold air, causing the water vapor to condense into tiny liquid water droplets, forming a visible cloud. This is a change from gas to liquid.\n\nTherefore, the correct answer is: **A. Gas changes to liquid.**"}
+{"pos": 135, "id": "Mercury_405947", "gold": "C", "pred": "C", "correct": true, "e2e_s": 6.161, "credits": 0.06922199668325042, "raw_content": "C"}
+{"pos": 140, "id": "Mercury_180828", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.657, "credits": 0.06919761194029851, "raw_content": "C"}
+{"pos": 139, "id": "Mercury_7218015", "gold": "D", "pred": "D", "correct": true, "e2e_s": 2.397, "credits": 0.0692280928689884, "raw_content": "D"}
+{"pos": 141, "id": "CSZ30169", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.717, "credits": 0.06917932338308458, "raw_content": "A"}
+{"pos": 142, "id": "Mercury_7154315", "gold": "A", "pred": "B", "correct": false, "e2e_s": 1.68, "credits": 0.06932563184079603, "raw_content": "B"}
+{"pos": 138, "id": "TIMSS_2007_4_pg19", "gold": "A", "pred": "A", "correct": true, "e2e_s": 8.51, "credits": 0.06920980431177447, "raw_content": "A"}
+{"pos": 143, "id": "Mercury_417150", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.469, "credits": 0.06917932338308458, "raw_content": "B"}
+{"pos": 144, "id": "Mercury_7164623", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.756, "credits": 0.06919761194029851, "raw_content": "C"}
+{"pos": 145, "id": "Mercury_SC_402171", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.735, "credits": 0.06917932338308458, "raw_content": "D"}
+{"pos": 147, "id": "Mercury_7033845", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.689, "credits": 0.06924028524046434, "raw_content": "B"}
+{"pos": 146, "id": "NYSEDREGENTS_2008_4_11", "gold": "C", "pred": "C", "correct": true, "e2e_s": 4.57, "credits": 0.0690452072968491, "raw_content": "C"}
+{"pos": 149, "id": "MEAP_2005_5_15", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.414, "credits": 0.06936220895522388, "raw_content": "B"}
+{"pos": 150, "id": "MDSA_2009_4_34", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.793, "credits": 0.06985600000000002, "raw_content": "B"}
+{"pos": 151, "id": "MCAS_2005_9_17", "gold": "C", "pred": "D", "correct": false, "e2e_s": 2.425, "credits": 0.06924638142620233, "raw_content": "D"}
+{"pos": 152, "id": "Mercury_7283430", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.69, "credits": 0.06924028524046434, "raw_content": "B"}
+{"pos": 153, "id": "NYSEDREGENTS_2012_4_9", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.766, "credits": 0.06902691873963517, "raw_content": "A"}
+{"pos": 155, "id": "LEAP__7_10339", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.685, "credits": 0.06950851741293533, "raw_content": "A"}
+{"pos": 156, "id": "Mercury_7174213", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.703, "credits": 0.06921590049751246, "raw_content": "D"}
+{"pos": 148, "id": "MCAS_2000_8_22", "gold": "D", "pred": "D", "correct": true, "e2e_s": 11.914, "credits": 0.06935611276948592, "raw_content": "D"}
+{"pos": 158, "id": "Mercury_7132405", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.666, "credits": 0.06910616915422886, "raw_content": "D"}
+{"pos": 157, "id": "Mercury_7068635", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.362, "credits": 0.06902082255389719, "raw_content": "C"}
+{"pos": 159, "id": "Mercury_7212993", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.76, "credits": 0.06906349585406302, "raw_content": "C"}
+{"pos": 160, "id": "TIMSS_1995_8_J1", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.704, "credits": 0.06938659369817579, "raw_content": "C"}
+{"pos": 161, "id": "Mercury_7201740", "gold": "A", "pred": "D", "correct": false, "e2e_s": 1.711, "credits": 0.0692829585406302, "raw_content": "D"}
+{"pos": 154, "id": "Mercury_400500", "gold": "C", "pred": "C", "correct": true, "e2e_s": 10.328, "credits": 0.06908178441127696, "raw_content": "C"}
+{"pos": 162, "id": "Mercury_SC_408321", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.758, "credits": 0.06924028524046434, "raw_content": "A"}
+{"pos": 163, "id": "Mercury_7013965", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.832, "credits": 0.06921590049751246, "raw_content": "A"}
+{"pos": 164, "id": "Mercury_416645", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.729, "credits": 0.06949632504145938, "raw_content": "D"}
+{"pos": 165, "id": "TIMSS_1995_8_J6", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.792, "credits": 0.06923418905472636, "raw_content": "B"}
+{"pos": 168, "id": "Mercury_SC_402276", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.752, "credits": 0.06917932338308458, "raw_content": "D"}
+{"pos": 167, "id": "Mercury_7223370", "gold": "D", "pred": "D", "correct": true, "e2e_s": 2.278, "credits": 0.06906959203980101, "raw_content": "D"}
+{"pos": 169, "id": "Mercury_7138460", "gold": "C", "pred": "D", "correct": false, "e2e_s": 1.994, "credits": 0.06915493864013268, "raw_content": "D"}
+{"pos": 170, "id": "Mercury_7222460", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.329, "credits": 0.07068502155887231, "raw_content": "Based on the historical context provided, Charles Fabry and Henri Buisson were motivated to investigate why there was a drop in ultraviolet light from the Sun, which led them to discover the ozone layer. Their research was driven by trying to understand and explain the observed phenomena described by Marie Cornu and Walter Hartley.\n\n**A**"}
+{"pos": 172, "id": "LEAP_2009_8_10430", "gold": "A", "pred": "A", "correct": true, "e2e_s": 4.813, "credits": 0.07196952570480929, "raw_content": "To determine whether water temperature affects the time it will take a sugar cube to dissolve, you need a proper experimental setup that:\n\n1. Controls all variables except the one being tested (water temperature)\n2. Tests multiple sugar cubes at different temperatures\n3. Has a sufficient sample size for reliability\n\nOption A tests three sugar cubes, one each in three different water temperatures. This directly compares dissolution times across different temperatures while keeping other factors (like sugar cube size, water volume, agitation) constant.\n\nThe other options don't properly test the temperature variable:\n- B tests at only one temperature\n- C tests crushed vs whole cubes (testing form factor, not temperature)\n- D tests different liquids (testing chemical properties, not temperature)\n\nA"}
+{"pos": 166, "id": "Mercury_416376", "gold": "D", "pred": "D", "correct": true, "e2e_s": 11.859, "credits": 0.06913055389718077, "raw_content": "D"}
+{"pos": 171, "id": "Mercury_187198", "gold": "C", "pred": "C", "correct": true, "e2e_s": 6.039, "credits": 0.06916713101160864, "raw_content": "C"}
+{"pos": 173, "id": "Mercury_417118", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.561, "credits": 0.07009571144278608, "raw_content": "The concerns about transgenic rice affecting native plants are primarily **ecological** (impact on ecosystems/native species) and **ethical** (moral questions about genetic modification and its consequences).\n\nThe correct answer is: **C**\n\nC"}
+{"pos": 175, "id": "Mercury_SC_401661", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.721, "credits": 0.0690939767827529, "raw_content": "D"}
+{"pos": 176, "id": "NCEOGA_2013_8_43", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.75, "credits": 0.06926466998341627, "raw_content": "A"}
+{"pos": 177, "id": "Mercury_7102323", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.683, "credits": 0.06930124709784412, "raw_content": "D"}
+{"pos": 178, "id": "Mercury_402502", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.727, "credits": 0.06911836152570482, "raw_content": "D"}
+{"pos": 179, "id": "Mercury_SC_LBS10932", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.688, "credits": 0.06926466998341627, "raw_content": "B"}
+{"pos": 181, "id": "Mercury_7058135", "gold": "B", "pred": "B", "correct": true, "e2e_s": 1.895, "credits": 0.06938582421227196, "raw_content": "The correct answer is B.\n\nAnswer: B"}
+{"pos": 180, "id": "Mercury_SC_402256", "gold": "C", "pred": "C", "correct": true, "e2e_s": 3.567, "credits": 0.06911226533996684, "raw_content": "C"}
+{"pos": 182, "id": "Mercury_7005005", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.375, "credits": 0.06920370812603649, "raw_content": "C"}
+{"pos": 184, "id": "Mercury_7075040", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.778, "credits": 0.06917322719734662, "raw_content": "C"}
+{"pos": 185, "id": "Mercury_7249708", "gold": "B", "pred": "B", "correct": true, "e2e_s": 2.008, "credits": 0.06921590049751246, "raw_content": "B"}
+{"pos": 174, "id": "Mercury_7015995", "gold": "B", "pred": "B", "correct": true, "e2e_s": 13.527, "credits": 0.06902691873963517, "raw_content": "B"}
+{"pos": 183, "id": "LEAP_2007_8_10417", "gold": "A", "pred": "A", "correct": true, "e2e_s": 4.432, "credits": 0.0705450016583748, "raw_content": "A\n\nThis is a classic Mendelian genetics problem. A pure dominant plant (homozygous RR) crossed with a plant with wrinkled seeds (which must be homozygous recessive rr since wrinkled is recessive) will produce all heterozygous offspring (Rr). Since round is dominant, all offspring will have round seeds."}
+{"pos": 186, "id": "Mercury_7081305", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.722, "credits": 0.06919761194029851, "raw_content": "D"}
+{"pos": 188, "id": "Mercury_SC_406725", "gold": "A", "pred": "A", "correct": true, "e2e_s": 1.72, "credits": 0.06924638142620233, "raw_content": "A"}
+{"pos": 189, "id": "Mercury_401912", "gold": "A", "pred": "B", "correct": false, "e2e_s": 1.725, "credits": 0.06917322719734662, "raw_content": "B"}
+{"pos": 187, "id": "Mercury_7034808", "gold": "A", "pred": "A", "correct": true, "e2e_s": 3.466, "credits": 0.07067690547263683, "raw_content": "Based on the options provided, the action that causes sugar to form a new substance is:\n\nA. cooking sugar on a stove\n\nWhen sugar is cooked (caramelized), it undergoes a chemical change where the sugar molecules break down and recombine to form new compounds like caramel, creating a new substance. The other options (dissolving, crushing, pouring through a screen) are physical changes that don't create new substances."}
+{"pos": 191, "id": "Mercury_405685", "gold": "D", "pred": "D", "correct": true, "e2e_s": 2.63, "credits": 0.07001588391376452, "raw_content": "The correct answer is: **D. They result in decreases in usable energy.**\n\nAccording to the second law of thermodynamics, all energy transfers result in some energy becoming unusable (typically as waste heat), so there are always decreases in usable energy.\n\nD"}
+{"pos": 192, "id": "MCAS_2004_9_5", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.774, "credits": 0.06922199668325042, "raw_content": "C"}
+{"pos": 193, "id": "Mercury_SC_402612", "gold": "D", "pred": "D", "correct": true, "e2e_s": 1.752, "credits": 0.06919151575456053, "raw_content": "D"}
+{"pos": 190, "id": "Mercury_7158935", "gold": "C", "pred": "C", "correct": true, "e2e_s": 5.131, "credits": 0.0724372968490879, "raw_content": "Based on the ecological relationships described:\n\n- Steller sea lions need herring to survive\n- Pollock eat herring (compete for the same food resource)\n- Sea lion population is decreasing\n\nTo help the Steller sea lion population increase, we need to increase the availability of their food source (herring). Since pollock compete with sea lions for herring, decreasing pollock or increasing herring would help.\n\nLooking at the options:\n- A: increasing pollock would reduce herring availability (harmful)\n- B: changing diet is not needed if they need herring\n- C: improving herring habitats would increase herring population (helpful)\n- D: changing location doesn't address the food shortage issue\n\nThe best answer is **C** - improving the habitats of herring.\n\nC"}
+{"pos": 194, "id": "Mercury_SC_401147", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.714, "credits": 0.06913665008291874, "raw_content": "C"}
+{"pos": 195, "id": "Mercury_7214498", "gold": "C", "pred": "C", "correct": true, "e2e_s": 2.362, "credits": 0.06903301492537316, "raw_content": "C"}
+{"pos": 197, "id": "Mercury_409085", "gold": "A", "pred": "A", "correct": true, "e2e_s": 2.429, "credits": 0.06933782421227198, "raw_content": "A"}
+{"pos": 198, "id": "TAKS_2009_5_25", "gold": "C", "pred": "C", "correct": true, "e2e_s": 1.73, "credits": 0.06919761194029851, "raw_content": "C"}
+{"pos": 196, "id": "Mercury_7029803", "gold": "B", "pred": "B", "correct": true, "e2e_s": 10.298, "credits": 0.06922199668325042, "raw_content": "B"}
+{"pos": 199, "id": "Mercury_SC_400708", "gold": "C", "pred": "C", "correct": true, "e2e_s": 10.374, "credits": 0.06920980431177447, "raw_content": "C"}

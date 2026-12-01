@@ -1,0 +1,2016 @@
+{
+  "model": "gpt-5.6-terra (Kiro)",
+  "benchmark": "LIVECODEBENCH",
+  "sample_size": 200,
+  "dataset_total": 1054,
+  "accuracy": 93.5,
+  "correct": 187,
+  "total": 200,
+  "sum_e2e_s": 1908.4,
+  "wall_s": 849.48,
+  "total_credits": 81.221,
+  "updated_at": "2026-11-28T03:58:51.151834+00:00",
+  "offline_no_tools": true,
+  "results": [
+    {
+      "pos": 0,
+      "id": "abc308_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.895,
+      "credits": 0.28412079721393035,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n, m = map(int, input().split())\n    colors = input().split()\n    special_colors = input().split()\n    prices = list(map(int, input().split()))\n\n    price_by_color = {color: prices[i + 1] for i, color in enumerate(special_colors)}\n    print(sum(price_by_color.get(color, prices[0]) for color in colors))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 1,
+      "id": "2857",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.756,
+      "credits": 0.2925650984411277,
+      "raw_content": "class Solution:\n    def distanceTraveled(self, mainTank: int, additionalTank: int) -> int:\n        distance = 0\n\n        while mainTank >= 5 and additionalTank > 0:\n            mainTank -= 5\n            distance += 50\n            mainTank += 1\n            additionalTank -= 1\n\n        return distance + mainTank * 10"
+    },
+    {
+      "pos": 2,
+      "id": "3426",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.683,
+      "credits": 0.2776692545273632,
+      "raw_content": "class Solution:\n    def minimumChairs(self, s: str) -> int:\n        occupied = 0\n        required = 0\n\n        for event in s:\n            if event == \"E\":\n                occupied += 1\n                required = max(required, occupied)\n            else:\n                occupied -= 1\n\n        return required"
+    },
+    {
+      "pos": 3,
+      "id": "3416",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.845,
+      "credits": 0.2807149155555556,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def sumDigitDifferences(self, nums: List[int]) -> int:\n        n = len(nums)\n        result = 0\n        divisor = 1\n\n        while divisor <= max(nums):\n            counts = [0] * 10\n            for num in nums:\n                counts[(num // divisor) % 10] += 1\n\n            for count in counts:\n                result += count * (n - count)\n\n            divisor *= 10\n\n        return result // 2"
+    },
+    {
+      "pos": 4,
+      "id": "3351",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.816,
+      "credits": 0.27962707101160866,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def maximumHappinessSum(self, happiness: List[int], k: int) -> int:\n        happiness.sort(reverse=True)\n        return sum(max(0, happiness[i] - i) for i in range(k))"
+    },
+    {
+      "pos": 5,
+      "id": "abc321_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.128,
+      "credits": 0.297592732172471,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, x = data[0], data[1]\n    scores = data[2:]\n    \n    for candidate in range(101):\n        total = sorted(scores + [candidate])\n        if sum(total[1:-1]) >= x:\n            print(candidate)\n            return\n    \n    print(-1)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 6,
+      "id": "abc304_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.463,
+      "credits": 0.3170105662686567,
+      "raw_content": "import sys\nfrom collections import deque\n\ndef main():\n    input = sys.stdin.readline\n    n, d = map(int, input().split())\n    points = [tuple(map(int, input().split())) for _ in range(n)]\n    d2 = d * d\n\n    infected = [False] * n\n    infected[0] = True\n    queue = deque([0])\n\n    while queue:\n        i = queue.popleft()\n        x1, y1 = points[i]\n        for j in range(n):\n            if infected[j]:\n                continue\n            x2, y2 = points[j]\n            if (x1 - x2) ** 2 + (y1 - y2) ** 2 <= d2:\n                infected[j] = True\n                queue.append(j)\n\n    print(\"\\n\".join(\"Yes\" if value else \"No\" for value in infected))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 7,
+      "id": "3298",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.182,
+      "credits": 0.3440808387728027,
+      "raw_content": "from typing import List\nfrom collections import defaultdict\n\nclass Solution:\n    def maxSelectedElements(self, nums: List[int]) -> int:\n        dp = defaultdict(int)\n\n        for x in sorted(nums):\n            dp[x + 1] = max(dp[x + 1], dp[x] + 1)\n            dp[x] = max(dp[x], dp[x - 1] + 1)\n\n        return max(dp.values())"
+    },
+    {
+      "pos": 8,
+      "id": "3690",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.518,
+      "credits": 0.4042736607628524,
+      "raw_content": "class Solution:\n    def minLength(self, s: str, numOps: int) -> int:\n        n = len(s)\n\n        def can(limit: int) -> bool:\n            if limit == 1:\n                flips0 = sum(\n                    c != (\"0\" if i % 2 == 0 else \"1\")\n                    for i, c in enumerate(s)\n                )\n                return min(flips0, n - flips0) <= numOps\n\n            operations = 0\n            run_length = 1\n\n            for i in range(1, n):\n                if s[i] == s[i - 1]:\n                    run_length += 1\n                else:\n                    operations += run_length // (limit + 1)\n                    run_length = 1\n\n            operations += run_length // (limit + 1)\n            return operations <= numOps\n\n        left, right = 1, n\n        while left < right:\n            mid = (left + right) // 2\n            if can(mid):\n                right = mid\n            else:\n                left = mid + 1\n\n        return left"
+    },
+    {
+      "pos": 9,
+      "id": "2883",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.212,
+      "credits": 0.298703700066335,
+      "raw_content": "class Solution:\n    def minimumBeautifulSubstrings(self, s: str) -> int:\n        n = len(s)\n        powers = set()\n        value = 1\n        \n        while len(bin(value)) - 2 <= n:\n            powers.add(bin(value)[2:])\n            value *= 5\n        \n        dp = [float(\"inf\")] * (n + 1)\n        dp[0] = 0\n        \n        for i in range(n):\n            if dp[i] == float(\"inf\"):\n                continue\n            for j in range(i + 1, n + 1):\n                part = s[i:j]\n                if part in powers:\n                    dp[j] = min(dp[j], dp[i] + 1)\n        \n        return -1 if dp[n] == float(\"inf\") else dp[n]"
+    },
+    {
+      "pos": 10,
+      "id": "2878",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.63,
+      "credits": 0.3347963717744611,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def checkArray(self, nums: List[int], k: int) -> bool:\n        n = len(nums)\n        ending = [0] * (n + 1)\n        active = 0\n\n        for i, value in enumerate(nums):\n            active -= ending[i]\n            needed = value - active\n\n            if needed < 0:\n                return False\n            if needed:\n                if i + k > n:\n                    return False\n                active += needed\n                ending[i + k] += needed\n\n        return True"
+    },
+    {
+      "pos": 11,
+      "id": "abc301_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.984,
+      "credits": 0.29087963101160863,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    a = list(map(int, input().split()))\n    \n    result = [a[0]]\n    for x, y in zip(a, a[1:]):\n        step = 1 if x < y else -1\n        result.extend(range(x + step, y + step, step))\n    \n    print(*result)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 12,
+      "id": "abc354_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.483,
+      "credits": 0.29003946524046437,
+      "raw_content": "import sys\n\nH = int(sys.stdin.readline())\nprint((H + 1).bit_length())"
+    },
+    {
+      "pos": 13,
+      "id": "3375",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.344,
+      "credits": 0.3817202378109453,
+      "raw_content": "from typing import List\nfrom math import gcd\nfrom collections import defaultdict\n\nclass Solution:\n    def findKthSmallest(self, coins: List[int], k: int) -> int:\n        coins.sort()\n        filtered = []\n        for coin in coins:\n            if not any(coin % prev == 0 for prev in filtered):\n                filtered.append(coin)\n        \n        coefficients = defaultdict(int)\n        n = len(filtered)\n        \n        for mask in range(1, 1 << n):\n            lcm = 1\n            bits = 0\n            for i in range(n):\n                if mask & (1 << i):\n                    bits += 1\n                    lcm = lcm // gcd(lcm, filtered[i]) * filtered[i]\n            coefficients[lcm] += 1 if bits % 2 else -1\n        \n        terms = [(lcm, coef) for lcm, coef in coefficients.items() if coef]\n        \n        def count(x: int) -> int:\n            return sum(coef * (x // lcm) for lcm, coef in terms)\n        \n        lo, hi = 1, filtered[0] * k\n        while lo < hi:\n            mid = (lo + hi) // 2\n            if count(mid) >= k:\n                hi = mid\n            else:\n                lo = mid + 1\n        \n        return lo"
+    },
+    {
+      "pos": 14,
+      "id": "3773",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.667,
+      "credits": 0.30017129014925376,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minimumPairRemoval(self, nums: List[int]) -> int:\n        operations = 0\n        \n        while any(nums[i] > nums[i + 1] for i in range(len(nums) - 1)):\n            min_index = 0\n            min_sum = nums[0] + nums[1]\n            \n            for i in range(1, len(nums) - 1):\n                pair_sum = nums[i] + nums[i + 1]\n                if pair_sum < min_sum:\n                    min_sum = pair_sum\n                    min_index = i\n            \n            nums[min_index:min_index + 2] = [min_sum]\n            operations += 1\n        \n        return operations"
+    },
+    {
+      "pos": 15,
+      "id": "2868",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.608,
+      "credits": 0.3129104558208955,
+      "raw_content": "from typing import List\nfrom collections import deque\n\n\nclass Solution:\n    def continuousSubarrays(self, nums: List[int]) -> int:\n        min_deque = deque()\n        max_deque = deque()\n        left = 0\n        total = 0\n\n        for right, value in enumerate(nums):\n            while min_deque and nums[min_deque[-1]] > value:\n                min_deque.pop()\n            min_deque.append(right)\n\n            while max_deque and nums[max_deque[-1]] < value:\n                max_deque.pop()\n            max_deque.append(right)\n\n            while nums[max_deque[0]] - nums[min_deque[0]] > 2:\n                if min_deque[0] == left:\n                    min_deque.popleft()\n                if max_deque[0] == left:\n                    max_deque.popleft()\n                left += 1\n\n            total += right - left + 1\n\n        return total"
+    },
+    {
+      "pos": 16,
+      "id": "abc346_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.956,
+      "credits": 0.3699455937313433,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    s = input().strip()\n    c = list(map(int, input().split()))\n\n    cost_a = [0] * n\n    cost_b = [0] * n\n\n    for i, (ch, cost) in enumerate(zip(s, c)):\n        a = str(i % 2)\n        if ch != a:\n            cost_a[i] = cost\n        else:\n            cost_b[i] = cost\n\n    prefix_a = [0] * (n + 1)\n    prefix_b = [0] * (n + 1)\n    for i in range(n):\n        prefix_a[i + 1] = prefix_a[i] + cost_a[i]\n        prefix_b[i + 1] = prefix_b[i] + cost_b[i]\n\n    total_a = prefix_a[n]\n    total_b = prefix_b[n]\n    ans = 10**30\n\n    for j in range(1, n):\n        ans = min(\n            ans,\n            prefix_a[j] + (total_b - prefix_b[j]),\n            prefix_b[j] + (total_a - prefix_a[j]),\n        )\n\n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 17,
+      "id": "3613",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.059,
+      "credits": 0.37906922540630184,
+      "raw_content": "from typing import List\nfrom collections import defaultdict, deque\n\nclass Solution:\n    def maxAmount(\n        self,\n        initialCurrency: str,\n        pairs1: List[List[str]],\n        rates1: List[float],\n        pairs2: List[List[str]],\n        rates2: List[float]\n    ) -> float:\n        def reachable_values(pairs: List[List[str]], rates: List[float]) -> dict:\n            graph = defaultdict(list)\n            for (a, b), rate in zip(pairs, rates):\n                graph[a].append((b, rate))\n                graph[b].append((a, 1.0 / rate))\n            \n            values = {initialCurrency: 1.0}\n            queue = deque([initialCurrency])\n            \n            while queue:\n                currency = queue.popleft()\n                for nxt, rate in graph[currency]:\n                    if nxt not in values:\n                        values[nxt] = values[currency] * rate\n                        queue.append(nxt)\n            \n            return values\n        \n        day1 = reachable_values(pairs1, rates1)\n        day2 = reachable_values(pairs2, rates2)\n        \n        answer = 1.0\n        for currency, amount in day1.items():\n            if currency in day2:\n                answer = max(answer, amount / day2[currency])\n        \n        return answer"
+    },
+    {
+      "pos": 18,
+      "id": "abc355_e",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp1tv7vs4_.py\", line 29, in <module>\n    main()\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp1tv7vs4_.py\", line 19, in main\n    t = int(sys.stdin.readline())\nValueError: invalid literal for int() with base 10: '31 41 59 26 53 58 97 93\\n'\n",
+      "e2e_s": 3.544,
+      "credits": 0.34131318149253737,
+      "raw_content": "import sys\n\ndef main():\n    N, L, R = map(int, sys.stdin.readline().split())\n    end = R + 1\n    ans = 0\n\n    while L < end:\n        size = L & -L\n        if size == 0:\n            size = 1 << N\n        while size > end - L:\n            size >>= 1\n\n        i = size.bit_length() - 1\n        j = L // size\n\n        print(f\"? {i} {j}\", flush=True)\n        t = int(sys.stdin.readline())\n        if t == -1:\n            return\n\n        ans = (ans + t) % 100\n        L += size\n\n    print(f\"! {ans}\", flush=True)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 19,
+      "id": "abc393_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.828,
+      "credits": 0.27339802749585407,
+      "raw_content": "s = input().strip()\nn = len(s)\nans = 0\n\nfor j in range(n):\n    if s[j] == \"B\":\n        for d in range(1, min(j, n - 1 - j) + 1):\n            if s[j - d] == \"A\" and s[j + d] == \"C\":\n                ans += 1\n\nprint(ans)"
+    },
+    {
+      "pos": 20,
+      "id": "3421",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.634,
+      "credits": 0.27664306908789393,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def countCompleteDayPairs(self, hours: List[int]) -> int:\n        counts = [0] * 24\n        pairs = 0\n\n        for hour in hours:\n            remainder = hour % 24\n            pairs += counts[(-remainder) % 24]\n            counts[remainder] += 1\n\n        return pairs"
+    },
+    {
+      "pos": 21,
+      "id": "2755",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.946,
+      "credits": 0.29008622600331674,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minExtraChar(self, s: str, dictionary: List[str]) -> int:\n        n = len(s)\n        words = set(dictionary)\n        max_len = max(map(len, dictionary))\n        dp = [0] + [n] * n\n\n        for i in range(1, n + 1):\n            dp[i] = dp[i - 1] + 1\n            for length in range(1, min(i, max_len) + 1):\n                if s[i - length:i] in words:\n                    dp[i] = min(dp[i], dp[i - length])\n\n        return dp[n]"
+    },
+    {
+      "pos": 22,
+      "id": "abc329_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.172,
+      "credits": 0.256686191575456,
+      "raw_content": "import sys\n\nprint(\" \".join(sys.stdin.readline().strip()))"
+    },
+    {
+      "pos": 23,
+      "id": "3683",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.634,
+      "credits": 0.4912017189718077,
+      "raw_content": "class Solution:\n    def answerString(self, word: str, numFriends: int) -> str:\n        if numFriends == 1:\n            return word\n\n        n = len(word)\n        i, j, k = 0, 1, 0\n\n        while i + k < n and j + k < n:\n            if word[i + k] == word[j + k]:\n                k += 1\n            elif word[i + k] < word[j + k]:\n                i = i + k + 1\n                if i == j:\n                    i += 1\n                k = 0\n            else:\n                j = j + k + 1\n                if i == j:\n                    j += 1\n                k = 0\n\n        start = min(i, j)\n        return word[start:start + n - numFriends + 1]"
+    },
+    {
+      "pos": 24,
+      "id": "3548",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.819,
+      "credits": 0.3512266102487563,
+      "raw_content": "from math import factorial\n\nclass Solution:\n    def countGoodIntegers(self, n: int, k: int) -> int:\n        half_len = (n + 1) // 2\n        start = 10 ** (half_len - 1)\n        end = 10 ** half_len\n        signatures = set()\n\n        for half in range(start, end):\n            left = str(half)\n            palindrome = left + (left[-2::-1] if n % 2 else left[::-1])\n\n            if int(palindrome) % k == 0:\n                counts = [0] * 10\n                for digit in palindrome:\n                    counts[ord(digit) - ord('0')] += 1\n                signatures.add(tuple(counts))\n\n        total = 0\n        n_fact = factorial(n)\n\n        for counts in signatures:\n            permutations = n_fact\n            for count in counts:\n                permutations //= factorial(count)\n\n            if counts[0]:\n                leading_zero = factorial(n - 1) // factorial(counts[0] - 1)\n                for digit in range(1, 10):\n                    leading_zero //= factorial(counts[digit])\n                permutations -= leading_zero\n\n            total += permutations\n\n        return total"
+    },
+    {
+      "pos": 25,
+      "id": "abc327_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.385,
+      "credits": 0.32261115734660034,
+      "raw_content": "import sys\n\na = [list(map(int, input().split())) for _ in range(9)]\ntarget = set(range(1, 10))\n\nfor i in range(9):\n    if set(a[i]) != target:\n        print(\"No\")\n        sys.exit()\n    if {a[j][i] for j in range(9)} != target:\n        print(\"No\")\n        sys.exit()\n\nfor r in range(0, 9, 3):\n    for c in range(0, 9, 3):\n        if {a[i][j] for i in range(r, r + 3) for j in range(c, c + 3)} != target:\n            print(\"No\")\n            sys.exit()\n\nprint(\"Yes\")"
+    },
+    {
+      "pos": 26,
+      "id": "abc352_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.637,
+      "credits": 0.3268058127031509,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    N, K = map(int, input().split())\n    P = list(map(int, input().split()))\n    \n    pos = [0] * (N + 1)\n    for i, x in enumerate(P):\n        pos[x] = i\n    \n    ans = N\n    for a in range(1, N - K + 2):\n        positions = pos[a:a + K]\n        ans = min(ans, max(positions) - min(positions))\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 27,
+      "id": "3560",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpu03w9wu9.py\", line 63, in <module>\n    _got = _solution.maxMoves(*_args)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpu03w9wu9.py\", line 58, in maxMoves\n    return dp(n, 0)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpu03w9wu9.py\", lin",
+      "e2e_s": 6.188,
+      "credits": 0.4157811011608624,
+      "raw_content": "from typing import List\nfrom collections import deque\nfrom functools import lru_cache\n\n\nclass Solution:\n    def maxMoves(self, kx: int, ky: int, positions: List[List[int]]) -> int:\n        points = positions + [[kx, ky]]\n        n = len(positions)\n        moves = (\n            (2, 1), (2, -1), (-2, 1), (-2, -1),\n            (1, 2), (1, -2), (-1, 2), (-1, -2),\n        )\n\n        dist = [[0] * n for _ in range(n + 1)]\n\n        for start in range(n + 1):\n            sx, sy = points[start]\n            board_dist = [[-1] * 50 for _ in range(50)]\n            board_dist[sx][sy] = 0\n            queue = deque([(sx, sy)])\n\n            while queue:\n                x, y = queue.popleft()\n                for dx, dy in moves:\n                    nx, ny = x + dx, y + dy\n                    if 0 <= nx < 50 and 0 <= ny < 50 and board_dist[nx][ny] == -1:\n                        board_dist[nx][ny] = board_dist[x][y] + 1\n                        queue.append((nx, ny))\n\n            for target in range(n):\n                tx, ty = points[target]\n                dist[start][target] = board_dist[tx][ty]\n\n        full_mask = (1 << n) - 1\n\n        @lru_cache(None)\n        def dp(last: int, mask: int) -> int:\n            if mask == full_mask:\n                return 0\n\n            alice_turn = mask.bit_count() % 2 == 0\n            best = -float(\"inf\") if alice_turn else float(\"inf\")\n\n            for pawn in range(n):\n                if not (mask & (1 << pawn)):\n                    value = dist[last][pawn] + dp(pawn, mask | (1 << pawn))\n                    if alice_turn:\n                        best = max(best, value)\n                    else:\n                        best = min(best, value)\n\n            return best\n\n        return dp(n, 0)"
+    },
+    {
+      "pos": 28,
+      "id": "3347",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.148,
+      "credits": 0.2849023835157546,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def resultArray(self, nums: List[int]) -> List[int]:\n        arr1 = [nums[0]]\n        arr2 = [nums[1]]\n\n        for num in nums[2:]:\n            if arr1[-1] > arr2[-1]:\n                arr1.append(num)\n            else:\n                arr2.append(num)\n\n        return arr1 + arr2"
+    },
+    {
+      "pos": 29,
+      "id": "abc384_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 17.569,
+      "credits": 0.41044155449419567,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n, s = map(int, input().split())\n    a = list(map(int, input().split()))\n    \n    total = sum(a)\n    target = s % total\n    \n    if target == 0:\n        print(\"Yes\")\n        return\n    \n    current = 0\n    left = 0\n    \n    for right in range(2 * n):\n        current += a[right % n]\n        \n        while current > target:\n            current -= a[left % n]\n            left += 1\n        \n        if current == target:\n            print(\"Yes\")\n            return\n    \n    print(\"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 30,
+      "id": "abc302_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.625,
+      "credits": 0.311840079933665,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n, m = map(int, input().split())\n    s = [input().strip() for _ in range(n)]\n\n    adj = [[] for _ in range(n)]\n    for i in range(n):\n        for j in range(i + 1, n):\n            if sum(a != b for a, b in zip(s[i], s[j])) == 1:\n                adj[i].append(j)\n                adj[j].append(i)\n\n    def dfs(v, used):\n        if used == (1 << n) - 1:\n            return True\n        for nv in adj[v]:\n            if not (used >> nv) & 1 and dfs(nv, used | (1 << nv)):\n                return True\n        return False\n\n    print(\"Yes\" if any(dfs(i, 1 << i) for i in range(n)) else \"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 31,
+      "id": "abc377_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.228,
+      "credits": 0.2592385465671642,
+      "raw_content": "import sys\n\ns = sys.stdin.readline().strip()\nprint(\"Yes\" if sorted(s) == [\"A\", \"B\", \"C\"] else \"No\")"
+    },
+    {
+      "pos": 32,
+      "id": "3600",
+      "difficulty": "easy",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpf6so_f1b.py\", line 11, in <module>\n    _got = _solution.kthCharacter(*_args)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpf6so_f1b.py\", line 6, in kthCharacter\n    return chr(ord('a') + ((k - 1).bit_count() % 26))\nAttributeError: 'int' object has no ",
+      "e2e_s": 1.678,
+      "credits": 0.26983798859038144,
+      "raw_content": "class Solution:\n    def kthCharacter(self, k: int) -> str:\n        return chr(ord('a') + ((k - 1).bit_count() % 26))"
+    },
+    {
+      "pos": 33,
+      "id": "abc362_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.286,
+      "credits": 0.33917037346600337,
+      "raw_content": "import sys\nimport heapq\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n, m = map(int, input().split())\n    a = list(map(int, input().split()))\n    \n    graph = [[] for _ in range(n)]\n    for _ in range(m):\n        u, v, b = map(int, input().split())\n        u -= 1\n        v -= 1\n        graph[u].append((v, b))\n        graph[v].append((u, b))\n    \n    inf = 10**30\n    dist = [inf] * n\n    dist[0] = a[0]\n    pq = [(a[0], 0)]\n    \n    while pq:\n        d, u = heapq.heappop(pq)\n        if d != dist[u]:\n            continue\n        for v, b in graph[u]:\n            nd = d + b + a[v]\n            if nd < dist[v]:\n                dist[v] = nd\n                heapq.heappush(pq, (nd, v))\n    \n    print(*dist[1:])\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 34,
+      "id": "3000",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.924,
+      "credits": 0.4153473979767827,
+      "raw_content": "from typing import List\nfrom collections import deque\n\n\nclass Solution:\n    def minAbsoluteDifference(self, nums: List[int], x: int) -> int:\n        if x == 0:\n            return 0\n\n        pairs = sorted((value, index) for index, value in enumerate(nums))\n        min_indices = deque()\n        max_indices = deque()\n        left = 0\n        answer = float(\"inf\")\n\n        for right, (value, index) in enumerate(pairs):\n            while min_indices and pairs[min_indices[-1]][1] >= index:\n                min_indices.pop()\n            min_indices.append(right)\n\n            while max_indices and pairs[max_indices[-1]][1] <= index:\n                max_indices.pop()\n            max_indices.append(right)\n\n            while pairs[max_indices[0]][1] - pairs[min_indices[0]][1] >= x:\n                answer = min(answer, value - pairs[left][0])\n\n                if min_indices[0] == left:\n                    min_indices.popleft()\n                if max_indices[0] == left:\n                    max_indices.popleft()\n                left += 1\n\n        return answer"
+    },
+    {
+      "pos": 35,
+      "id": "abc397_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.43,
+      "credits": 0.5789745695190712,
+      "raw_content": "import sys\n\nclass SegmentTree:\n    def __init__(self, n):\n        self.n = n\n        size = 4 * n\n        self.mx = [-10**9] * size\n        self.lazy = [0] * size\n\n    def _push(self, node):\n        v = self.lazy[node]\n        if v:\n            left = node * 2\n            right = left + 1\n            self.mx[left] += v\n            self.mx[right] += v\n            self.lazy[left] += v\n            self.lazy[right] += v\n            self.lazy[node] = 0\n\n    def _add(self, node, left, right, ql, qr, value):\n        if ql <= left and right <= qr:\n            self.mx[node] += value\n            self.lazy[node] += value\n            return\n        self._push(node)\n        mid = (left + right) // 2\n        if ql <= mid:\n            self._add(node * 2, left, mid, ql, qr, value)\n        if mid < qr:\n            self._add(node * 2 + 1, mid + 1, right, ql, qr, value)\n        self.mx[node] = max(self.mx[node * 2], self.mx[node * 2 + 1])\n\n    def add(self, left, right, value):\n        if left <= right:\n            self._add(1, 1, self.n, left, right, value)\n\n    def _set(self, node, left, right, pos, value):\n        if left == right:\n            self.mx[node] = value\n            self.lazy[node] = 0\n            return\n        self._push(node)\n        mid = (left + right) // 2\n        if pos <= mid:\n            self._set(node * 2, left, mid, pos, value)\n        else:\n            self._set(node * 2 + 1, mid + 1, right, pos, value)\n        self.mx[node] = max(self.mx[node * 2], self.mx[node * 2 + 1])\n\n    def set(self, pos, value):\n        self._set(1, 1, self.n, pos, value)\n\n    def maximum(self):\n        return self.mx[1]\n\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    a = list(map(int, input().split()))\n\n    suffix = [0] * (n + 2)\n    seen = [False] * (n + 1)\n    count = 0\n    for i in range(n, 0, -1):\n        x = a[i - 1]\n        if not seen[x]:\n            seen[x] = True\n            count += 1\n        suffix[i] = count\n\n    prefix = [0] * (n + 1)\n    seen = [False] * (n + 1)\n    count = 0\n    for i in range(1, n + 1):\n        x = a[i - 1]\n        if not seen[x]:\n            seen[x] = True\n            count += 1\n        prefix[i] = count\n\n    seg = SegmentTree(n)\n    last = [0] * (n + 1)\n    ans = 0\n\n    for j in range(2, n):\n        cut = j - 1\n        seg.set(cut, prefix[cut])\n\n        x = a[j - 1]\n        seg.add(max(1, last[x]), j - 1, 1)\n        last[x] = j\n\n        ans = max(ans, seg.maximum() + suffix[j + 1])\n\n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 36,
+      "id": "abc313_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.667,
+      "credits": 0.2773239369817579,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.read().split()))\n    n = data[0]\n    p = data[1:]\n    strongest_other = max(p[1:], default=-1)\n    print(max(0, strongest_other - p[0] + 1))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 37,
+      "id": "abc383_b",
+      "difficulty": "medium",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpcvd3xten.py\", line 27, in <module>\n    main()\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpcvd3xten.py\", line 22, in main\n    ans = max(ans, (covered[i] | covered[j]).bit_count())\nAttributeError: 'int' object has no attribute 'bit_count'\n",
+      "e2e_s": 3.231,
+      "credits": 0.33108474593698184,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    H, W, D = map(int, input().split())\n    grid = [input().strip() for _ in range(H)]\n    \n    floors = [(i, j) for i in range(H) for j in range(W) if grid[i][j] == '.']\n    n = len(floors)\n    \n    covered = []\n    for x, y in floors:\n        mask = 0\n        for k, (i, j) in enumerate(floors):\n            if abs(x - i) + abs(y - j) <= D:\n                mask |= 1 << k\n        covered.append(mask)\n    \n    ans = 0\n    for i in range(n):\n        for j in range(i + 1, n):\n            ans = max(ans, (covered[i] | covered[j]).bit_count())\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 38,
+      "id": "3243",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.347,
+      "credits": 0.44806605044776127,
+      "raw_content": "class Solution:\n    def numberOfPowerfulInt(self, start: int, finish: int, limit: int, s: str) -> int:\n        m = len(s)\n\n        def count_up_to(x: int) -> int:\n            if x <= 0:\n                return 0\n\n            t = str(x)\n            n = len(t)\n            if n < m:\n                return 0\n\n            total = 0\n\n            for k in range(n - m):\n                if k == 0:\n                    total += 1\n                else:\n                    total += limit * (limit + 1) ** (k - 1)\n\n            k = n - m\n            if k == 0:\n                return total + (1 if s <= t else 0)\n\n            prefix = t[:k]\n            less_count = 0\n\n            for i, ch in enumerate(prefix):\n                digit = int(ch)\n                low = 1 if i == 0 else 0\n                choices = max(0, min(limit, digit - 1) - low + 1)\n                less_count += choices * (limit + 1) ** (k - i - 1)\n\n                if digit < low or digit > limit:\n                    return total + less_count\n\n            if s <= t[k:]:\n                less_count += 1\n\n            return total + less_count\n\n        return count_up_to(finish) - count_up_to(start - 1)"
+    },
+    {
+      "pos": 39,
+      "id": "3475",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.895,
+      "credits": 0.30367274958540635,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        n = len(nums)\n        expired = [0] * (n + 3)\n        flip_parity = 0\n        operations = 0\n\n        for i in range(n):\n            flip_parity ^= expired[i]\n\n            if nums[i] ^ flip_parity == 0:\n                if i + 2 >= n:\n                    return -1\n                operations += 1\n                flip_parity ^= 1\n                expired[i + 3] ^= 1\n\n        return operations"
+    },
+    {
+      "pos": 40,
+      "id": "abc378_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.408,
+      "credits": 0.34301406132669987,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, m = data[0], data[1]\n    a = data[2:]\n    \n    bit = [0] * (m + 1)\n\n    def add(i):\n        i += 1\n        while i <= m:\n            bit[i] += 1\n            i += i & -i\n\n    def query(i):\n        i += 1\n        s = 0\n        while i > 0:\n            s += bit[i]\n            i -= i & -i\n        return s\n\n    prefix = 0\n    count = 1\n    sum_prefixes = 0\n    answer = 0\n    add(0)\n\n    for x in a:\n        prefix = (prefix + x) % m\n        less_equal = query(prefix)\n        greater = count - less_equal\n        answer += prefix * count - sum_prefixes + m * greater\n        add(prefix)\n        count += 1\n        sum_prefixes += prefix\n\n    print(answer)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 41,
+      "id": "abc342_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.646,
+      "credits": 0.34038616752902157,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n = data[0]\n    a = data[1:]\n    m = 200000\n\n    spf = list(range(m + 1))\n    for i in range(2, int(m ** 0.5) + 1):\n        if spf[i] == i:\n            for j in range(i * i, m + 1, i):\n                if spf[j] == j:\n                    spf[j] = i\n\n    zeros = 0\n    count = {}\n    for x in a:\n        if x == 0:\n            zeros += 1\n            continue\n\n        signature = 1\n        while x > 1:\n            p = spf[x]\n            parity = 0\n            while x % p == 0:\n                x //= p\n                parity ^= 1\n            if parity:\n                signature *= p\n\n        count[signature] = count.get(signature, 0) + 1\n\n    ans = zeros * (n - zeros) + zeros * (zeros - 1) // 2\n    ans += sum(c * (c - 1) // 2 for c in count.values())\n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 42,
+      "id": "3219",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.712,
+      "credits": 0.32828881993366504,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def lexicographicallySmallestArray(self, nums: List[int], limit: int) -> List[int]:\n        pairs = sorted((value, index) for index, value in enumerate(nums))\n        result = nums[:]\n        start = 0\n\n        for end in range(1, len(pairs) + 1):\n            if end < len(pairs) and pairs[end][0] - pairs[end - 1][0] <= limit:\n                continue\n\n            indices = sorted(index for _, index in pairs[start:end])\n            for index, (value, _) in zip(indices, pairs[start:end]):\n                result[index] = value\n\n            start = end\n\n        return result"
+    },
+    {
+      "pos": 43,
+      "id": "3025",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.768,
+      "credits": 0.42215607691542295,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def minOperations(self, nums: List[int], target: int) -> int:\n        if sum(nums) < target:\n            return -1\n\n        counts = [0] * 32\n        for num in nums:\n            counts[num.bit_length() - 1] += 1\n\n        operations = 0\n\n        for bit in range(31):\n            if (target >> bit) & 1:\n                if counts[bit] == 0:\n                    higher = bit + 1\n                    while higher < 32 and counts[higher] == 0:\n                        higher += 1\n\n                    while higher > bit:\n                        counts[higher] -= 1\n                        counts[higher - 1] += 2\n                        operations += 1\n                        higher -= 1\n\n                counts[bit] -= 1\n\n            counts[bit + 1] += counts[bit] // 2\n\n        return operations"
+    },
+    {
+      "pos": 44,
+      "id": "3363",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.312,
+      "credits": 0.29864769091210613,
+      "raw_content": "from typing import List\nfrom collections import defaultdict\nimport heapq\n\n\nclass Solution:\n    def mostFrequentIDs(self, nums: List[int], freq: List[int]) -> List[int]:\n        counts = defaultdict(int)\n        max_heap = []\n        ans = []\n\n        for num, delta in zip(nums, freq):\n            counts[num] += delta\n            heapq.heappush(max_heap, (-counts[num], num))\n\n            while max_heap and -max_heap[0][0] != counts[max_heap[0][1]]:\n                heapq.heappop(max_heap)\n\n            ans.append(-max_heap[0][0] if max_heap else 0)\n\n        return ans"
+    },
+    {
+      "pos": 45,
+      "id": "3517",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.464,
+      "credits": 0.310275883946932,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def shortestDistanceAfterQueries(self, n: int, queries: List[List[int]]) -> List[int]:\n        dist = list(range(n))\n        graph = [[] for _ in range(n)]\n        for i in range(n - 1):\n            graph[i].append(i + 1)\n\n        answer = []\n\n        for u, v in queries:\n            graph[u].append(v)\n\n            queue = [u]\n            in_queue = [False] * n\n            in_queue[u] = True\n\n            while queue:\n                node = queue.pop(0)\n                in_queue[node] = False\n\n                for nxt in graph[node]:\n                    if dist[nxt] > dist[node] + 1:\n                        dist[nxt] = dist[node] + 1\n                        if not in_queue[nxt]:\n                            queue.append(nxt)\n                            in_queue[nxt] = True\n\n            answer.append(dist[n - 1])\n\n        return answer"
+    },
+    {
+      "pos": 46,
+      "id": "3245",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.618,
+      "credits": 0.31576855973466006,
+      "raw_content": "from typing import List\nfrom bisect import bisect_left\n\n\nclass Solution:\n    def beautifulIndices(self, s: str, a: str, b: str, k: int) -> List[int]:\n        def find_all(pattern: str) -> List[int]:\n            result = []\n            start = 0\n            while True:\n                index = s.find(pattern, start)\n                if index == -1:\n                    return result\n                result.append(index)\n                start = index + 1\n\n        a_indices = find_all(a)\n        b_indices = find_all(b)\n        result = []\n\n        for index in a_indices:\n            pos = bisect_left(b_indices, index)\n            if (\n                (pos < len(b_indices) and abs(b_indices[pos] - index) <= k)\n                or (pos > 0 and abs(b_indices[pos - 1] - index) <= k)\n            ):\n                result.append(index)\n\n        return result"
+    },
+    {
+      "pos": 47,
+      "id": "abc303_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 25.561,
+      "credits": 0.6851570561857381,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    graph = [[] for _ in range(n)]\n    for _ in range(n - 1):\n        u, v = map(int, input().split())\n        u -= 1\n        v -= 1\n        graph[u].append(v)\n        graph[v].append(u)\n\n    deg = [len(adj) for adj in graph]\n    fixed = [v for v in range(n) if deg[v] >= 3]\n\n    if not fixed:\n        print(*([2] * (n // 3)))\n        return\n\n    is_center = [False] * n\n    for v in fixed:\n        is_center[v] = True\n\n    for start in fixed:\n        for nxt in graph[start]:\n            prev = start\n            cur = nxt\n            dist = 1\n\n            while deg[cur] == 2:\n                if dist % 3 == 0:\n                    is_center[cur] = True\n\n                a, b = graph[cur]\n                prev, cur = cur, (b if a == prev else a)\n                dist += 1\n\n    answer = sorted(deg[v] for v in range(n) if is_center[v])\n    print(*answer)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 48,
+      "id": "abc395_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.783,
+      "credits": 0.5163080157213932,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, x = data[0], data[1]\n    u = []\n    d = []\n    total = 0\n    max_h = 10**30\n\n    p = 2\n    for _ in range(n):\n        ui = data[p]\n        di = data[p + 1]\n        p += 2\n        u.append(ui)\n        d.append(di)\n        total += ui + di\n        max_h = min(max_h, ui + di)\n\n    def feasible(h):\n        low = max(0, h - d[0])\n        high = min(u[0], h)\n\n        for i in range(1, n):\n            low = max(0, h - d[i], low - x)\n            high = min(u[i], h, high + x)\n            if low > high:\n                return False\n        return True\n\n    low, high = 0, max_h\n    while low < high:\n        mid = (low + high + 1) // 2\n        if feasible(mid):\n            low = mid\n        else:\n            high = mid - 1\n\n    print(total - n * low)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 49,
+      "id": "abc379_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.438,
+      "credits": 0.2651844504477612,
+      "raw_content": "import sys\n\nN, K = map(int, sys.stdin.readline().split())\nS = sys.stdin.readline().strip()\n\nprint(sum(len(part) // K for part in S.split(\"X\")))"
+    },
+    {
+      "pos": 50,
+      "id": "abc330_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.708,
+      "credits": 0.27900324039801,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, l, r = data[:3]\n    a = data[3:]\n    print(*[min(r, max(l, x)) for x in a])\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 51,
+      "id": "abc380_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.433,
+      "credits": 0.26534014988391375,
+      "raw_content": "from collections import Counter\nimport sys\n\nn = sys.stdin.readline().strip()\nc = Counter(n)\n\nprint(\"Yes\" if c[\"1\"] == 1 and c[\"2\"] == 2 and c[\"3\"] == 3 else \"No\")"
+    },
+    {
+      "pos": 52,
+      "id": "abc376_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.558,
+      "credits": 0.33101948364842454,
+      "raw_content": "import sys\nfrom collections import deque\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n, m = map(int, input().split())\n    graph = [[] for _ in range(n)]\n    incoming_to_one = []\n\n    for _ in range(m):\n        a, b = map(int, input().split())\n        a -= 1\n        b -= 1\n        graph[a].append(b)\n        if b == 0:\n            incoming_to_one.append(a)\n\n    dist = [-1] * n\n    dist[0] = 0\n    q = deque([0])\n\n    while q:\n        v = q.popleft()\n        for to in graph[v]:\n            if dist[to] == -1:\n                dist[to] = dist[v] + 1\n                q.append(to)\n\n    ans = min((dist[v] + 1 for v in incoming_to_one if dist[v] != -1), default=-1)\n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 53,
+      "id": "abc350_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.015,
+      "credits": 0.326438399933665,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n, m = map(int, input().split())\n\n    parent = list(range(n))\n    size = [1] * n\n\n    def find(x):\n        while parent[x] != x:\n            parent[x] = parent[parent[x]]\n            x = parent[x]\n        return x\n\n    def union(a, b):\n        a = find(a)\n        b = find(b)\n        if a == b:\n            return\n        if size[a] < size[b]:\n            a, b = b, a\n        parent[b] = a\n        size[a] += size[b]\n\n    for _ in range(m):\n        a, b = map(int, input().split())\n        union(a - 1, b - 1)\n\n    answer = -m\n    for i in range(n):\n        if find(i) == i:\n            answer += size[i] * (size[i] - 1) // 2\n\n    print(answer)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 54,
+      "id": "abc363_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.551,
+      "credits": 0.26214752374792705,
+      "raw_content": "import sys\n\nr = int(sys.stdin.readline())\nprint(100 - r % 100)"
+    },
+    {
+      "pos": 55,
+      "id": "3224",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.686,
+      "credits": 0.37245119270315097,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def numberOfSequence(self, n: int, sick: List[int]) -> int:\n        MOD = 10**9 + 7\n        uninfected = n - len(sick)\n\n        fact = [1] * (uninfected + 1)\n        for i in range(1, uninfected + 1):\n            fact[i] = fact[i - 1] * i % MOD\n\n        result = fact[uninfected]\n\n        gaps = [sick[0], n - 1 - sick[-1]]\n        internal_power = 0\n\n        for i in range(1, len(sick)):\n            gap = sick[i] - sick[i - 1] - 1\n            gaps.append(gap)\n            if gap > 0:\n                internal_power += gap - 1\n\n        for gap in gaps:\n            result = result * pow(fact[gap], MOD - 2, MOD) % MOD\n\n        return result * pow(2, internal_power, MOD) % MOD"
+    },
+    {
+      "pos": 56,
+      "id": "abc333_e",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Mismatch: got '3\\n0 0 1 1 1 0 1 1' != '3\\n1 1 1 0 0 1 0 1'",
+      "e2e_s": 4.679,
+      "credits": 0.3696809603648425,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    events = [tuple(map(int, input().split())) for _ in range(n)]\n    \n    needed = [0] * (n + 1)\n    take = [0] * n\n    \n    for i in range(n - 1, -1, -1):\n        t, x = events[i]\n        if t == 2:\n            needed[x] += 1\n        elif needed[x] > 0:\n            needed[x] -= 1\n            take[i] = 1\n    \n    if any(needed):\n        print(-1)\n        return\n    \n    current = 0\n    maximum = 0\n    actions = []\n    \n    for i, (t, x) in enumerate(events):\n        if t == 1:\n            actions.append(take[i])\n            if take[i]:\n                current += 1\n                maximum = max(maximum, current)\n        else:\n            current -= 1\n    \n    print(maximum)\n    print(*actions)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 57,
+      "id": "abc330_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.089,
+      "credits": 0.30171287684908793,
+      "raw_content": "import sys\nfrom math import isqrt\n\nD = int(sys.stdin.readline())\nans = D\n\nfor x in range(isqrt(D) + 2):\n    r = D - x * x\n    if r >= 0:\n        y = isqrt(r)\n        ans = min(ans, abs(x * x + y * y - D))\n        ans = min(ans, abs(x * x + (y + 1) * (y + 1) - D))\n    else:\n        ans = min(ans, -r)\n\nprint(ans)"
+    },
+    {
+      "pos": 58,
+      "id": "abc398_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.125,
+      "credits": 0.330963983814262,
+      "raw_content": "import sys\n\ns = sys.stdin.readline().strip()\nr = s[::-1]\nt = r + \"#\" + s\n\npi = [0] * len(t)\nj = 0\n\nfor i in range(1, len(t)):\n    while j > 0 and t[i] != t[j]:\n        j = pi[j - 1]\n    if t[i] == t[j]:\n        j += 1\n    pi[i] = j\n\nk = pi[-1]\nprint(s + s[:len(s) - k][::-1])"
+    },
+    {
+      "pos": 59,
+      "id": "abc384_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.927,
+      "credits": 0.30042668461028194,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, r = data[0], data[1]\n    \n    for i in range(n):\n        d, a = data[2 + 2 * i], data[3 + 2 * i]\n        if (d == 1 and 1600 <= r <= 2799) or (d == 2 and 1200 <= r <= 2399):\n            r += a\n    \n    print(r)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 60,
+      "id": "abc364_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.529,
+      "credits": 0.3301926835157546,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    h, w = map(int, input().split())\n    r, c = map(int, input().split())\n    r -= 1\n    c -= 1\n    grid = [input().strip() for _ in range(h)]\n    moves = input().strip()\n\n    directions = {\n        'L': (0, -1),\n        'R': (0, 1),\n        'U': (-1, 0),\n        'D': (1, 0),\n    }\n\n    for move in moves:\n        dr, dc = directions[move]\n        nr, nc = r + dr, c + dc\n        if 0 <= nr < h and 0 <= nc < w and grid[nr][nc] == '.':\n            r, c = nr, nc\n\n    print(r + 1, c + 1)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 61,
+      "id": "abc354_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.721,
+      "credits": 0.30857499936981764,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    cards = [(int(a), int(c), i + 1) for i, (a, c) in enumerate(map(str.split, sys.stdin.read().splitlines()))]\n    cards.sort(reverse=True)\n\n    remaining = []\n    min_cost = float(\"inf\")\n\n    for a, c, i in cards:\n        if c < min_cost:\n            remaining.append(i)\n            min_cost = c\n\n    remaining.sort()\n    print(len(remaining))\n    print(*remaining)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 62,
+      "id": "arc181_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 149.658,
+      "credits": 2.7106872973797675,
+      "raw_content": "import sys\n\ndef solve():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    it = iter(data)\n\n    n = next(it)\n    p = [next(it) for _ in range(n)]\n    m = next(it)\n    a = [next(it) for _ in range(m)]\n\n    bit = [0] * (n + 1)\n\n    def add(i):\n        while i <= n:\n            bit[i] += 1\n            i += i & -i\n\n    def prefix_sum(i):\n        s = 0\n        while i > 0:\n            s += bit[i]\n            i -= i & -i\n        return s\n\n    inv_counts = [0] * n\n    total_inv = 0\n\n    for j, x in enumerate(p):\n        leq = prefix_sum(x)\n        d = j - leq\n        inv_counts[j] = d\n        total_inv += d\n        add(x)\n\n    diff = [0] * (m + 1)\n    pos = 0\n\n    for j in range(n):\n        while pos < m and a[pos] < j + 1:\n            pos += 1\n        d = inv_counts[j]\n        if pos == m or d == 0:\n            continue\n\n        end = min(m, pos + d)\n        diff[pos] += 1\n        diff[end] -= 1\n\n    cur_swaps = 0\n    remaining = total_inv\n    ans = []\n\n    for i in range(m):\n        cur_swaps += diff[i]\n        remaining -= cur_swaps\n        ans.append(str(remaining))\n\n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    solve()"
+    },
+    {
+      "pos": 63,
+      "id": "3153",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.46,
+      "credits": 0.3094012901824213,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def maxSum(self, nums: List[int], k: int) -> int:\n        MOD = 10**9 + 7\n        bit_count = [0] * 31\n        \n        for num in nums:\n            for bit in range(31):\n                if num & (1 << bit):\n                    bit_count[bit] += 1\n        \n        result = 0\n        for _ in range(k):\n            value = 0\n            for bit in range(31):\n                if bit_count[bit] > 0:\n                    value |= 1 << bit\n                    bit_count[bit] -= 1\n            result = (result + value * value) % MOD\n        \n        return result"
+    },
+    {
+      "pos": 64,
+      "id": "3374",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.717,
+      "credits": 0.2753291221890547,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def countAlternatingSubarrays(self, nums: List[int]) -> int:\n        total = 1\n        length = 1\n\n        for i in range(1, len(nums)):\n            if nums[i] != nums[i - 1]:\n                length += 1\n            else:\n                length = 1\n            total += length\n\n        return total"
+    },
+    {
+      "pos": 65,
+      "id": "abc371_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.83,
+      "credits": 0.31768937791044777,
+      "raw_content": "import sys\nfrom bisect import bisect_left, bisect_right\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    it = iter(data)\n    \n    n = next(it)\n    x = [next(it) for _ in range(n)]\n    p = [next(it) for _ in range(n)]\n    \n    prefix = [0]\n    for value in p:\n        prefix.append(prefix[-1] + value)\n    \n    q = next(it)\n    result = []\n    for _ in range(q):\n        l = next(it)\n        r = next(it)\n        left = bisect_left(x, l)\n        right = bisect_right(x, r)\n        result.append(str(prefix[right] - prefix[left]))\n    \n    sys.stdout.write(\"\\n\".join(result))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 66,
+      "id": "3607",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.901,
+      "credits": 0.33462474112769486,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minOperations(self, nums: List[int]) -> int:\n        max_value = max(nums)\n        spf = list(range(max_value + 1))\n        \n        for i in range(2, int(max_value ** 0.5) + 1):\n            if spf[i] == i:\n                for j in range(i * i, max_value + 1, i):\n                    if spf[j] == j:\n                        spf[j] = i\n        \n        operations = 0\n        \n        for i in range(len(nums) - 2, -1, -1):\n            if nums[i] > nums[i + 1]:\n                nums[i] = spf[nums[i]]\n                operations += 1\n                \n                if nums[i] > nums[i + 1]:\n                    return -1\n        \n        return operations"
+    },
+    {
+      "pos": 67,
+      "id": "abc363_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.762,
+      "credits": 0.2814481989054726,
+      "raw_content": "import sys\n\nN, T, P = map(int, sys.stdin.readline().split())\nL = list(map(int, sys.stdin.readline().split()))\n\ndays = sorted(max(0, T - x) for x in L)\nprint(days[P - 1])"
+    },
+    {
+      "pos": 68,
+      "id": "3206",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.607,
+      "credits": 0.2795381713101161,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def findIntersectionValues(self, nums1: List[int], nums2: List[int]) -> List[int]:\n        set1 = set(nums1)\n        set2 = set(nums2)\n        return [\n            sum(num in set2 for num in nums1),\n            sum(num in set1 for num in nums2),\n        ]"
+    },
+    {
+      "pos": 69,
+      "id": "abc351_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.023,
+      "credits": 0.3839514314759536,
+      "raw_content": "import sys\n\ndef pairwise_abs_sum(values):\n    values.sort()\n    total = 0\n    prefix = 0\n    for i, value in enumerate(values):\n        total += value * i - prefix\n        prefix += value\n    return total\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n = int(input())\n    us = [[], []]\n    vs = [[], []]\n\n    for _ in range(n):\n        x, y = map(int, input().split())\n        group = (x + y) & 1\n        us[group].append(x + y)\n        vs[group].append(x - y)\n\n    answer = 0\n    for group in range(2):\n        answer += pairwise_abs_sum(us[group])\n        answer += pairwise_abs_sum(vs[group])\n\n    print(answer // 2)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 70,
+      "id": "abc370_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 152.329,
+      "credits": 2.822311586567164,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.buffer.readline\n    N, K = map(int, input().split())\n    A = list(map(int, input().split()))\n    AA = A + A\n    total = sum(A)\n\n    def check(x, collect=False):\n        n = N\n        k = K\n\n        dist = [0] * n\n        j = 0\n        s = 0\n        for i in range(n):\n            while s < x:\n                s += AA[j]\n                j += 1\n            dist[i] = j - i\n            s -= AA[i]\n\n        nxt = [0] * n\n        indeg = [0] * n\n        head = [-1] * n\n        rev_next = [0] * n\n\n        for i in range(n):\n            to = i + dist[i]\n            if to >= n:\n                to -= n\n            nxt[i] = to\n            indeg[to] += 1\n            rev_next[i] = head[to]\n            head[to] = i\n\n        queue = [i for i in range(n) if indeg[i] == 0]\n        qi = 0\n        while qi < len(queue):\n            v = queue[qi]\n            qi += 1\n            to = nxt[v]\n            indeg[to] -= 1\n            if indeg[to] == 0:\n                queue.append(to)\n\n        in_cycle = [indeg[i] > 0 for i in range(n)]\n        seen_cycle = [False] * n\n        to_cycle_sum = [0] * n\n        possible_count = 0\n\n        for start in range(n):\n            if not in_cycle[start] or seen_cycle[start]:\n                continue\n\n            cycle = []\n            cur = start\n            while not seen_cycle[cur]:\n                seen_cycle[cur] = True\n                cycle.append(cur)\n                cur = nxt[cur]\n\n            length = len(cycle)\n            weights = [dist[v] for v in cycle]\n            cycle_total = sum(weights)\n\n            prefix = [0] * (length + 1)\n            for i in range(length):\n                prefix[i + 1] = prefix[i] + weights[i]\n\n            full_k, rem_k = divmod(k, length)\n            base_k = full_k * cycle_total\n\n            for pos, root in enumerate(cycle):\n                if rem_k == 0:\n                    root_value = base_k\n                elif pos + rem_k <= length:\n                    root_value = base_k + prefix[pos + rem_k] - prefix[pos]\n                else:\n                    root_value = (\n                        base_k\n                        + cycle_total\n                        - prefix[pos]\n                        + prefix[pos + rem_k - length]\n                    )\n\n                if root_value <= n:\n                    if not collect:\n                        return True\n                    possible_count += 1\n\n                to_cycle_sum[root] = 0\n                path = []\n                stack = [root + 1]\n\n                while stack:\n                    token = stack.pop()\n                    if token < 0:\n                        path.pop()\n                        continue\n\n                    v = token - 1\n                    path.append(v)\n                    depth = len(path) - 1\n\n                    if v != root:\n                        if depth > k:\n                            value = to_cycle_sum[v] - to_cycle_sum[path[depth - k]]\n                        else:\n                            remaining = k - depth\n                            full, rem = divmod(remaining, length)\n                            value = to_cycle_sum[v] + full * cycle_total\n\n                            if rem:\n                                if pos + rem <= length:\n                                    value += prefix[pos + rem] - prefix[pos]\n                                else:\n                                    value += (\n                                        cycle_total\n                                        - prefix[pos]\n                                        + prefix[pos + rem - length]\n                                    )\n\n                        if value <= n:\n                            if not collect:\n                                return True\n                            possible_count += 1\n\n                    stack.append(-(v + 1))\n                    child = head[v]\n                    while child != -1:\n                        if not in_cycle[child]:\n                            to_cycle_sum[child] = to_cycle_sum[v] + dist[child]\n                            stack.append(child + 1)\n                        child = rev_next[child]\n\n        return possible_count if collect else False\n\n    low = 0\n    high = total // K + 1\n\n    while high - low > 1:\n        mid = (low + high) // 2\n        if check(mid):\n            low = mid\n        else:\n            high = mid\n\n    possible_cuts = check(low, True)\n    print(low, N - possible_cuts)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 71,
+      "id": "abc351_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 27.201,
+      "credits": 0.7378788328689885,
+      "raw_content": "import sys\nfrom collections import deque\n\ninput = sys.stdin.buffer.readline\n\nH, W = map(int, input().split())\nS = [input().strip() for _ in range(H)]\n\nSW = W + 2\nN = (H + 2) * SW\n\nmagnet = bytearray(N)\ndanger = bytearray(N)\n\nfor r in range(H):\n    base = (r + 1) * SW + 1\n    row = S[r]\n    for c, ch in enumerate(row):\n        if ch == 35:\n            magnet[base + c] = 1\n\nfor r in range(H):\n    base = (r + 1) * SW + 1\n    row = S[r]\n    for c, ch in enumerate(row):\n        if ch == 35:\n            p = base + c\n            danger[p - 1] = 1\n            danger[p + 1] = 1\n            danger[p - SW] = 1\n            danger[p + SW] = 1\n\nmagnet[:SW] = b\"\\x01\" * SW\nmagnet[N - SW:] = b\"\\x01\" * SW\nfor r in range(1, H + 1):\n    magnet[r * SW] = 1\n    magnet[r * SW + SW - 1] = 1\n\nvisited = bytearray(N)\nseen_danger = bytearray(N)\nanswer = 1\n\nfor r in range(1, H + 1):\n    base = r * SW + 1\n    for c in range(W):\n        start = base + c\n        if magnet[start] or danger[start] or visited[start]:\n            continue\n\n        visited[start] = 1\n        q = deque([start])\n        count = 0\n        touched = []\n\n        while q:\n            p = q.popleft()\n            count += 1\n\n            for nxt in (p - 1, p + 1, p - SW, p + SW):\n                if magnet[nxt]:\n                    continue\n                if danger[nxt]:\n                    if not seen_danger[nxt]:\n                        seen_danger[nxt] = 1\n                        touched.append(nxt)\n                elif not visited[nxt]:\n                    visited[nxt] = 1\n                    q.append(nxt)\n\n        answer = max(answer, count + len(touched))\n\n        for p in touched:\n            seen_danger[p] = 0\n\nprint(answer)"
+    },
+    {
+      "pos": 72,
+      "id": "3789",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.739,
+      "credits": 0.5124381153897182,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def maxSubarrays(self, n: int, conflictingPairs: List[List[int]]) -> int:\n        by_right = [[] for _ in range(n + 1)]\n        for a, b in conflictingPairs:\n            left, right = (a, b) if a < b else (b, a)\n            by_right[right].append((left, len(by_right[right])))\n\n        gains = [0] * len(conflictingPairs)\n        by_right = [[] for _ in range(n + 1)]\n        for i, (a, b) in enumerate(conflictingPairs):\n            left, right = (a, b) if a < b else (b, a)\n            by_right[right].append((left, i))\n\n        max_left = 0\n        second_left = 0\n        max_count = 0\n        max_pair = -1\n        total = 0\n\n        for right in range(1, n + 1):\n            for left, pair_index in by_right[right]:\n                if left > max_left:\n                    second_left = max_left\n                    max_left = left\n                    max_count = 1\n                    max_pair = pair_index\n                elif left == max_left:\n                    max_count += 1\n                elif left > second_left:\n                    second_left = left\n\n            total += right - max_left\n\n            if max_count == 1:\n                gains[max_pair] += max_left - second_left\n\n        return total + max(gains)"
+    },
+    {
+      "pos": 73,
+      "id": "arc188_b",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 56.402,
+      "credits": 1.182778903084577,
+      "raw_content": "import sys\nimport math\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    t = data[0]\n    out = []\n    p = 1\n    for _ in range(t):\n        n = data[p]\n        k = data[p + 1]\n        p += 2\n        g = math.gcd(n, 2 * k)\n        out.append(\"Yes\" if g <= 2 and (n // g) % 2 == 1 else \"No\")\n    print(\"\\n\".join(out))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 74,
+      "id": "abc397_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.735,
+      "credits": 0.36371860646766174,
+      "raw_content": "import sys\nimport math\n\nN = int(sys.stdin.readline())\n\nlimit = int(round(N ** (1 / 3))) + 2\nwhile (limit + 1) ** 3 <= N:\n    limit += 1\nwhile limit ** 3 > N:\n    limit -= 1\n\nfor d in range(1, limit + 1):\n    if N % d != 0:\n        continue\n\n    disc = 3 * d * (4 * N - d * d * d)\n    s = math.isqrt(disc)\n\n    if s * s != disc:\n        continue\n\n    numerator = s - 3 * d * d\n    denominator = 6 * d\n\n    if numerator > 0 and numerator % denominator == 0:\n        y = numerator // denominator\n        x = y + d\n        if x ** 3 - y ** 3 == N:\n            print(x, y)\n            sys.exit()\n\nprint(-1)"
+    },
+    {
+      "pos": 75,
+      "id": "abc322_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.094,
+      "credits": 0.3990564231509121,
+      "raw_content": "import sys\n\npieces = []\nfor _ in range(3):\n    grid = [sys.stdin.readline().strip() for _ in range(4)]\n    cells = [(r, c) for r in range(4) for c in range(4) if grid[r][c] == '#']\n    pieces.append(cells)\n\nif sum(len(p) for p in pieces) != 16:\n    print(\"No\")\n    sys.exit()\n\ndef placements(cells):\n    result = set()\n    cur = cells\n    for _ in range(4):\n        min_r = min(r for r, c in cur)\n        min_c = min(c for r, c in cur)\n        shape = tuple(sorted((r - min_r, c - min_c) for r, c in cur))\n        h = max(r for r, c in shape) + 1\n        w = max(c for r, c in shape) + 1\n        for dr in range(5 - h):\n            for dc in range(5 - w):\n                mask = 0\n                for r, c in shape:\n                    mask |= 1 << ((r + dr) * 4 + c + dc)\n                result.add(mask)\n        cur = [(c, -r) for r, c in cur]\n    return result\n\na, b, c = map(placements, pieces)\nfull = (1 << 16) - 1\n\nfor x in a:\n    for y in b:\n        if x & y:\n            continue\n        used = x | y\n        for z in c:\n            if not (used & z) and (used | z) == full:\n                print(\"Yes\")\n                sys.exit()\n\nprint(\"No\")"
+    },
+    {
+      "pos": 76,
+      "id": "abc362_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.243,
+      "credits": 0.46324194961857385,
+      "raw_content": "import sys\n\nMOD = 998244353\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    a = list(map(int, input().split()))\n\n    dp = [{} for _ in range(n)]\n    ans = [0] * (n + 1)\n    ans[1] = n\n    if n >= 2:\n        ans[2] = n * (n - 1) // 2 % MOD\n\n    for i in range(n):\n        for j in range(i + 1, n):\n            d = a[j] - a[i]\n            src = dp[i].get(d)\n\n            dest = dp[j].get(d)\n            if dest is None:\n                dest = [0] * (n + 1)\n                dp[j][d] = dest\n\n            dest[2] += 1\n            if dest[2] >= MOD:\n                dest[2] -= MOD\n\n            if src is not None:\n                for length in range(2, n):\n                    if src[length]:\n                        dest[length + 1] += src[length]\n                        if dest[length + 1] >= MOD:\n                            dest[length + 1] -= MOD\n\n    for j in range(n):\n        for values in dp[j].values():\n            for length in range(3, n + 1):\n                ans[length] += values[length]\n                if ans[length] >= MOD:\n                    ans[length] -= MOD\n\n    print(*ans[1:])\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 77,
+      "id": "3423",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 19.796,
+      "credits": 0.44026150630182426,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def maximumSumSubsequence(self, nums: List[int], queries: List[List[int]]) -> int:\n        NEG = -10**30\n        MOD = 10**9 + 7\n\n        def leaf(x: int):\n            return (0, 0, x, NEG)\n\n        def multiply(b, a):\n            return (\n                max(b[0] + a[0], b[1] + a[2]),\n                max(b[0] + a[1], b[1] + a[3]),\n                max(b[2] + a[0], b[3] + a[2]),\n                max(b[2] + a[1], b[3] + a[3]),\n            )\n\n        n = len(nums)\n        size = 1\n        while size < n:\n            size <<= 1\n\n        identity = (0, NEG, NEG, 0)\n        tree = [identity] * (2 * size)\n\n        for i, value in enumerate(nums):\n            tree[size + i] = leaf(value)\n\n        for i in range(size - 1, 0, -1):\n            tree[i] = multiply(tree[i * 2 + 1], tree[i * 2])\n\n        result = 0\n\n        for pos, value in queries:\n            index = size + pos\n            tree[index] = leaf(value)\n            index >>= 1\n\n            while index:\n                tree[index] = multiply(tree[index * 2 + 1], tree[index * 2])\n                index >>= 1\n\n            result = (result + max(tree[1][0], tree[1][2])) % MOD\n\n        return result"
+    },
+    {
+      "pos": 78,
+      "id": "abc361_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 18.452,
+      "credits": 0.5646393454394694,
+      "raw_content": "import sys\n\nN = int(sys.stdin.readline())\n\nmu = [0] * 61\nmu[1] = 1\nprimes = []\nis_composite = [False] * 61\n\nfor i in range(2, 61):\n    if not is_composite[i]:\n        primes.append(i)\n        mu[i] = -1\n    for p in primes:\n        if i * p > 60:\n            break\n        is_composite[i * p] = True\n        if i % p == 0:\n            mu[i * p] = 0\n            break\n        mu[i * p] = -mu[i]\n\ndef kth_root(n, k):\n    lo = 1\n    hi = 1 << ((60 + k - 1) // k)\n    while lo + 1 < hi:\n        mid = (lo + hi) // 2\n        if mid ** k <= n:\n            lo = mid\n        else:\n            hi = mid\n    return lo\n\nprimitive = 0\nfor k in range(1, 61):\n    if mu[k]:\n        primitive += mu[k] * (kth_root(N, k) - 1)\n\nprint(N - primitive)"
+    },
+    {
+      "pos": 79,
+      "id": "3716",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 25.003,
+      "credits": 0.7117180914427861,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def longestSubsequence(self, nums: List[int]) -> int:\n        MAX_VALUE = 300\n        MAX_DIFF = 299\n        \n        seen = [False] * (MAX_VALUE + 1)\n        dp = [[0] * (MAX_DIFF + 1) for _ in range(MAX_VALUE + 1)]\n        suffix_best = [[0] * (MAX_DIFF + 1) for _ in range(MAX_VALUE + 1)]\n        \n        answer = 1\n        \n        for x in nums:\n            updates = [0] * (MAX_DIFF + 1)\n            \n            for y in range(1, MAX_VALUE + 1):\n                if not seen[y]:\n                    continue\n                \n                diff = abs(x - y)\n                candidate = max(2, suffix_best[y][diff] + 1)\n                \n                if candidate > updates[diff]:\n                    updates[diff] = candidate\n                if candidate > answer:\n                    answer = candidate\n            \n            changed = False\n            row = dp[x]\n            for diff, value in enumerate(updates):\n                if value > row[diff]:\n                    row[diff] = value\n                    changed = True\n            \n            if changed:\n                best = 0\n                suffix_row = suffix_best[x]\n                for diff in range(MAX_DIFF, -1, -1):\n                    if row[diff] > best:\n                        best = row[diff]\n                    suffix_row[diff] = best\n            \n            seen[x] = True\n        \n        return answer"
+    },
+    {
+      "pos": 80,
+      "id": "3610",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.563,
+      "credits": 0.3096695267330017,
+      "raw_content": "from typing import List\nfrom collections import Counter\n\nclass Solution:\n    def findXSum(self, nums: List[int], k: int, x: int) -> List[int]:\n        counts = Counter(nums[:k])\n        answer = []\n\n        def x_sum() -> int:\n            top = sorted(counts.items(), key=lambda item: (item[1], item[0]), reverse=True)[:x]\n            return sum(value * frequency for value, frequency in top)\n\n        answer.append(x_sum())\n\n        for i in range(k, len(nums)):\n            outgoing = nums[i - k]\n            counts[outgoing] -= 1\n            if counts[outgoing] == 0:\n                del counts[outgoing]\n\n            counts[nums[i]] += 1\n            answer.append(x_sum())\n\n        return answer"
+    },
+    {
+      "pos": 81,
+      "id": "abc378_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.764,
+      "credits": 0.3331376261359868,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    H, W, K = map(int, input().split())\n    grid = [input().strip() for _ in range(H)]\n    \n    visited = [[False] * W for _ in range(H)]\n    ans = 0\n    directions = [(1, 0), (-1, 0), (0, 1), (0, -1)]\n    \n    def dfs(r, c, depth):\n        nonlocal ans\n        if depth == K:\n            ans += 1\n            return\n        \n        for dr, dc in directions:\n            nr, nc = r + dr, c + dc\n            if (\n                0 <= nr < H\n                and 0 <= nc < W\n                and grid[nr][nc] == '.'\n                and not visited[nr][nc]\n            ):\n                visited[nr][nc] = True\n                dfs(nr, nc, depth + 1)\n                visited[nr][nc] = False\n    \n    for i in range(H):\n        for j in range(W):\n            if grid[i][j] == '.':\n                visited[i][j] = True\n                dfs(i, j, 0)\n                visited[i][j] = False\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 82,
+      "id": "abc320_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.35,
+      "credits": 0.3341884771144279,
+      "raw_content": "import sys\nimport heapq\n\ndef main():\n    input = sys.stdin.readline\n    n, m = map(int, input().split())\n    \n    available = list(range(n))\n    heapq.heapify(available)\n    returning = []\n    total = [0] * n\n    \n    for _ in range(m):\n        t, w, s = map(int, input().split())\n        \n        while returning and returning[0][0] <= t:\n            _, person = heapq.heappop(returning)\n            heapq.heappush(available, person)\n        \n        if available:\n            person = heapq.heappop(available)\n            total[person] += w\n            heapq.heappush(returning, (t + s, person))\n    \n    print(*total, sep=\"\\n\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 83,
+      "id": "3763",
+      "difficulty": "medium",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpsw0n_pn1.py\", line 51, in <module>\n    assert _got == json.loads(_expected)\nAssertionError\n",
+      "e2e_s": 11.262,
+      "credits": 0.4683584783084577,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def separateSquares(self, squares: List[List[int]]) -> float:\n        events = []\n        total_area = 0\n\n        for _, y, side in squares:\n            events.append((y, side))\n            events.append((y + side, -side))\n            total_area += side * side\n\n        events.sort()\n\n        accumulated_area = 0\n        width = 0\n        previous_y = events[0][0]\n        i = 0\n        n = len(events)\n\n        while i < n:\n            y = events[i][0]\n            height = y - previous_y\n\n            if width > 0:\n                segment_area = width * height\n                if 2 * (accumulated_area + segment_area) >= total_area:\n                    return previous_y + (\n                        total_area - 2 * accumulated_area\n                    ) / (2 * width)\n                accumulated_area += segment_area\n\n            while i < n and events[i][0] == y:\n                width += events[i][1]\n                i += 1\n\n            previous_y = y\n\n        return float(previous_y)"
+    },
+    {
+      "pos": 84,
+      "id": "3779",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.263,
+      "credits": 0.3803980706467662,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def maxWeight(self, pizzas: List[int]) -> int:\n        pizzas.sort()\n        days = len(pizzas) // 4\n        odd_days = (days + 1) // 2\n        even_days = days // 2\n        \n        total = 0\n        index = len(pizzas) - 1\n        \n        for _ in range(odd_days):\n            total += pizzas[index]\n            index -= 1\n        \n        for _ in range(even_days):\n            index -= 1\n            total += pizzas[index]\n            index -= 1\n        \n        return total"
+    },
+    {
+      "pos": 85,
+      "id": "3324",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.317,
+      "credits": 0.26464849140961855,
+      "raw_content": "from typing import List\nfrom collections import Counter\n\nclass Solution:\n    def isPossibleToSplit(self, nums: List[int]) -> bool:\n        return all(count <= 2 for count in Counter(nums).values())"
+    },
+    {
+      "pos": 86,
+      "id": "3033",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.264,
+      "credits": 0.3973133948922057,
+      "raw_content": "class Solution:\n    def minOperations(self, s1: str, s2: str, x: int) -> int:\n        positions = [i for i, (a, b) in enumerate(zip(s1, s2)) if a != b]\n        m = len(positions)\n\n        if m % 2:\n            return -1\n        if m == 0:\n            return 0\n\n        prev2 = 0\n        prev1 = x\n\n        for i in range(1, m):\n            current = min(\n                prev1 + x,\n                prev2 + 2 * (positions[i] - positions[i - 1])\n            )\n            prev2, prev1 = prev1, current\n\n        return prev1 // 2"
+    },
+    {
+      "pos": 87,
+      "id": "abc307_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.6,
+      "credits": 0.43060398132669986,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n\n    ha, wa = map(int, input().split())\n    a = [input().strip() for _ in range(ha)]\n\n    hb, wb = map(int, input().split())\n    b = [input().strip() for _ in range(hb)]\n\n    hx, wx = map(int, input().split())\n    x = [input().strip() for _ in range(hx)]\n\n    black_a = [(i, j) for i in range(ha) for j in range(wa) if a[i][j] == '#']\n    black_b = [(i, j) for i in range(hb) for j in range(wb) if b[i][j] == '#']\n    black_x = {(i, j) for i in range(hx) for j in range(wx) if x[i][j] == '#'}\n\n    placements_a = []\n    for di in range(-10, 11):\n        for dj in range(-10, 11):\n            cells = {(i + di, j + dj) for i, j in black_a}\n            if cells <= black_x:\n                placements_a.append(cells)\n\n    placements_b = []\n    for di in range(-10, 11):\n        for dj in range(-10, 11):\n            cells = {(i + di, j + dj) for i, j in black_b}\n            if cells <= black_x:\n                placements_b.append(cells)\n\n    for pa in placements_a:\n        for pb in placements_b:\n            if pa | pb == black_x:\n                print(\"Yes\")\n                return\n\n    print(\"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 88,
+      "id": "abc326_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.207,
+      "credits": 0.30530272192371477,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, m = data[0], data[1]\n    a = sorted(data[2:])\n    \n    ans = 0\n    r = 0\n    for l in range(n):\n        while r < n and a[r] - a[l] < m:\n            r += 1\n        ans = max(ans, r - l)\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 89,
+      "id": "abc329_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.577,
+      "credits": 0.2634820236815921,
+      "raw_content": "import sys\n\ndata = list(map(int, sys.stdin.read().split()))\na = data[1:]\nmaximum = max(a)\nprint(max(x for x in a if x != maximum))"
+    },
+    {
+      "pos": 90,
+      "id": "3195",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.466,
+      "credits": 0.2707023058374793,
+      "raw_content": "class Solution:\n    def minimumSteps(self, s: str) -> int:\n        zeros = 0\n        steps = 0\n        \n        for ball in reversed(s):\n            if ball == '0':\n                zeros += 1\n            else:\n                steps += zeros\n        \n        return steps"
+    },
+    {
+      "pos": 91,
+      "id": "abc385_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.418,
+      "credits": 0.45940339764510785,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n = int(input())\n    graph = [[] for _ in range(n)]\n    \n    for _ in range(n - 1):\n        u, v = map(int, input().split())\n        u -= 1\n        v -= 1\n        graph[u].append(v)\n        graph[v].append(u)\n    \n    deg = [len(adj) for adj in graph]\n    best = 0\n    \n    for center in range(n):\n        values = sorted((deg[to] - 1 for to in graph[center]), reverse=True)\n        for i, y in enumerate(values, 1):\n            if y == 0:\n                break\n            best = max(best, 1 + i * (y + 1))\n    \n    print(n - best)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 92,
+      "id": "abc384_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.32,
+      "credits": 0.38396941893864023,
+      "raw_content": "import sys\nimport heapq\n\ndef main():\n    input = sys.stdin.buffer.readline\n    H, W, X = map(int, input().split())\n    P, Q = map(int, input().split())\n    P -= 1\n    Q -= 1\n    S = [list(map(int, input().split())) for _ in range(H)]\n\n    visited = [[False] * W for _ in range(H)]\n    visited[P][Q] = True\n    strength = S[P][Q]\n    heap = []\n\n    for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n        nr, nc = P + dr, Q + dc\n        if 0 <= nr < H and 0 <= nc < W:\n            visited[nr][nc] = True\n            heapq.heappush(heap, (S[nr][nc], nr, nc))\n\n    while heap:\n        value, r, c = heapq.heappop(heap)\n        if value * X >= strength:\n            break\n\n        strength += value\n\n        for dr, dc in ((1, 0), (-1, 0), (0, 1), (0, -1)):\n            nr, nc = r + dr, c + dc\n            if 0 <= nr < H and 0 <= nc < W and not visited[nr][nc]:\n                visited[nr][nc] = True\n                heapq.heappush(heap, (S[nr][nc], nr, nc))\n\n    print(strength)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 93,
+      "id": "abc400_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.769,
+      "credits": 0.3198583889220564,
+      "raw_content": "import sys\nimport math\n\nn = int(sys.stdin.readline())\nans = 0\np = 2\n\nwhile p <= n:\n    r = math.isqrt(n // p)\n    ans += (r + 1) // 2\n    p *= 2\n\nprint(ans)"
+    },
+    {
+      "pos": 94,
+      "id": "abc356_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.911,
+      "credits": 0.28837352271973465,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, m = data[0], data[1]\n    goals = data[2:2 + m]\n    totals = [0] * m\n\n    index = 2 + m\n    for _ in range(n):\n        for j in range(m):\n            totals[j] += data[index]\n            index += 1\n\n    print(\"Yes\" if all(totals[j] >= goals[j] for j in range(m)) else \"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 95,
+      "id": "2800",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.764,
+      "credits": 0.2741888621890547,
+      "raw_content": "class Solution:\n    def minLength(self, s: str) -> int:\n        stack = []\n        for ch in s:\n            if stack and ((stack[-1] == \"A\" and ch == \"B\") or\n                          (stack[-1] == \"C\" and ch == \"D\")):\n                stack.pop()\n            else:\n                stack.append(ch)\n        return len(stack)"
+    },
+    {
+      "pos": 96,
+      "id": "abc309_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.849,
+      "credits": 0.33538577439469325,
+      "raw_content": "import sys\n\nn = int(sys.stdin.readline())\na = [list(sys.stdin.readline().strip()) for _ in range(n)]\n\nb = [row[:] for row in a]\n\nfor j in range(1, n):\n    b[0][j] = a[0][j - 1]\nfor i in range(1, n):\n    b[i][n - 1] = a[i - 1][n - 1]\nfor j in range(n - 1):\n    b[n - 1][j] = a[n - 1][j + 1]\nfor i in range(n - 1):\n    b[i][0] = a[i + 1][0]\n\nprint(\"\\n\".join(\"\".join(row) for row in b))"
+    },
+    {
+      "pos": 97,
+      "id": "3460",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.458,
+      "credits": 0.43726260603648426,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def numberOfPermutations(self, n: int, requirements: List[List[int]]) -> int:\n        MOD = 10**9 + 7\n        required = {end: cnt for end, cnt in requirements}\n        target = required[n - 1]\n        \n        if 0 in required and required[0] != 0:\n            return 0\n        \n        dp = [0] * (target + 1)\n        dp[0] = 1\n        \n        for length in range(2, n + 1):\n            new_dp = [0] * (target + 1)\n            window = 0\n            \n            for inv in range(target + 1):\n                window += dp[inv]\n                if inv >= length:\n                    window -= dp[inv - length]\n                new_dp[inv] = window % MOD\n            \n            end = length - 1\n            if end in required:\n                needed = required[end]\n                if needed > target:\n                    return 0\n                value = new_dp[needed]\n                new_dp = [0] * (target + 1)\n                new_dp[needed] = value\n            \n            dp = new_dp\n        \n        return dp[target]"
+    },
+    {
+      "pos": 98,
+      "id": "abc389_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.911,
+      "credits": 0.33508618948590385,
+      "raw_content": "import sys\nfrom math import isqrt\n\nR = int(sys.stdin.readline())\nlimit = 4 * R * R\n\nans = 0\ni = 0\nwhile True:\n    a = 2 * i + 1\n    rem = limit - a * a\n    if rem < 1:\n        break\n    j_max = (isqrt(rem) - 1) // 2\n    ans += (1 if i == 0 else 2) * (1 + 2 * j_max)\n    i += 1\n\nprint(ans)"
+    },
+    {
+      "pos": 99,
+      "id": "abc328_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.966,
+      "credits": 0.2998773646766169,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n, q = map(int, input().split())\n    s = input().strip()\n\n    prefix = [0] * (n + 1)\n    for i in range(1, n):\n        prefix[i + 1] = prefix[i] + (s[i - 1] == s[i])\n\n    out = []\n    for _ in range(q):\n        l, r = map(int, input().split())\n        out.append(str(prefix[r] - prefix[l]))\n\n    print(\"\\n\".join(out))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 100,
+      "id": "abc395_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.384,
+      "credits": 0.2987710186069652,
+      "raw_content": "import sys\n\nN = int(sys.stdin.readline())\nfor i in range(N):\n    row = []\n    for j in range(N):\n        layer = min(i, j, N - 1 - i, N - 1 - j)\n        row.append('#' if layer % 2 == 0 else '.')\n    print(''.join(row))"
+    },
+    {
+      "pos": 101,
+      "id": "1899_B",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.224,
+      "credits": 0.38998006630182425,
+      "raw_content": "import sys\n\ndata = list(map(int, sys.stdin.buffer.read().split()))\nt = data[0]\nidx = 1\nout = []\n\nfor _ in range(t):\n    n = data[idx]\n    idx += 1\n    a = data[idx:idx + n]\n    idx += n\n\n    prefix = [0] * (n + 1)\n    for i, x in enumerate(a, 1):\n        prefix[i] = prefix[i - 1] + x\n\n    divisors = []\n    d = 1\n    while d * d <= n:\n        if n % d == 0:\n            divisors.append(d)\n            if d * d != n:\n                divisors.append(n // d)\n        d += 1\n\n    ans = 0\n    for k in divisors:\n        mn = 10**30\n        mx = -1\n        for end in range(k, n + 1, k):\n            s = prefix[end] - prefix[end - k]\n            if s < mn:\n                mn = s\n            if s > mx:\n                mx = s\n        ans = max(ans, mx - mn)\n\n    out.append(str(ans))\n\nsys.stdout.write(\"\\n\".join(out))"
+    },
+    {
+      "pos": 102,
+      "id": "abc361_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.399,
+      "credits": 0.2878134122056385,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, k = data[0], data[1]\n    a = sorted(data[2:])\n    m = n - k\n    print(min(a[i + m - 1] - a[i] for i in range(n - m + 1)))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 103,
+      "id": "3795",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.274,
+      "credits": 0.3546540778109453,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def minZeroArray(self, nums: List[int], queries: List[List[int]]) -> int:\n        def can_make_zero(k: int) -> bool:\n            for i, target in enumerate(nums):\n                possible = 1\n                for l, r, value in queries[:k]:\n                    if l <= i <= r:\n                        possible |= possible << value\n                if ((possible >> target) & 1) == 0:\n                    return False\n            return True\n\n        if all(value == 0 for value in nums):\n            return 0\n        if not can_make_zero(len(queries)):\n            return -1\n\n        left, right = 1, len(queries)\n        while left < right:\n            mid = (left + right) // 2\n            if can_make_zero(mid):\n                right = mid\n            else:\n                left = mid + 1\n\n        return left"
+    },
+    {
+      "pos": 104,
+      "id": "abc337_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.558,
+      "credits": 0.2765151195688226,
+      "raw_content": "import sys\nimport re\n\ns = sys.stdin.readline().strip()\nprint(\"Yes\" if re.fullmatch(r\"A*B*C*\", s) else \"No\")"
+    },
+    {
+      "pos": 105,
+      "id": "3736",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.589,
+      "credits": 0.27505163724709786,
+      "raw_content": "from collections import Counter\n\nclass Solution:\n    def findValidPair(self, s: str) -> str:\n        counts = Counter(s)\n        \n        for i in range(len(s) - 1):\n            a, b = s[i], s[i + 1]\n            if a != b and counts[a] == int(a) and counts[b] == int(b):\n                return a + b\n        \n        return \"\""
+    },
+    {
+      "pos": 106,
+      "id": "abc306_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.31,
+      "credits": 0.25897133814262024,
+      "raw_content": "import sys\n\nn = int(sys.stdin.readline())\ns = sys.stdin.readline().strip()\nprint(\"\".join(c * 2 for c in s))"
+    },
+    {
+      "pos": 107,
+      "id": "abc366_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.398,
+      "credits": 0.4400924459701492,
+      "raw_content": "import sys\nfrom functools import cmp_to_key\n\ndef compare(f, g):\n    a1, b1 = f\n    a2, b2 = g\n    x = (a1 - 1) * b2\n    y = (a2 - 1) * b1\n    return (x > y) - (x < y)\n\ndef main():\n    input = sys.stdin.readline\n    n, k = map(int, input().split())\n    functions = [tuple(map(int, input().split())) for _ in range(n)]\n    functions.sort(key=cmp_to_key(compare))\n\n    dp = [-1] * (k + 1)\n    dp[0] = 1\n\n    for a, b in functions:\n        for j in range(k, 0, -1):\n            if dp[j - 1] >= 0:\n                dp[j] = max(dp[j], a * dp[j - 1] + b)\n\n    print(dp[k])\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 108,
+      "id": "abc381_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.083,
+      "credits": 0.4066718585074627,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    a = list(map(int, input().split()))\n    \n    ans = 0\n    \n    for start in range(2):\n        last = [-1] * (n + 1)\n        left = start\n        \n        for i in range(start, n - 1, 2):\n            if a[i] != a[i + 1]:\n                left = i + 2\n                continue\n            \n            value = a[i]\n            if last[value] >= left:\n                left = last[value] + 2\n            \n            last[value] = i\n            ans = max(ans, i - left + 2)\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 109,
+      "id": "abc329_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.026,
+      "credits": 0.4317041538971807,
+      "raw_content": "import sys\nfrom collections import deque\n\ndef main():\n    input = sys.stdin.readline\n    N, M = map(int, input().split())\n    S = list(input().strip())\n    T = input().strip()\n\n    q = deque()\n    for i in range(N - M + 1):\n        if all(S[i + j] == T[j] for j in range(M)):\n            q.append(i)\n\n    remaining = N\n\n    while q:\n        i = q.popleft()\n\n        if not all(S[i + j] == '#' or S[i + j] == T[j] for j in range(M)):\n            continue\n\n        changed = False\n        for j in range(M):\n            if S[i + j] != '#':\n                S[i + j] = '#'\n                remaining -= 1\n                changed = True\n\n        if not changed:\n            continue\n\n        for start in range(max(0, i - M + 1), min(N - M, i + M - 1) + 1):\n            q.append(start)\n\n    print(\"Yes\" if remaining == 0 else \"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 110,
+      "id": "1873_B",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.431,
+      "credits": 0.29859219107794366,
+      "raw_content": "import sys\n\ndata = list(map(int, sys.stdin.buffer.read().split()))\nt = data[0]\nidx = 1\nout = []\n\nfor _ in range(t):\n    n = data[idx]\n    idx += 1\n    a = data[idx:idx + n]\n    idx += n\n\n    m = min(a)\n    product = 1\n    increased = False\n    for x in a:\n        if x == m and not increased:\n            product *= x + 1\n            increased = True\n        else:\n            product *= x\n\n    out.append(str(product))\n\nsys.stdout.write(\"\\n\".join(out))"
+    },
+    {
+      "pos": 111,
+      "id": "abc373_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 29.961,
+      "credits": 0.8082178687893863,
+      "raw_content": "import sys\nfrom bisect import bisect_right\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, m, k = data[0], data[1], data[2]\n    a = data[3:]\n    remaining = k - sum(a)\n\n    if m == n:\n        print(*([0] * n))\n        return\n\n    order = sorted((v, i) for i, v in enumerate(a))\n    b = [v for v, _ in order]\n    pos = [0] * n\n    for j, (_, i) in enumerate(order):\n        pos[i] = j\n\n    pref = [0] * (n + 1)\n    for i, v in enumerate(b):\n        pref[i + 1] = pref[i] + v\n\n    ans = []\n\n    for i, ai in enumerate(a):\n        pi = pos[i]\n\n        def can_win(x):\n            t = ai + x\n            p = bisect_right(b, t)\n            above = n - p\n\n            if above >= m:\n                return False\n\n            need = m - above\n            start = p - need\n            chosen_sum = pref[p] - pref[start]\n\n            if pi >= start:\n                chosen_sum += b[start - 1] - ai\n\n            required = need * (t + 1) - chosen_sum\n            return required > remaining - x\n\n        if not can_win(remaining):\n            ans.append(-1)\n            continue\n\n        lo, hi = -1, remaining\n        while hi - lo > 1:\n            mid = (lo + hi) // 2\n            if can_win(mid):\n                hi = mid\n            else:\n                lo = mid\n\n        ans.append(hi)\n\n    print(*ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 112,
+      "id": "3721",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.587,
+      "credits": 0.3798821553233831,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def countMentions(self, numberOfUsers: int, events: List[List[str]]) -> List[int]:\n        mentions = [0] * numberOfUsers\n        online_at = [0] * numberOfUsers\n\n        events.sort(key=lambda event: (int(event[1]), event[0] == \"MESSAGE\"))\n\n        for event_type, timestamp_str, value in events:\n            timestamp = int(timestamp_str)\n\n            if event_type == \"OFFLINE\":\n                user_id = int(value)\n                online_at[user_id] = timestamp + 60\n            elif value == \"ALL\":\n                for user_id in range(numberOfUsers):\n                    mentions[user_id] += 1\n            elif value == \"HERE\":\n                for user_id in range(numberOfUsers):\n                    if online_at[user_id] <= timestamp:\n                        mentions[user_id] += 1\n            else:\n                for token in value.split():\n                    mentions[int(token[2:])] += 1\n\n        return mentions"
+    },
+    {
+      "pos": 113,
+      "id": "2834",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.14,
+      "credits": 0.29460205217247104,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def relocateMarbles(\n        self, nums: List[int], moveFrom: List[int], moveTo: List[int]\n    ) -> List[int]:\n        occupied = set(nums)\n\n        for source, destination in zip(moveFrom, moveTo):\n            occupied.remove(source)\n            occupied.add(destination)\n\n        return sorted(occupied)"
+    },
+    {
+      "pos": 114,
+      "id": "abc308_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.058,
+      "credits": 0.31425985883913765,
+      "raw_content": "import sys\nfrom functools import cmp_to_key\n\ndef compare(x, y):\n    ax, bx, ix = x\n    ay, by, iy = y\n    left = ax * (ay + by)\n    right = ay * (ax + bx)\n    if left > right:\n        return -1\n    if left < right:\n        return 1\n    return ix - iy\n\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn = data[0]\npeople = [(data[i], data[i + 1], (i - 1) // 2 + 1) for i in range(1, 2 * n + 1, 2)]\n\npeople.sort(key=cmp_to_key(compare))\nprint(*[i for _, _, i in people])"
+    },
+    {
+      "pos": 115,
+      "id": "abc378_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.495,
+      "credits": 0.4073501560862355,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n = int(input())\n    graph = [[] for _ in range(n)]\n    \n    for _ in range(n - 1):\n        u, v = map(int, input().split())\n        u -= 1\n        v -= 1\n        graph[u].append(v)\n        graph[v].append(u)\n    \n    deg = [len(adj) for adj in graph]\n    visited = [False] * n\n    ans = 0\n    \n    for start in range(n):\n        if deg[start] != 3 or visited[start]:\n            continue\n        \n        stack = [start]\n        visited[start] = True\n        count_deg2_neighbors = 0\n        \n        while stack:\n            v = stack.pop()\n            for to in graph[v]:\n                if deg[to] == 3:\n                    if not visited[to]:\n                        visited[to] = True\n                        stack.append(to)\n                elif deg[to] == 2:\n                    count_deg2_neighbors += 1\n        \n        ans += count_deg2_neighbors * (count_deg2_neighbors - 1) // 2\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 116,
+      "id": "abc368_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.148,
+      "credits": 0.4411386703814263,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n = data[0]\n    t = 0\n\n    for h in data[1:n + 1]:\n        q, r = divmod(h, 5)\n        t += q * 3\n\n        if r:\n            phase = t % 3\n            if phase == 0:\n                if r <= 1:\n                    t += 1\n                elif r <= 2:\n                    t += 2\n                else:\n                    t += 3\n            elif phase == 1:\n                if r <= 1:\n                    t += 1\n                elif r <= 4:\n                    t += 2\n                else:\n                    t += 3\n            else:\n                if r <= 3:\n                    t += 1\n                elif r <= 4:\n                    t += 2\n                else:\n                    t += 3\n\n    print(t)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 117,
+      "id": "3362",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.319,
+      "credits": 0.34133887041459365,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def medianOfUniquenessArray(self, nums: List[int]) -> int:\n        n = len(nums)\n        target = (n * (n + 1) // 2 + 1) // 2\n        max_distinct = len(set(nums))\n\n        def count_at_most(k: int) -> int:\n            freq = {}\n            left = 0\n            distinct = 0\n            count = 0\n\n            for right, value in enumerate(nums):\n                if freq.get(value, 0) == 0:\n                    distinct += 1\n                freq[value] = freq.get(value, 0) + 1\n\n                while distinct > k:\n                    left_value = nums[left]\n                    freq[left_value] -= 1\n                    if freq[left_value] == 0:\n                        distinct -= 1\n                    left += 1\n\n                count += right - left + 1\n\n            return count\n\n        low, high = 1, max_distinct\n        while low < high:\n            mid = (low + high) // 2\n            if count_at_most(mid) >= target:\n                high = mid\n            else:\n                low = mid + 1\n\n        return low"
+    },
+    {
+      "pos": 118,
+      "id": "3166",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.1,
+      "credits": 0.34092623907131014,
+      "raw_content": "from collections import Counter\nfrom typing import List\n\n\nclass Solution:\n    def minGroupsForValidAssignment(self, nums: List[int]) -> int:\n        frequencies = list(Counter(nums).values())\n        minimum = min(frequencies)\n\n        for size in range(minimum, 0, -1):\n            groups = 0\n            valid = True\n\n            for count in frequencies:\n                needed = (count + size) // (size + 1)\n                if needed * size > count:\n                    valid = False\n                    break\n                groups += needed\n\n            if valid:\n                return groups\n\n        return len(nums)"
+    },
+    {
+      "pos": 119,
+      "id": "3395",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.085,
+      "credits": 0.3391801311774461,
+      "raw_content": "from collections import Counter\n\nclass Solution:\n    def minAnagramLength(self, s: str) -> int:\n        n = len(s)\n\n        for length in range(1, n + 1):\n            if n % length:\n                continue\n\n            target = Counter(s[:length])\n            valid = True\n\n            for start in range(length, n, length):\n                if Counter(s[start:start + length]) != target:\n                    valid = False\n                    break\n\n            if valid:\n                return length\n\n        return n"
+    },
+    {
+      "pos": 120,
+      "id": "3291",
+      "difficulty": "medium",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpvqw6xruh.py\", line 27, in <module>\n    _got = _solution.canSortArray(*_args)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpvqw6xruh.py\", line 14, in canSortArray\n    bits = arr[i].bit_count()\nAttributeError: 'int' object has no attribute 'bit_count'\n",
+      "e2e_s": 2.882,
+      "credits": 0.31151583422885576,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def canSortArray(self, nums: List[int]) -> bool:\n        arr = nums[:]\n        n = len(arr)\n        i = 0\n\n        while i < n:\n            j = i + 1\n            bits = arr[i].bit_count()\n\n            while j < n and arr[j].bit_count() == bits:\n                j += 1\n\n            arr[i:j] = sorted(arr[i:j])\n            i = j\n\n        return all(arr[i] <= arr[i + 1] for i in range(n - 1))"
+    },
+    {
+      "pos": 121,
+      "id": "3731",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.843,
+      "credits": 0.2779457113432836,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def subarraySum(self, nums: List[int]) -> int:\n        prefix = [0]\n        for num in nums:\n            prefix.append(prefix[-1] + num)\n\n        total = 0\n        for i, num in enumerate(nums):\n            start = max(0, i - num)\n            total += prefix[i + 1] - prefix[start]\n\n        return total"
+    },
+    {
+      "pos": 122,
+      "id": "3213",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.797,
+      "credits": 0.2833273922056385,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def countSubarrays(self, nums: List[int], k: int) -> int:\n        maximum = max(nums)\n        left = 0\n        count = 0\n        result = 0\n\n        for right, value in enumerate(nums):\n            if value == maximum:\n                count += 1\n\n            while count >= k:\n                if nums[left] == maximum:\n                    count -= 1\n                left += 1\n\n            result += left\n\n        return result"
+    },
+    {
+      "pos": 123,
+      "id": "abc313_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.341,
+      "credits": 0.3682421388391377,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    a = list(map(int, input().split()))\n    \n    q, r = divmod(sum(a), n)\n    surplus = sum(max(0, x - q) for x in a)\n    benefit = min(r, sum(x > q for x in a))\n    \n    print(surplus - benefit)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 124,
+      "id": "abc314_e",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Mismatch: got '215.91335535049438' != '215.913355350494384765625'",
+      "e2e_s": 4.586,
+      "credits": 0.3762522370480929,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    it = iter(data)\n    n = next(it)\n    m = next(it)\n    wheels = []\n    for _ in range(n):\n        c = next(it)\n        p = next(it)\n        values = [next(it) for _ in range(p)]\n        zero = values.count(0)\n        positive = [x for x in values if x > 0]\n        wheels.append((c, p, zero, positive))\n\n    dp = [0.0] * (m + 1)\n\n    for need in range(1, m + 1):\n        best = float(\"inf\")\n        for c, p, zero, positive in wheels:\n            total = float(c * p)\n            for s in positive:\n                total += dp[max(0, need - s)]\n            candidate = total / (p - zero)\n            if candidate < best:\n                best = candidate\n        dp[need] = best\n\n    print(dp[m])\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 125,
+      "id": "arc192_a",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 40.403,
+      "credits": 0.979225648490879,
+      "raw_content": "import sys\n\ndef possible(a, need_unmatched):\n    n = len(a)\n\n    for en in (0, 1):\n        for e1 in (0, 1):\n            if en and e1:\n                continue\n            if a[0] == 0 and not (en or e1):\n                continue\n\n            dp = [[False, False], [False, False]]\n            unmatched = int(not en and not e1)\n            dp[e1][unmatched] = True\n\n            for i in range(1, n - 1):\n                ndp = [[False, False], [False, False]]\n                for prev in (0, 1):\n                    for had_unmatched in (0, 1):\n                        if not dp[prev][had_unmatched]:\n                            continue\n                        for cur in (0, 1):\n                            if prev and cur:\n                                continue\n                            if a[i] == 0 and not (prev or cur):\n                                continue\n                            new_unmatched = had_unmatched or (not prev and not cur)\n                            ndp[cur][int(new_unmatched)] = True\n                dp = ndp\n\n            for prev in (0, 1):\n                for had_unmatched in (0, 1):\n                    if not dp[prev][had_unmatched]:\n                        continue\n                    if prev and en:\n                        continue\n                    if a[-1] == 0 and not (prev or en):\n                        continue\n                    unmatched = had_unmatched or (not prev and not en)\n                    if not need_unmatched or unmatched:\n                        return True\n\n    return False\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n = data[0]\n    a = data[1:]\n\n    need_unmatched = (n % 4 == 2)\n    print(\"Yes\" if possible(a, need_unmatched) else \"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 126,
+      "id": "abc331_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.665,
+      "credits": 0.27456449522388066,
+      "raw_content": "import sys\n\nN, S, M, L = map(int, sys.stdin.readline().split())\n\nanswer = float(\"inf\")\nfor a in range(18):\n    for b in range(14):\n        for c in range(10):\n            if 6 * a + 8 * b + 12 * c >= N:\n                answer = min(answer, S * a + M * b + L * c)\n\nprint(answer)"
+    },
+    {
+      "pos": 127,
+      "id": "3699",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.239,
+      "credits": 0.3526566927031509,
+      "raw_content": "from typing import List\nfrom collections import defaultdict\nfrom math import gcd\n\nclass Solution:\n    def numberOfSubsequences(self, nums: List[int]) -> int:\n        n = len(nums)\n        count = defaultdict(int)\n        ans = 0\n\n        for r in range(4, n - 2):\n            q = r - 2\n            for p in range(q - 1):\n                g = gcd(nums[p], nums[q])\n                count[(nums[p] // g, nums[q] // g)] += 1\n\n            for s in range(r + 2, n):\n                g = gcd(nums[s], nums[r])\n                ans += count[(nums[s] // g, nums[r] // g)]\n\n        return ans"
+    },
+    {
+      "pos": 128,
+      "id": "abc351_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.468,
+      "credits": 0.3330348514759535,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n = data[0]\n    a = data[1:]\n    \n    vals = sorted(set(a))\n    m = len(vals)\n    index = {v: i + 1 for i, v in enumerate(vals)}\n    \n    bit_count = [0] * (m + 1)\n    bit_sum = [0] * (m + 1)\n    \n    def query(bit, i):\n        result = 0\n        while i > 0:\n            result += bit[i]\n            i -= i & -i\n        return result\n    \n    def add(bit, i, value):\n        while i <= m:\n            bit[i] += value\n            i += i & -i\n    \n    answer = 0\n    \n    for x in a:\n        pos = index[x]\n        count_less = query(bit_count, pos - 1)\n        sum_less = query(bit_sum, pos - 1)\n        answer += x * count_less - sum_less\n        add(bit_count, pos, 1)\n        add(bit_sum, pos, x)\n    \n    print(answer)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 129,
+      "id": "abc346_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.114,
+      "credits": 0.2844224336318408,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, k = data[0], data[1]\n    present_sum = sum(x for x in set(data[2:2 + n]) if x <= k)\n    print(k * (k + 1) // 2 - present_sum)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 130,
+      "id": "abc370_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.387,
+      "credits": 0.268270708225539,
+      "raw_content": "import sys\n\nL, R = map(int, sys.stdin.readline().split())\n\nif L == 1 and R == 0:\n    print(\"Yes\")\nelif L == 0 and R == 1:\n    print(\"No\")\nelse:\n    print(\"Invalid\")"
+    },
+    {
+      "pos": 131,
+      "id": "abc381_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.397,
+      "credits": 0.3264512467661692,
+      "raw_content": "import sys\n\nn = int(sys.stdin.readline())\ns = sys.stdin.readline().strip()\n\nright_twos = [0] * n\ncount = 0\nfor i in range(n - 1, -1, -1):\n    if s[i] == '2':\n        count += 1\n    else:\n        count = 0\n    right_twos[i] = count\n\nanswer = 1\nleft_ones = 0\n\nfor i, ch in enumerate(s):\n    if ch == '1':\n        left_ones += 1\n    else:\n        if ch == '/':\n            k = min(left_ones, right_twos[i + 1] if i + 1 < n else 0)\n            answer = max(answer, 2 * k + 1)\n        left_ones = 0\n\nprint(answer)"
+    },
+    {
+      "pos": 132,
+      "id": "abc390_g",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 24.914,
+      "credits": 0.7526862911442787,
+      "raw_content": "import sys\n\nMOD = 998244353\n\nN = int(sys.stdin.readline())\n\ncounts = []\nsums = []\nlow = 1\nd = 1\n\nwhile low <= N:\n    high = min(N, 10 ** d - 1)\n    cnt = high - low + 1\n    counts.append(cnt)\n    sums.append((low + high) * cnt // 2 % MOD)\n    low = high + 1\n    d += 1\n\nD = len(counts)\na = [pow(10, i + 1, MOD) for i in range(D)]\n\nL = [1]\nfor x in a:\n    nxt = [0] * (len(L) + 1)\n    for i, v in enumerate(L):\n        nxt[i] = (nxt[i] + v) % MOD\n        nxt[i + 1] = (nxt[i + 1] + v * x) % MOD\n    L = nxt\n\nB = [0] * D\nfor i in range(D):\n    poly = [1]\n    for j in range(D):\n        if i == j:\n            continue\n        x = a[j]\n        nxt = [0] * (len(poly) + 1)\n        for k, v in enumerate(poly):\n            nxt[k] = (nxt[k] + v) % MOD\n            nxt[k + 1] = (nxt[k + 1] + v * x) % MOD\n        poly = nxt\n    \n    coef = counts[i] * a[i] % MOD\n    for k, v in enumerate(poly):\n        B[k] = (B[k] + coef * v) % MOD\n\ninv = [0] * (N + 1)\nif N >= 1:\n    inv[1] = 1\nfor i in range(2, N + 1):\n    inv[i] = MOD - (MOD // i) * inv[MOD % i] % MOD\n\nq = [0] * (N + 1)\nq[0] = 1\n\nfor n in range(N):\n    rhs = 0\n    for j in range(min(D - 1, n) + 1):\n        rhs += B[j] * q[n - j]\n    \n    for j in range(1, min(D, n + 1) + 1):\n        rhs -= L[j] * (n - j + 1) * q[n - j + 1]\n    \n    q[n + 1] = rhs % MOD * inv[n + 1] % MOD\n\nfact = [1] * (N + 1)\nfor i in range(1, N + 1):\n    fact[i] = fact[i - 1] * i % MOD\n\nanswer = 0\n\nfor i in range(D):\n    r = [0] * N\n    r[0] = 1\n    for k in range(1, N):\n        r[k] = (q[k] - a[i] * r[k - 1]) % MOD\n    \n    contribution = 0\n    for k in range(N):\n        contribution += fact[k] * fact[N - 1 - k] % MOD * r[k]\n    \n    answer = (answer + sums[i] * (contribution % MOD)) % MOD\n\nprint(answer)"
+    },
+    {
+      "pos": 133,
+      "id": "abc394_g",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 47.358,
+      "credits": 1.1966886537313433,
+      "raw_content": "import sys\nfrom array import array\n\ninput = sys.stdin.buffer.readline\n\nH, W = map(int, input().split())\nN = H * W\n\nF = []\nfor _ in range(H):\n    F.extend(map(int, input().split()))\n\nedges = []\nfor i in range(H):\n    base = i * W\n    for j in range(W):\n        v = base + j\n        if j + 1 < W:\n            u = v + 1\n            c = F[v] if F[v] < F[u] else F[u]\n            edges.append((c, v, u))\n        if i + 1 < H:\n            u = v + W\n            c = F[v] if F[v] < F[u] else F[u]\n            edges.append((c, v, u))\n\nedges.sort(reverse=True)\n\ndsu = list(range(N))\nsize = [1] * N\n\ndef find(x):\n    while dsu[x] != x:\n        dsu[x] = dsu[dsu[x]]\n        x = dsu[x]\n    return x\n\nhead = array('i', [-1]) * N\nto = array('i')\nnxt = array('i')\nweight = array('i')\n\nused = 0\nfor c, a, b in edges:\n    ra = find(a)\n    rb = find(b)\n    if ra == rb:\n        continue\n    if size[ra] < size[rb]:\n        ra, rb = rb, ra\n    dsu[rb] = ra\n    size[ra] += size[rb]\n\n    to.append(b)\n    weight.append(c)\n    nxt.append(head[a])\n    head[a] = len(to) - 1\n\n    to.append(a)\n    weight.append(c)\n    nxt.append(head[b])\n    head[b] = len(to) - 1\n\n    used += 1\n    if used == N - 1:\n        break\n\ndel edges\ndel dsu\ndel size\n\nINF = 1_000_001\nparent0 = array('i', [-1]) * N\nmin0 = array('i', [0]) * N\nparent0[0] = 0\nmin0[0] = INF\n\nstack = [0]\nwhile stack:\n    v = stack.pop()\n    e = head[v]\n    pv = parent0[v]\n    while e != -1:\n        u = to[e]\n        if u != pv:\n            parent0[u] = v\n            min0[u] = weight[e]\n            stack.append(u)\n        e = nxt[e]\n\ndepth = array('i', [0]) * N\nstack = [0]\nwhile stack:\n    v = stack.pop()\n    e = head[v]\n    pv = parent0[v]\n    while e != -1:\n        u = to[e]\n        if u != pv:\n            depth[u] = depth[v] + 1\n            stack.append(u)\n        e = nxt[e]\n\nLOG = N.bit_length()\nup = [parent0]\nmn = [min0]\n\nfor _ in range(1, LOG):\n    prev_up = up[-1]\n    prev_mn = mn[-1]\n    cur_up = array('i', [0]) * N\n    cur_mn = array('i', [0]) * N\n    for i in range(N):\n        p = prev_up[i]\n        cur_up[i] = prev_up[p]\n        a = prev_mn[i]\n        b = prev_mn[p]\n        cur_mn[i] = a if a < b else b\n    up.append(cur_up)\n    mn.append(cur_mn)\n\nQ = int(input())\nout = []\n\nfor _ in range(Q):\n    A, B, Y, C, D, Z = map(int, input().split())\n    u = (A - 1) * W + (B - 1)\n    v = (C - 1) * W + (D - 1)\n\n    if u == v:\n        cap = F[u]\n    else:\n        best = INF\n\n        if depth[u] < depth[v]:\n            u, v = v, u\n\n        diff = depth[u] - depth[v]\n        bit = 0\n        while diff:\n            if diff & 1:\n                x = mn[bit][u]\n                if x < best:\n                    best = x\n                u = up[bit][u]\n            diff >>= 1\n            bit += 1\n\n        if u != v:\n            for k in range(LOG - 1, -1, -1):\n                if up[k][u] != up[k][v]:\n                    x = mn[k][u]\n                    if x < best:\n                        best = x\n                    x = mn[k][v]\n                    if x < best:\n                        best = x\n                    u = up[k][u]\n                    v = up[k][v]\n\n            x = mn[0][u]\n            if x < best:\n                best = x\n            x = mn[0][v]\n            if x < best:\n                best = x\n\n        cap = best\n\n    low = Y if Y < Z else Z\n    if cap >= low:\n        ans = Y - Z if Y >= Z else Z - Y\n    else:\n        ans = Y + Z - 2 * cap\n\n    out.append(str(ans))\n\nsys.stdout.write(\"\\n\".join(out))"
+    },
+    {
+      "pos": 134,
+      "id": "abc311_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.849,
+      "credits": 0.34539119197346607,
+      "raw_content": "import sys\nfrom collections import deque\n\ndef main():\n    input = sys.stdin.readline\n    n, m = map(int, input().split())\n    grid = [input().strip() for _ in range(n)]\n\n    visited_stop = [[False] * m for _ in range(n)]\n    touched = [[False] * m for _ in range(n)]\n\n    q = deque([(1, 1)])\n    visited_stop[1][1] = True\n    touched[1][1] = True\n\n    for_dr = [(-1, 0), (1, 0), (0, -1), (0, 1)]\n\n    while q:\n        r, c = q.popleft()\n\n        for dr, dc in for_dr:\n            nr, nc = r, c\n            while grid[nr + dr][nc + dc] == '.':\n                nr += dr\n                nc += dc\n                touched[nr][nc] = True\n\n            if not visited_stop[nr][nc]:\n                visited_stop[nr][nc] = True\n                q.append((nr, nc))\n\n    print(sum(map(sum, touched)))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 135,
+      "id": "3411",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.292,
+      "credits": 0.48737858414593704,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def findProductsOfElements(self, queries: List[List[int]]) -> List[int]:\n        def bit_count_prefix(n: int) -> int:\n            if n <= 0:\n                return 0\n            total = 0\n            length = n + 1\n            for bit in range(n.bit_length()):\n                half = 1 << bit\n                cycle = half << 1\n                total += (length // cycle) * half + max(0, length % cycle - half)\n            return total\n\n        def exponent_sum_prefix(n: int) -> int:\n            if n <= 0:\n                return 0\n            total = 0\n            length = n + 1\n            for bit in range(n.bit_length()):\n                half = 1 << bit\n                cycle = half << 1\n                ones = (length // cycle) * half + max(0, length % cycle - half)\n                total += bit * ones\n            return total\n\n        def stream_exponent_sum(k: int) -> int:\n            if k == 0:\n                return 0\n\n            lo, hi = 0, 1 << 60\n            while lo < hi:\n                mid = (lo + hi + 1) // 2\n                if bit_count_prefix(mid) <= k:\n                    lo = mid\n                else:\n                    hi = mid - 1\n\n            used = bit_count_prefix(lo)\n            total = exponent_sum_prefix(lo)\n            remaining = k - used\n            value = lo + 1\n\n            for bit in range(value.bit_length()):\n                if value & (1 << bit):\n                    if remaining == 0:\n                        break\n                    total += bit\n                    remaining -= 1\n\n            return total\n\n        answer = []\n        for left, right, mod in queries:\n            exponent = stream_exponent_sum(right + 1) - stream_exponent_sum(left)\n            answer.append(pow(2, exponent, mod))\n\n        return answer"
+    },
+    {
+      "pos": 136,
+      "id": "3353",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.694,
+      "credits": 0.26526718139303485,
+      "raw_content": "class Solution:\n    def isSubstringPresent(self, s: str) -> bool:\n        pairs = {s[i:i + 2] for i in range(len(s) - 1)}\n        return any(pair[::-1] in pairs for pair in pairs)"
+    },
+    {
+      "pos": 137,
+      "id": "3196",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.289,
+      "credits": 0.34574780941956884,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def maxFrequencyScore(self, nums: List[int], k: int) -> int:\n        nums.sort()\n        n = len(nums)\n        prefix = [0] * (n + 1)\n        \n        for i, value in enumerate(nums):\n            prefix[i + 1] = prefix[i] + value\n        \n        def can_make(length: int) -> bool:\n            for left in range(n - length + 1):\n                right = left + length\n                mid = (left + right) // 2\n                median = nums[mid]\n                \n                left_cost = median * (mid - left) - (prefix[mid] - prefix[left])\n                right_cost = (prefix[right] - prefix[mid + 1]) - median * (right - mid - 1)\n                \n                if left_cost + right_cost <= k:\n                    return True\n            return False\n        \n        low, high = 1, n\n        \n        while low < high:\n            mid = (low + high + 1) // 2\n            if can_make(mid):\n                low = mid\n            else:\n                high = mid - 1\n        \n        return low"
+    },
+    {
+      "pos": 138,
+      "id": "3522",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.772,
+      "credits": 0.29824173764510786,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def resultsArray(self, nums: List[int], k: int) -> List[int]:\n        result = []\n        streak = 1\n        \n        for i, value in enumerate(nums):\n            if i > 0:\n                if nums[i] == nums[i - 1] + 1:\n                    streak += 1\n                else:\n                    streak = 1\n            \n            if i >= k - 1:\n                result.append(value if streak >= k else -1)\n        \n        return result"
+    },
+    {
+      "pos": 139,
+      "id": "2845",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.941,
+      "credits": 0.2818968004311775,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def findValueOfPartition(self, nums: List[int]) -> int:\n        nums.sort()\n        return min(b - a for a, b in zip(nums, nums[1:]))"
+    },
+    {
+      "pos": 140,
+      "id": "3372",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.794,
+      "credits": 0.2859301064013267,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def longestMonotonicSubarray(self, nums: List[int]) -> int:\n        increasing = decreasing = longest = 1\n\n        for i in range(1, len(nums)):\n            if nums[i] > nums[i - 1]:\n                increasing += 1\n                decreasing = 1\n            elif nums[i] < nums[i - 1]:\n                decreasing += 1\n                increasing = 1\n            else:\n                increasing = decreasing = 1\n\n            longest = max(longest, increasing, decreasing)\n\n        return longest"
+    },
+    {
+      "pos": 141,
+      "id": "2756",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.466,
+      "credits": 0.26688533502487566,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def buyChoco(self, prices: List[int], money: int) -> int:\n        total = sum(sorted(prices)[:2])\n        return money - total if total <= money else money"
+    },
+    {
+      "pos": 142,
+      "id": "3223",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.437,
+      "credits": 0.4156973373466003,
+      "raw_content": "class Solution:\n    def countCompleteSubstrings(self, word: str, k: int) -> int:\n        n = len(word)\n        result = 0\n        start = 0\n\n        for end in range(n + 1):\n            if end == n or (end > 0 and abs(ord(word[end]) - ord(word[end - 1])) > 2):\n                length = end - start\n\n                for distinct in range(1, min(26, length // k) + 1):\n                    window_size = distinct * k\n                    counts = [0] * 26\n                    exact_k = 0\n\n                    for i in range(window_size):\n                        idx = ord(word[start + i]) - ord(\"a\")\n                        if counts[idx] == k:\n                            exact_k -= 1\n                        counts[idx] += 1\n                        if counts[idx] == k:\n                            exact_k += 1\n\n                    if exact_k == distinct:\n                        result += 1\n\n                    for right in range(start + window_size, end):\n                        left_idx = ord(word[right - window_size]) - ord(\"a\")\n                        if counts[left_idx] == k:\n                            exact_k -= 1\n                        counts[left_idx] -= 1\n                        if counts[left_idx] == k:\n                            exact_k += 1\n\n                        right_idx = ord(word[right]) - ord(\"a\")\n                        if counts[right_idx] == k:\n                            exact_k -= 1\n                        counts[right_idx] += 1\n                        if counts[right_idx] == k:\n                            exact_k += 1\n\n                        if exact_k == distinct:\n                            result += 1\n\n                start = end\n\n        return result"
+    },
+    {
+      "pos": 143,
+      "id": "3172",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.581,
+      "credits": 0.2795659212271973,
+      "raw_content": "class Solution:\n    def differenceOfSums(self, n: int, m: int) -> int:\n        total = n * (n + 1) // 2\n        count = n // m\n        divisible_sum = m * count * (count + 1) // 2\n        return total - 2 * divisible_sum"
+    },
+    {
+      "pos": 144,
+      "id": "3371",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.3,
+      "credits": 0.2638571426533997,
+      "raw_content": "class Solution:\n    def sumOfTheDigitsOfHarshadNumber(self, x: int) -> int:\n        digit_sum = sum(map(int, str(x)))\n        return digit_sum if x % digit_sum == 0 else -1"
+    },
+    {
+      "pos": 145,
+      "id": "3210",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.283,
+      "credits": 0.3549146034162521,
+      "raw_content": "class Solution:\n    def beautifulSubstrings(self, s: str, k: int) -> int:\n        divisor = 1\n        factor = 2\n        remaining = k\n\n        while factor * factor <= remaining:\n            if remaining % factor == 0:\n                exponent = 0\n                while remaining % factor == 0:\n                    remaining //= factor\n                    exponent += 1\n                divisor *= factor ** ((exponent + 1) // 2)\n            factor += 1\n\n        if remaining > 1:\n            divisor *= remaining\n\n        period = 2 * divisor\n        counts = {(0, 0): 1}\n        balance = 0\n        result = 0\n\n        vowels = set(\"aeiou\")\n        for index, char in enumerate(s, 1):\n            balance += 1 if char in vowels else -1\n            key = (balance, index % period)\n            result += counts.get(key, 0)\n            counts[key] = counts.get(key, 0) + 1\n\n        return result"
+    },
+    {
+      "pos": 146,
+      "id": "2882",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.835,
+      "credits": 0.28729081406301826,
+      "raw_content": "class Solution:\n    def numberOfWays(self, n: int, x: int) -> int:\n        MOD = 1_000_000_007\n        dp = [0] * (n + 1)\n        dp[0] = 1\n\n        base = 1\n        while True:\n            power = base ** x\n            if power > n:\n                break\n            for total in range(n, power - 1, -1):\n                dp[total] = (dp[total] + dp[total - power]) % MOD\n            base += 1\n\n        return dp[n]"
+    },
+    {
+      "pos": 147,
+      "id": "3026",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.391,
+      "credits": 0.3285272503150912,
+      "raw_content": "class Solution:\n    def minimumPossibleSum(self, n: int, target: int) -> int:\n        MOD = 10**9 + 7\n        first_count = min(n, target // 2)\n        remaining = n - first_count\n        \n        first_sum = first_count * (first_count + 1) // 2\n        remaining_sum = remaining * (2 * target + remaining - 1) // 2\n        \n        return (first_sum + remaining_sum) % MOD"
+    },
+    {
+      "pos": 148,
+      "id": "3805",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.657,
+      "credits": 0.40877509791044775,
+      "raw_content": "class Solution:\n    def maxActiveSectionsAfterTrade(self, s: str) -> int:\n        ones = s.count(\"1\")\n        t = \"1\" + s + \"1\"\n        n = len(t)\n        best_gain = 0\n        i = 0\n\n        while i < n:\n            if t[i] != \"1\":\n                i += 1\n                continue\n\n            j = i\n            while j < n and t[j] == \"1\":\n                j += 1\n\n            if i > 0 and j < n and t[i - 1] == \"0\" and t[j] == \"0\":\n                left = i - 1\n                while left >= 0 and t[left] == \"0\":\n                    left -= 1\n\n                right = j\n                while right < n and t[right] == \"0\":\n                    right += 1\n\n                best_gain = max(best_gain, (i - left - 1) + (right - j))\n\n            i = j\n\n        return ones + best_gain"
+    },
+    {
+      "pos": 149,
+      "id": "3408",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.435,
+      "credits": 0.2600648373797679,
+      "raw_content": "class Solution:\n    def numberOfSpecialChars(self, word: str) -> int:\n        return len({c.lower() for c in word if c.swapcase() in word})"
+    },
+    {
+      "pos": 150,
+      "id": "3437",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.478,
+      "credits": 0.30767008537313434,
+      "raw_content": "from typing import List\nfrom collections import Counter\nfrom bisect import bisect_right\n\n\nclass Solution:\n    def maximumTotalDamage(self, power: List[int]) -> int:\n        counts = Counter(power)\n        values = sorted(counts)\n        dp = [0] * (len(values) + 1)\n\n        for i, value in enumerate(values, 1):\n            previous = bisect_right(values, value - 3, 0, i - 1)\n            dp[i] = max(dp[i - 1], dp[previous] + value * counts[value])\n\n        return dp[-1]"
+    },
+    {
+      "pos": 151,
+      "id": "3674",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 18.9,
+      "credits": 0.5791939890547263,
+      "raw_content": "from typing import List\nfrom collections import deque\n\nclass Solution:\n    def countNonDecreasingSubarrays(self, nums: List[int], k: int) -> int:\n        nums.reverse()\n        blocks = deque()\n        cost = 0\n        left = 0\n        result = 0\n\n        for right, value in enumerate(nums):\n            count = 1\n\n            while blocks and blocks[-1][0] < value:\n                previous_value, previous_count = blocks.pop()\n                cost += (value - previous_value) * previous_count\n                count += previous_count\n\n            blocks.append([value, count])\n\n            while cost > k:\n                cost -= blocks[0][0] - nums[left]\n                blocks[0][1] -= 1\n                if blocks[0][1] == 0:\n                    blocks.popleft()\n                left += 1\n\n            result += right - left + 1\n\n        return result"
+    },
+    {
+      "pos": 152,
+      "id": "abc352_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.132,
+      "credits": 0.3017848219568823,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n = data[0]\n    total_a = 0\n    best = 0\n    for i in range(n):\n        a = data[1 + 2 * i]\n        b = data[2 + 2 * i]\n        total_a += a\n        best = max(best, b - a)\n    print(total_a + best)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 153,
+      "id": "abc318_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.587,
+      "credits": 0.2720260151907131,
+      "raw_content": "import sys\n\nN, M, P = map(int, sys.stdin.readline().split())\nprint(0 if N < M else (N - M) // P + 1)"
+    },
+    {
+      "pos": 154,
+      "id": "arc191_c",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Mismatch: got '4 9\\n17 256\\n2 1\\n56 3025' != '2 7\\n11 68\\n20250126 1\\n33 662'",
+      "e2e_s": 7.272,
+      "credits": 0.36944714706467663,
+      "raw_content": "import sys\n\ndata = sys.stdin.buffer.read().split()\nfor x in data[1:]:\n    n = int(x)\n    print(n + 1, n * n)"
+    },
+    {
+      "pos": 155,
+      "id": "3406",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.587,
+      "credits": 0.48282319409618574,
+      "raw_content": "class Solution:\n    def numberOfStableArrays(self, zero: int, one: int, limit: int) -> int:\n        MOD = 10**9 + 7\n        \n        end_zero = [[0] * (one + 1) for _ in range(zero + 1)]\n        end_one = [[0] * (one + 1) for _ in range(zero + 1)]\n        \n        for i in range(1, min(zero, limit) + 1):\n            end_zero[i][0] = 1\n        \n        for j in range(1, min(one, limit) + 1):\n            end_one[0][j] = 1\n        \n        for i in range(1, zero + 1):\n            for j in range(1, one + 1):\n                end_zero[i][j] = end_zero[i - 1][j] + end_one[i - 1][j]\n                if i > limit:\n                    end_zero[i][j] -= end_one[i - limit - 1][j]\n                end_zero[i][j] %= MOD\n                \n                end_one[i][j] = end_one[i][j - 1] + end_zero[i][j - 1]\n                if j > limit:\n                    end_one[i][j] -= end_zero[i][j - limit - 1]\n                end_one[i][j] %= MOD\n        \n        return (end_zero[zero][one] + end_one[zero][one]) % MOD"
+    },
+    {
+      "pos": 156,
+      "id": "3639",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.607,
+      "credits": 0.2989113008955224,
+      "raw_content": "from typing import List\n\n\nclass Solution:\n    def isZeroArray(self, nums: List[int], queries: List[List[int]]) -> bool:\n        n = len(nums)\n        diff = [0] * (n + 1)\n\n        for left, right in queries:\n            diff[left] += 1\n            diff[right + 1] -= 1\n\n        coverage = 0\n        for i, value in enumerate(nums):\n            coverage += diff[i]\n            if coverage < value:\n                return False\n\n        return True"
+    },
+    {
+      "pos": 157,
+      "id": "abc341_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 14.821,
+      "credits": 0.5501114331011608,
+      "raw_content": "import sys\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    it = iter(data)\n    n = next(it)\n    m = next(it)\n\n    graph = [[] for _ in range(n)]\n    edges = []\n    for _ in range(m):\n        u = next(it) - 1\n        v = next(it) - 1\n        graph[u].append(v)\n        graph[v].append(u)\n\n    w = [next(it) for _ in range(n)]\n    a = [next(it) for _ in range(n)]\n\n    order = sorted(range(n), key=lambda x: w[x])\n    dp = [0] * n\n\n    for x in order:\n        cap = w[x] - 1\n        knapsack = [0] * (cap + 1)\n\n        for y in graph[x]:\n            if w[y] >= w[x]:\n                continue\n            weight = w[y]\n            value = dp[y]\n            for c in range(cap, weight - 1, -1):\n                candidate = knapsack[c - weight] + value\n                if candidate > knapsack[c]:\n                    knapsack[c] = candidate\n\n        dp[x] = max(knapsack) + 1\n\n    print(sum(a[i] * dp[i] for i in range(n)))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 158,
+      "id": "abc301_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.512,
+      "credits": 0.29946884109452737,
+      "raw_content": "import sys\n\nS = sys.stdin.readline().strip()\nN = int(sys.stdin.readline())\n\nvalue = 0\nfor i, c in enumerate(S):\n    if c == '1':\n        value |= 1 << (len(S) - 1 - i)\n\nif value > N:\n    print(-1)\nelse:\n    for i, c in enumerate(S):\n        if c == '?':\n            bit = 1 << (len(S) - 1 - i)\n            if value + bit <= N:\n                value += bit\n    print(value)"
+    },
+    {
+      "pos": 159,
+      "id": "abc387_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.871,
+      "credits": 0.3911830135323383,
+      "raw_content": "import sys\n\ndef count_snake(n):\n    if n < 10:\n        return 0\n\n    s = str(n)\n    m = len(s)\n    total = 0\n\n    for length in range(2, m):\n        total += sum(d ** (length - 1) for d in range(1, 10))\n\n    first = int(s[0])\n    for d in range(1, 10):\n        if d < first:\n            total += d ** (m - 1)\n        elif d == first:\n            count = 0\n            valid_prefix = True\n            for i, ch in enumerate(s[1:]):\n                x = int(ch)\n                remaining = m - 2 - i\n                count += min(d, x) * (d ** remaining)\n                if x >= d:\n                    valid_prefix = False\n                    break\n            if valid_prefix:\n                count += 1\n            total += count\n\n    return total\n\nL, R = map(int, sys.stdin.readline().split())\nprint(count_snake(R) - count_snake(L - 1))"
+    },
+    {
+      "pos": 160,
+      "id": "abc375_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 19.376,
+      "credits": 0.6527847493864014,
+      "raw_content": "import sys\n\ndef main():\n    it = iter(map(int, sys.stdin.buffer.read().split()))\n    n = next(it)\n    m = next(it)\n    q = next(it)\n\n    edges = []\n    for _ in range(m):\n        a = next(it) - 1\n        b = next(it) - 1\n        c = next(it)\n        edges.append((a, b, c))\n\n    queries = []\n    closed = [False] * m\n\n    for _ in range(q):\n        t = next(it)\n        if t == 1:\n            idx = next(it) - 1\n            queries.append((1, idx))\n            closed[idx] = True\n        else:\n            x = next(it) - 1\n            y = next(it) - 1\n            queries.append((2, x, y))\n\n    INF = 10**30\n    dist = [[INF] * n for _ in range(n)]\n    for i in range(n):\n        dist[i][i] = 0\n\n    for i, (a, b, c) in enumerate(edges):\n        if not closed[i]:\n            dist[a][b] = c\n            dist[b][a] = c\n\n    for k in range(n):\n        dk = dist[k]\n        for i in range(n):\n            dik = dist[i][k]\n            if dik == INF:\n                continue\n            di = dist[i]\n            for j in range(n):\n                nd = dik + dk[j]\n                if nd < di[j]:\n                    di[j] = nd\n\n    answers = []\n\n    for query in reversed(queries):\n        if query[0] == 2:\n            d = dist[query[1]][query[2]]\n            answers.append(str(d if d < INF else -1))\n        else:\n            _, idx = query\n            u, v, w = edges[idx]\n\n            du = [dist[i][u] for i in range(n)]\n            dv = [dist[i][v] for i in range(n)]\n\n            for i in range(n):\n                row = dist[i]\n                via_v = du[i] + w\n                via_u = dv[i] + w\n                for j in range(i + 1, n):\n                    nd = via_v + dv[j]\n                    alt = via_u + du[j]\n                    if alt < nd:\n                        nd = alt\n                    if nd < row[j]:\n                        row[j] = nd\n                        dist[j][i] = nd\n\n    print(\"\\n\".join(reversed(answers)))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 161,
+      "id": "3682",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.541,
+      "credits": 0.30467221323383087,
+      "raw_content": "class Solution:\n    def countGoodArrays(self, n: int, m: int, k: int) -> int:\n        MOD = 10**9 + 7\n\n        r = min(k, n - 1 - k)\n        comb = 1\n        for i in range(1, r + 1):\n            comb = comb * (n - i) % MOD\n            comb = comb * pow(i, MOD - 2, MOD) % MOD\n\n        return m * comb % MOD * pow(m - 1, n - 1 - k, MOD) % MOD"
+    },
+    {
+      "pos": 162,
+      "id": "3617",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.232,
+      "credits": 0.2991862155223881,
+      "raw_content": "class Solution:\n    def possibleStringCount(self, word: str) -> int:\n        return 1 + sum(word[i] != word[i - 1] for i in range(1, len(word))) * 0 + sum(\n            word[i] == word[i - 1] for i in range(1, len(word))\n        )"
+    },
+    {
+      "pos": 163,
+      "id": "abc399_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.726,
+      "credits": 0.35482467558872305,
+      "raw_content": "import sys\n\nMOD = 998244353\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n, k = map(int, input().split())\n    a = map(int, input().split())\n\n    comb = [1] * (k + 1)\n    for i in range(1, k + 1):\n        comb[i] = comb[i - 1] * (k - i + 1) % MOD\n        comb[i] = comb[i] * pow(i, MOD - 2, MOD) % MOD\n\n    sums = [0] * (k + 1)\n    sums[0] = 1  # prefix sum 0\n    prefix = 0\n    ans = 0\n\n    for v in a:\n        prefix = (prefix + v) % MOD\n        powers = [1] * (k + 1)\n        for i in range(1, k + 1):\n            powers[i] = powers[i - 1] * prefix % MOD\n\n        for t in range(k + 1):\n            term = comb[t] * powers[k - t] % MOD * sums[t] % MOD\n            if t % 2:\n                ans -= term\n            else:\n                ans += term\n\n        for t in range(k + 1):\n            sums[t] = (sums[t] + powers[t]) % MOD\n\n    print(ans % MOD)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 164,
+      "id": "3114",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.864,
+      "credits": 0.34424476321724706,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def maximumSumOfHeights(self, maxHeights: List[int]) -> int:\n        n = len(maxHeights)\n        left = [0] * n\n        stack = []\n\n        for i, height in enumerate(maxHeights):\n            while stack and maxHeights[stack[-1]] >= height:\n                stack.pop()\n            prev = stack[-1] if stack else -1\n            left[i] = height * (i - prev) + (left[prev] if prev != -1 else 0)\n            stack.append(i)\n\n        right = [0] * n\n        stack = []\n\n        for i in range(n - 1, -1, -1):\n            height = maxHeights[i]\n            while stack and maxHeights[stack[-1]] >= height:\n                stack.pop()\n            nxt = stack[-1] if stack else n\n            right[i] = height * (nxt - i) + (right[nxt] if nxt != n else 0)\n            stack.append(i)\n\n        return max(left[i] + right[i] - maxHeights[i] for i in range(n))"
+    },
+    {
+      "pos": 165,
+      "id": "abc302_f",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.036,
+      "credits": 0.370657295920398,
+      "raw_content": "import sys\nfrom collections import deque\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    it = iter(data)\n    n = next(it)\n    m = next(it)\n\n    sets = []\n    by_value = [[] for _ in range(m + 1)]\n\n    for i in range(n):\n        a = next(it)\n        s = [next(it) for _ in range(a)]\n        sets.append(s)\n        for x in s:\n            by_value[x].append(i)\n\n    dist = [-1] * n\n    q = deque()\n\n    for i in by_value[1]:\n        dist[i] = 0\n        q.append(i)\n\n    used_value = [False] * (m + 1)\n\n    while q:\n        u = q.popleft()\n        for x in sets[u]:\n            if used_value[x]:\n                continue\n            used_value[x] = True\n            for v in by_value[x]:\n                if dist[v] == -1:\n                    dist[v] = dist[u] + 1\n                    q.append(v)\n\n    ans = min((dist[i] for i in by_value[m] if dist[i] != -1), default=-1)\n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 166,
+      "id": "3184",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 24.708,
+      "credits": 0.34474269582089556,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def maxBalancedSubsequenceSum(self, nums: List[int]) -> int:\n        keys = [value - index for index, value in enumerate(nums)]\n        values = sorted(set(keys))\n        rank = {value: index + 1 for index, value in enumerate(values)}\n        size = len(values)\n        bit = [float(\"-inf\")] * (size + 1)\n\n        def query(index: int) -> int:\n            best = float(\"-inf\")\n            while index > 0:\n                best = max(best, bit[index])\n                index -= index & -index\n            return best\n\n        def update(index: int, value: int) -> None:\n            while index <= size:\n                bit[index] = max(bit[index], value)\n                index += index & -index\n\n        answer = float(\"-inf\")\n        for value, key in zip(nums, keys):\n            best_previous = query(rank[key])\n            current = value + max(0, best_previous)\n            update(rank[key], current)\n            answer = max(answer, current)\n\n        return answer"
+    },
+    {
+      "pos": 167,
+      "id": "3629",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.096,
+      "credits": 0.3288561225870647,
+      "raw_content": "class Solution:\n    def lengthAfterTransformations(self, s: str, t: int) -> int:\n        MOD = 10**9 + 7\n        lengths = [1] * 26\n\n        for _ in range(t):\n            next_lengths = [0] * 26\n            for i in range(25):\n                next_lengths[i] = lengths[i + 1]\n            next_lengths[25] = (lengths[0] + lengths[1]) % MOD\n            lengths = next_lengths\n\n        return sum(lengths[ord(ch) - ord('a')] for ch in s) % MOD"
+    },
+    {
+      "pos": 168,
+      "id": "3568",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.578,
+      "credits": 0.2795145338971808,
+      "raw_content": "class Solution:\n    def generateKey(self, num1: int, num2: int, num3: int) -> int:\n        return int(\n            \"\".join(\n                str(min(a, b, c))\n                for a, b, c in zip(\n                    f\"{num1:04d}\",\n                    f\"{num2:04d}\",\n                    f\"{num3:04d}\",\n                )\n            )\n        )"
+    },
+    {
+      "pos": 169,
+      "id": "abc307_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.09,
+      "credits": 0.290149432039801,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    strings = [input().strip() for _ in range(n)]\n\n    for i in range(n):\n        for j in range(n):\n            if i != j:\n                t = strings[i] + strings[j]\n                if t == t[::-1]:\n                    print(\"Yes\")\n                    return\n\n    print(\"No\")\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 170,
+      "id": "3420",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.837,
+      "credits": 0.2792221458706468,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def occurrencesOfElement(self, nums: List[int], queries: List[int], x: int) -> List[int]:\n        positions = [i for i, value in enumerate(nums) if value == x]\n        return [positions[k - 1] if k <= len(positions) else -1 for k in queries]"
+    },
+    {
+      "pos": 171,
+      "id": "abc342_c",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.8,
+      "credits": 0.3061320971144279,
+      "raw_content": "import sys\n\ninput = sys.stdin.readline\n\nn = int(input())\ns = input().strip()\nq = int(input())\n\nmapping = list(range(26))\n\nfor _ in range(q):\n    c, d = input().split()\n    c = ord(c) - 97\n    d = ord(d) - 97\n    for i in range(26):\n        if mapping[i] == c:\n            mapping[i] = d\n\nprint(''.join(chr(mapping[ord(ch) - 97] + 97) for ch in s))"
+    },
+    {
+      "pos": 172,
+      "id": "abc393_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.084,
+      "credits": 0.2989113008955224,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    s = input().strip()\n\n    positions = [i for i, ch in enumerate(s) if ch == '1']\n    adjusted = [pos - i for i, pos in enumerate(positions)]\n    median = adjusted[len(adjusted) // 2]\n\n    print(sum(abs(x - median) for x in adjusted))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 173,
+      "id": "abc321_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.195,
+      "credits": 0.309500980464345,
+      "raw_content": "import sys\nfrom bisect import bisect_left\n\ndef main():\n    data = list(map(int, sys.stdin.buffer.read().split()))\n    n, m, p = data[:3]\n    a = data[3:3 + n]\n    b = sorted(data[3 + n:])\n    \n    prefix = [0] * (m + 1)\n    for i, x in enumerate(b):\n        prefix[i + 1] = prefix[i] + x\n    \n    ans = 0\n    for x in a:\n        k = bisect_left(b, p - x)\n        ans += k * x + prefix[k] + (m - k) * p\n    \n    print(ans)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 174,
+      "id": "abc339_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.721,
+      "credits": 0.26371120567164186,
+      "raw_content": "import sys\n\ns = sys.stdin.readline().strip()\nprint(s.rsplit('.', 1)[1])"
+    },
+    {
+      "pos": 175,
+      "id": "abc398_b",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.173,
+      "credits": 0.28482376033167495,
+      "raw_content": "import sys\nfrom collections import Counter\n\ncounts = Counter(map(int, sys.stdin.read().split()))\nvalues = list(counts.values())\n\nprint(\"Yes\" if any(c >= 3 for c in values) and sum(c >= 2 for c in values) >= 2 else \"No\")"
+    },
+    {
+      "pos": 176,
+      "id": "abc356_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.136,
+      "credits": 0.3173872274295191,
+      "raw_content": "import sys\n\nMOD = 998244353\n\nN, M = map(int, sys.stdin.readline().split())\ntotal = N + 1\nans = 0\n\nfor b in range(60):\n    if (M >> b) & 1:\n        half = 1 << b\n        cycle = half << 1\n        count = (total // cycle) * half + max(0, total % cycle - half)\n        ans = (ans + count) % MOD\n\nprint(ans)"
+    },
+    {
+      "pos": 177,
+      "id": "3233",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpfbocw0bz.py\", line 47, in <module>\n    _got = _solution.maxPartitionsAfterOperations(*_args)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpfbocw0bz.py\", line 28, in maxPartitionsAfterOperations\n    if new_mask.bit_count() > k:\nAttributeError: 'int' ob",
+      "e2e_s": 28.991,
+      "credits": 0.7144019991376451,
+      "raw_content": "class Solution:\n    def maxPartitionsAfterOperations(self, s: str, k: int) -> int:\n        current_mask = 0\n        current_parts = 0\n        changed_states = {}\n\n        for ch in s:\n            original_bit = 1 << (ord(ch) - ord(\"a\"))\n            next_states = {}\n\n            for mask, parts in changed_states.items():\n                new_mask = mask | original_bit\n                if new_mask.bit_count() > k:\n                    new_mask = original_bit\n                    parts += 1\n\n                if parts > next_states.get(new_mask, -1):\n                    next_states[new_mask] = parts\n\n            for letter in range(26):\n                bit = 1 << letter\n                new_mask = current_mask | bit\n                parts = current_parts\n\n                if new_mask.bit_count() > k:\n                    new_mask = bit\n                    parts += 1\n\n                if parts > next_states.get(new_mask, -1):\n                    next_states[new_mask] = parts\n\n            changed_states = next_states\n\n            current_mask |= original_bit\n            if current_mask.bit_count() > k:\n                current_mask = original_bit\n                current_parts += 1\n\n        return max(current_parts, max(changed_states.values(), default=0)) + 1"
+    },
+    {
+      "pos": 178,
+      "id": "abc391_g",
+      "difficulty": "hard",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp5dwf7wnp.py\", line 46, in <module>\n    ans[state.bit_count()] += value\nAttributeError: 'int' object has no attribute 'bit_count'\n",
+      "e2e_s": 20.109,
+      "credits": 0.4836474286567165,
+      "raw_content": "import sys\n\nMOD = 998244353\n\nN, M = map(int, sys.stdin.readline().split())\nS = sys.stdin.readline().strip()\n\nsize = 1 << N\ntrans = [[0] * 26 for _ in range(size)]\n\nfor mask in range(size):\n    dp = [0] * (N + 1)\n    for i in range(N):\n        dp[i + 1] = dp[i] + ((mask >> i) & 1)\n    \n    for c in range(26):\n        ndp = [0] * (N + 1)\n        nmask = 0\n        for i in range(1, N + 1):\n            v = dp[i]\n            if ndp[i - 1] > v:\n                v = ndp[i - 1]\n            if ord(S[i - 1]) - 97 == c and dp[i - 1] + 1 > v:\n                v = dp[i - 1] + 1\n            ndp[i] = v\n            if v > ndp[i - 1]:\n                nmask |= 1 << (i - 1)\n        trans[mask][c] = nmask\n\ndp = [0] * size\ndp[0] = 1\n\nfor _ in range(M):\n    ndp = [0] * size\n    for state, value in enumerate(dp):\n        if value:\n            for c in range(26):\n                nxt = trans[state][c]\n                ndp[nxt] += value\n                if ndp[nxt] >= MOD:\n                    ndp[nxt] -= MOD\n    dp = ndp\n\nans = [0] * (N + 1)\nfor state, value in enumerate(dp):\n    ans[state.bit_count()] += value\n    if ans[state.bit_count()] >= MOD:\n        ans[state.bit_count()] -= MOD\n\nprint(*ans)"
+    },
+    {
+      "pos": 179,
+      "id": "abc302_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.984,
+      "credits": 0.3563385171144278,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n, q = map(int, input().split())\n    adj = [set() for _ in range(n)]\n    isolated = n\n    out = []\n\n    for _ in range(q):\n        query = list(map(int, input().split()))\n        if query[0] == 1:\n            u, v = query[1] - 1, query[2] - 1\n\n            if not adj[u]:\n                isolated -= 1\n            if not adj[v]:\n                isolated -= 1\n\n            adj[u].add(v)\n            adj[v].add(u)\n        else:\n            v = query[1] - 1\n\n            if adj[v]:\n                isolated += 1\n                for u in adj[v]:\n                    if len(adj[u]) == 1:\n                        isolated += 1\n                    adj[u].remove(v)\n                adj[v].clear()\n\n        out.append(str(isolated))\n\n    print(\"\\n\".join(out))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 180,
+      "id": "3080",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 17.333,
+      "credits": 0.3978483258043118,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def maxSubarrays(self, nums: List[int]) -> int:\n        total_and = nums[0]\n        for num in nums[1:]:\n            total_and &= num\n\n        if total_and != 0:\n            return 1\n\n        count = 0\n        current_and = -1\n\n        for num in nums:\n            current_and &= num\n            if current_and == 0:\n                count += 1\n                current_and = -1\n\n        return count"
+    },
+    {
+      "pos": 181,
+      "id": "2817",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.887,
+      "credits": 0.3035170501492538,
+      "raw_content": "class Solution:\n    def minimumCost(self, s: str) -> int:\n        n = len(s)\n        return sum(min(i, n - i) for i in range(1, n) if s[i] != s[i - 1])"
+    },
+    {
+      "pos": 182,
+      "id": "3316",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 29.273,
+      "credits": 0.7507295027860696,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def sumOfPowers(self, nums: List[int], k: int) -> int:\n        MOD = 10**9 + 7\n        nums.sort()\n        n = len(nums)\n\n        differences = sorted(\n            {nums[j] - nums[i] for i in range(n) for j in range(i + 1, n) if nums[j] > nums[i]}\n        )\n\n        answer = 0\n        previous_difference = 0\n\n        for difference in differences:\n            limits = [0] * n\n            left = 0\n\n            for i in range(n):\n                while nums[i] - nums[left] >= difference:\n                    left += 1\n                limits[i] = left\n\n            dp = [1] * n\n\n            for _ in range(2, k + 1):\n                prefix = [0] * (n + 1)\n                for i in range(n):\n                    prefix[i + 1] = (prefix[i] + dp[i]) % MOD\n\n                dp = [prefix[limits[i]] for i in range(n)]\n\n            count = sum(dp) % MOD\n            answer = (answer + (difference - previous_difference) * count) % MOD\n            previous_difference = difference\n\n        return answer"
+    },
+    {
+      "pos": 183,
+      "id": "abc331_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.131,
+      "credits": 0.4197917978441128,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n, q = map(int, input().split())\n    \n    pref = [[0] * (n + 1) for _ in range(n + 1)]\n    \n    for i in range(n):\n        row = input().strip()\n        cur = pref[i + 1]\n        above = pref[i]\n        s = 0\n        for j, ch in enumerate(row):\n            if ch == 66:  # ord('B')\n                s += 1\n            cur[j + 1] = above[j + 1] + s\n    \n    total = pref[n][n]\n    \n    def count(x, y):\n        qr, rr = divmod(x, n)\n        qc, rc = divmod(y, n)\n        return (\n            qr * qc * total\n            + qr * pref[n][rc]\n            + qc * pref[rr][n]\n            + pref[rr][rc]\n        )\n    \n    ans = []\n    for _ in range(q):\n        a, b, c, d = map(int, input().split())\n        ans.append(str(\n            count(c + 1, d + 1)\n            - count(a, d + 1)\n            - count(c + 1, b)\n            + count(a, b)\n        ))\n    \n    sys.stdout.write(\"\\n\".join(ans))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 184,
+      "id": "3616",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.736,
+      "credits": 0.31571460683250413,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def countValidSelections(self, nums: List[int]) -> int:\n        total = sum(nums)\n        left_sum = 0\n        result = 0\n\n        for value in nums:\n            if value == 0:\n                right_sum = total - left_sum\n                if left_sum == right_sum:\n                    result += 2\n                elif abs(left_sum - right_sum) == 1:\n                    result += 1\n            else:\n                left_sum += value\n\n        return result"
+    },
+    {
+      "pos": 185,
+      "id": "arc195_d",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 223.744,
+      "credits": 2.107622646865672,
+      "raw_content": "import sys\n\ndef solve():\n    it = iter(map(int, sys.stdin.buffer.read().split()))\n    t = next(it)\n    out = []\n\n    for _ in range(t):\n        n = next(it)\n        a = [next(it) for _ in range(n)]\n\n        values = []\n        sizes = []\n        for x in a:\n            if values and values[-1] == x:\n                sizes[-1] += 1\n            else:\n                values.append(x)\n                sizes.append(1)\n\n        m = len(values)\n        prev = [i - 1 for i in range(m)]\n        nxt = [i + 1 for i in range(m)]\n        nxt[-1] = -1\n\n        swaps = 0\n        p = 0\n\n        while p != -1:\n            q = nxt[p]\n            if q == -1:\n                break\n            r = nxt[q]\n            if r == -1:\n                break\n            s = nxt[r]\n            if s == -1:\n                break\n\n            if (values[p] == values[r] and values[q] == values[s]\n                    and sizes[q] == 1 and sizes[r] == 1):\n                sizes[p] += 1\n                sizes[s] += 1\n                nxt[p] = s\n                prev[s] = p\n                swaps += 1\n\n                p = prev[p]\n                if p != -1:\n                    p = prev[p]\n                if p == -1:\n                    p = 0\n            else:\n                p = nxt[p]\n\n        out.append(str(m - swaps))\n\n    print(\"\\n\".join(out))\n\nif __name__ == \"__main__\":\n    solve()"
+    },
+    {
+      "pos": 186,
+      "id": "abc352_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.182,
+      "credits": 0.27992665117744614,
+      "raw_content": "import sys\n\nN, X, Y, Z = map(int, sys.stdin.readline().split())\nprint(\"Yes\" if min(X, Y) < Z < max(X, Y) else \"No\")"
+    },
+    {
+      "pos": 187,
+      "id": "abc331_a",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.786,
+      "credits": 0.2816897136650083,
+      "raw_content": "import sys\n\nM, D, y, m, d = map(int, sys.stdin.read().split())\n\nd += 1\nif d > D:\n    d = 1\n    m += 1\n    if m > M:\n        m = 1\n        y += 1\n\nprint(y, m, d)"
+    },
+    {
+      "pos": 188,
+      "id": "abc383_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.335,
+      "credits": 0.3408553220895523,
+      "raw_content": "import sys\nimport math\n\nN = int(sys.stdin.readline())\nM = math.isqrt(N)\n\nlimit = M\nis_prime = bytearray(b\"\\x01\") * (limit + 1)\nif limit >= 0:\n    is_prime[0] = 0\nif limit >= 1:\n    is_prime[1] = 0\n\nfor i in range(2, math.isqrt(limit) + 1):\n    if is_prime[i]:\n        is_prime[i * i : limit + 1 : i] = b\"\\x00\" * (((limit - i * i) // i) + 1)\n\nprimes = [i for i in range(2, limit + 1) if is_prime[i]]\n\nans = 0\n\nj = len(primes) - 1\nfor i in range(len(primes)):\n    while j > i and primes[i] * primes[j] > M:\n        j -= 1\n    if j <= i:\n        break\n    ans += j - i\n\nfor p in primes:\n    if p ** 8 <= N:\n        ans += 1\n    else:\n        break\n\nprint(ans)"
+    },
+    {
+      "pos": 189,
+      "id": "1883_C",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.088,
+      "credits": 0.36194321595356554,
+      "raw_content": "import sys\n\ndata = list(map(int, sys.stdin.buffer.read().split()))\nt = data[0]\nidx = 1\nout = []\n\nfor _ in range(t):\n    n = data[idx]\n    k = data[idx + 1]\n    idx += 2\n    a = data[idx:idx + n]\n    idx += n\n\n    if k == 4:\n        even_count = sum(x % 2 == 0 for x in a)\n        to_four = min((4 - x % 4) % 4 for x in a)\n        out.append(str(min(to_four, max(0, 2 - even_count))))\n    else:\n        out.append(str(min((k - x % k) % k for x in a)))\n\nsys.stdout.write(\"\\n\".join(out))"
+    },
+    {
+      "pos": 190,
+      "id": "arc185_c",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 95.723,
+      "credits": 1.8902781118076288,
+      "raw_content": "import sys\nfrom array import array\n\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn, x = data[0], data[1]\n\nfreq = bytearray(x + 1)\nfirst = array('i', [0]) * (x + 1)\nsecond = array('i', [0]) * (x + 1)\nthird = array('i', [0]) * (x + 1)\ndistinct = []\n\nfor idx, v in enumerate(data[2:], 1):\n    q = freq[v]\n    if q == 0:\n        first[v] = idx\n        distinct.append(v)\n        freq[v] = 1\n    elif q == 1:\n        second[v] = idx\n        freq[v] = 2\n    elif q == 2:\n        third[v] = idx\n        freq[v] = 3\n\ndel data\n\nbase_bytes = 3\npoly = bytearray(base_bytes * (x + 1))\nfor v in distinct:\n    poly[base_bytes * v] = 2 if freq[v] >= 2 else 1\n\nnum = int.from_bytes(poly, 'little')\ndel poly\nsquare = num * num\ndel num\n\nraw = square.to_bytes(base_bytes * (2 * x + 1), 'little')\ndel square\n\nchosen_c = -1\nchosen_s = -1\n\nfor c in distinct:\n    s = x - c\n    if s < 2:\n        continue\n\n    p = base_bytes * s\n    conv = raw[p] | (raw[p + 1] << 8) | (raw[p + 2] << 16)\n\n    pairs = conv\n    if s % 2 == 0:\n        mid = s // 2\n        if freq[mid]:\n            pairs -= 2 if freq[mid] >= 2 else 1\n\n    if freq[c] < 3:\n        d = s - c\n        if 1 <= d <= x:\n            pairs -= 2 * (2 if freq[d] >= 2 else freq[d])\n        if s == 2 * c:\n            pairs += 2\n\n    if pairs > 0:\n        chosen_c = c\n        chosen_s = s\n        break\n\nif chosen_c == -1:\n    print(-1)\n    sys.exit()\n\nc = chosen_c\ns = chosen_s\na = b = -1\n\nfor u in range(1, s // 2 + 1):\n    v = s - u\n    if v > x or freq[u] == 0 or freq[v] == 0:\n        continue\n\n    cu = freq[u]\n    cv = freq[v]\n\n    if u == c:\n        cu -= 1\n    if v == c:\n        cv -= 1\n\n    if u == v:\n        if cu >= 2:\n            a, b = u, v\n            break\n    elif cu >= 1 and cv >= 1:\n        a, b = u, v\n        break\n\nif a == b == c:\n    ans = [first[a], second[a], third[a]]\nelif a == b:\n    ans = [first[a], second[a], first[c]]\nelif a == c:\n    ans = [first[a], second[a], first[b]]\nelif b == c:\n    ans = [first[b], second[b], first[a]]\nelse:\n    ans = [first[a], first[b], first[c]]\n\nans.sort()\nprint(*ans)"
+    },
+    {
+      "pos": 191,
+      "id": "abc362_c",
+      "difficulty": "medium",
+      "correct": false,
+      "error": "Mismatch: got 'Yes\\n5 -3 -2' != 'Yes\\n4 -3 -1'",
+      "e2e_s": 11.576,
+      "credits": 0.3079049220563848,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.readline\n    n = int(input())\n    ranges = [tuple(map(int, input().split())) for _ in range(n)]\n    \n    total_l = sum(l for l, r in ranges)\n    total_r = sum(r for l, r in ranges)\n    \n    if not (total_l <= 0 <= total_r):\n        print(\"No\")\n        return\n    \n    x = [l for l, r in ranges]\n    remaining = -total_l\n    \n    for i, (l, r) in enumerate(ranges):\n        add = min(remaining, r - l)\n        x[i] += add\n        remaining -= add\n    \n    print(\"Yes\")\n    print(*x)\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 192,
+      "id": "abc395_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.724,
+      "credits": 0.3724100818905473,
+      "raw_content": "import sys\nimport heapq\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n, m, x = map(int, input().split())\n    \n    forward = [[] for _ in range(n)]\n    reverse = [[] for _ in range(n)]\n    \n    for _ in range(m):\n        u, v = map(int, input().split())\n        u -= 1\n        v -= 1\n        forward[u].append(v)\n        reverse[v].append(u)\n    \n    inf = 10**30\n    dist = [[inf] * n for _ in range(2)]\n    dist[0][0] = 0\n    pq = [(0, 0, 0)]\n    \n    while pq:\n        d, v, state = heapq.heappop(pq)\n        if d != dist[state][v]:\n            continue\n        \n        if v == n - 1:\n            print(d)\n            return\n        \n        next_state = state ^ 1\n        nd = d + x\n        if nd < dist[next_state][v]:\n            dist[next_state][v] = nd\n            heapq.heappush(pq, (nd, v, next_state))\n        \n        edges = forward[v] if state == 0 else reverse[v]\n        nd = d + 1\n        for to in edges:\n            if nd < dist[state][to]:\n                dist[state][to] = nd\n                heapq.heappush(pq, (nd, to, state))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 193,
+      "id": "3508",
+      "difficulty": "easy",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpw12lsib2.py\", line 13, in <module>\n    _got = _solution.minChanges(*_args)\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpw12lsib2.py\", line 8, in minChanges\n    return (n ^ k).bit_count()\nAttributeError: 'int' object has no attribute 'bit_count'\n",
+      "e2e_s": 10.145,
+      "credits": 0.2638340193034826,
+      "raw_content": "class Solution:\n    def minChanges(self, n: int, k: int) -> int:\n        if k & ~n:\n            return -1\n        return (n ^ k).bit_count()"
+    },
+    {
+      "pos": 194,
+      "id": "3714",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.486,
+      "credits": 0.34148223708126035,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minMaxSums(self, nums: List[int], k: int) -> int:\n        MOD = 10**9 + 7\n        nums.sort()\n        n = len(nums)\n        \n        counts = [0] * k\n        counts[0] = 1\n        ways = [0] * n\n        \n        for i in range(n):\n            ways[i] = sum(counts) % MOD\n            for r in range(min(k - 1, i + 1), 0, -1):\n                counts[r] = (counts[r] + counts[r - 1]) % MOD\n        \n        answer = 0\n        for i, value in enumerate(nums):\n            answer = (answer + value * (ways[i] + ways[n - 1 - i])) % MOD\n        \n        return answer"
+    },
+    {
+      "pos": 195,
+      "id": "abc327_b",
+      "difficulty": "easy",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.318,
+      "credits": 0.28112600470978444,
+      "raw_content": "import sys\n\nB = int(sys.stdin.readline())\n\nfor A in range(1, 100):\n    value = A ** A\n    if value == B:\n        print(A)\n        break\n    if value > B:\n        print(-1)\n        break"
+    },
+    {
+      "pos": 196,
+      "id": "abc341_e",
+      "difficulty": "hard",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.443,
+      "credits": 0.3758827632835821,
+      "raw_content": "import sys\n\ndef main():\n    input = sys.stdin.buffer.readline\n    n, q = map(int, input().split())\n    s = input().strip()\n\n    bit = [0] * (n + 1)\n\n    def add(i, v):\n        while i <= n:\n            bit[i] += v\n            i += i & -i\n\n    def prefix(i):\n        total = 0\n        while i > 0:\n            total += bit[i]\n            i -= i & -i\n        return total\n\n    bad = [0] * (n + 1)\n    for i in range(1, n):\n        if s[i - 1] == s[i]:\n            bad[i] = 1\n            add(i, 1)\n\n    def toggle(i):\n        if bad[i]:\n            bad[i] = 0\n            add(i, -1)\n        else:\n            bad[i] = 1\n            add(i, 1)\n\n    out = []\n    for _ in range(q):\n        t, l, r = map(int, input().split())\n        if t == 1:\n            if l > 1:\n                toggle(l - 1)\n            if r < n:\n                toggle(r)\n        else:\n            if prefix(r - 1) - prefix(l - 1) == 0:\n                out.append(\"Yes\")\n            else:\n                out.append(\"No\")\n\n    print(\"\\n\".join(out))\n\nif __name__ == \"__main__\":\n    main()"
+    },
+    {
+      "pos": 197,
+      "id": "3498",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.47,
+      "credits": 0.3368523363515755,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minChanges(self, nums: List[int], k: int) -> int:\n        n = len(nums)\n        pairs = n // 2\n        diff = [0] * (k + 2)\n        exact = [0] * (k + 1)\n        \n        for i in range(pairs):\n            a = nums[i]\n            b = nums[n - 1 - i]\n            limit = max(max(a, b), k - min(a, b))\n            diff[0] += 1\n            diff[limit + 1] -= 1\n            exact[abs(a - b)] += 1\n        \n        one_change_possible = 0\n        answer = 2 * pairs\n        \n        for x in range(k + 1):\n            one_change_possible += diff[x]\n            answer = min(answer, 2 * pairs - one_change_possible - exact[x])\n        \n        return answer"
+    },
+    {
+      "pos": 198,
+      "id": "abc353_d",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.981,
+      "credits": 0.3068705163515755,
+      "raw_content": "import sys\n\nMOD = 998244353\n\ndata = list(map(int, sys.stdin.buffer.read().split()))\nn = data[0]\na = data[1:]\n\npow10 = [1] * 11\nfor i in range(1, 11):\n    pow10[i] = pow10[i - 1] * 10 % MOD\n\nans = 0\nprefix_sum = 0\n\nfor i, x in enumerate(a):\n    digits = len(str(x))\n    ans = (ans + prefix_sum * pow10[digits] + i * x) % MOD\n    prefix_sum = (prefix_sum + x) % MOD\n\nprint(ans)"
+    },
+    {
+      "pos": 199,
+      "id": "3171",
+      "difficulty": "medium",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.289,
+      "credits": 0.305374148225539,
+      "raw_content": "from typing import List\n\nclass Solution:\n    def minSum(self, nums1: List[int], nums2: List[int]) -> int:\n        sum1 = sum(nums1)\n        sum2 = sum(nums2)\n        zeros1 = nums1.count(0)\n        zeros2 = nums2.count(0)\n\n        min1 = sum1 + zeros1\n        min2 = sum2 + zeros2\n\n        if min1 == min2:\n            return min1\n        if min1 < min2:\n            return min2 if zeros1 else -1\n        return min1 if zeros2 else -1"
+    }
+  ]
+}

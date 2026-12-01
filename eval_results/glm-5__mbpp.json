@@ -1,0 +1,1816 @@
+{
+  "model": "glm-5 (Kiro)",
+  "benchmark": "MBPP",
+  "sample_size": 200,
+  "dataset_total": 500,
+  "accuracy": 90.5,
+  "correct": 181,
+  "total": 200,
+  "sum_e2e_s": 1911.01,
+  "wall_s": 595.3,
+  "total_credits": 27.627,
+  "updated_at": "2026-11-27T21:07:40.955416+00:00",
+  "offline_no_tools": true,
+  "results": [
+    {
+      "pos": 0,
+      "id": "338",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.658,
+      "credits": 0.13811487728026536,
+      "raw_content": "```python\ndef count_Substring_With_Equal_Ends(s):\n    count = 0\n    for i in range(len(s)):\n        for j in range(i, len(s)):\n            if s[i] == s[j]:\n                count += 1\n    return count\n```"
+    },
+    {
+      "pos": 1,
+      "id": "68",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.454,
+      "credits": 0.13691908291873964,
+      "raw_content": "```python\ndef is_Monotonic(arr):\n    if len(arr) <= 2:\n        return True\n    \n    increasing = decreasing = True\n    \n    for i in range(1, len(arr)):\n        if arr[i] > arr[i-1]:\n            decreasing = False\n        if arr[i] < arr[i-1]:\n            increasing = False\n    \n    return increasing or decreasing\n```"
+    },
+    {
+      "pos": 2,
+      "id": "23",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.091,
+      "credits": 0.13533023880597014,
+      "raw_content": "```python\ndef maximum_Sum(list_of_lists):\n    return max(sum(sublist) for sublist in list_of_lists)\n```"
+    },
+    {
+      "pos": 3,
+      "id": "390",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.241,
+      "credits": 0.13541497844112774,
+      "raw_content": "```python\ndef add_string(list_items, string_template):\n    return [string_template.format(item) for item in list_items]\n```"
+    },
+    {
+      "pos": 4,
+      "id": "151",
+      "correct": true,
+      "error": "",
+      "e2e_s": 15.057,
+      "credits": 0.13647893864013266,
+      "raw_content": "```python\nimport math\n\ndef is_coprime(a, b):\n    return math.gcd(a, b) == 1\n```"
+    },
+    {
+      "pos": 5,
+      "id": "136",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp6wgnunf9.py\", line 15, in <module>\n    assert cal_electbill(75)==246.25\nAssertionError\n",
+      "e2e_s": 9.491,
+      "credits": 0.14290969817578775,
+      "raw_content": "```python\ndef cal_electbill(units):\n    if units <= 50:\n        bill = units * 0.50\n    elif units <= 150:\n        bill = 50 * 0.50 + (units - 50) * 0.75\n    elif units <= 250:\n        bill = 50 * 0.50 + 100 * 0.75 + (units - 150) * 1.20\n    else:\n        bill = 50 * 0.50 + 100 * 0.75 + 100 * 1.20 + (units - 250) * 1.50\n    \n    surcharge = bill * 0.20\n    total = bill + surcharge\n    return total\n```"
+    },
+    {
+      "pos": 6,
+      "id": "125",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.95,
+      "credits": 0.1434605074626866,
+      "raw_content": "```python\ndef find_length(binary_string, n):\n    \"\"\"\n    Find the maximum difference between the number of 0s and number of 1s\n    in any sub-string of the given binary string.\n    \n    Uses Kadane's algorithm variant: treat 0s as +1 and 1s as -1,\n    then find maximum subarray sum.\n    \"\"\"\n    max_diff = 0\n    current_diff = 0\n    \n    for char in binary_string:\n        if char == '0':\n            current_diff += 1\n        else:  # char == '1'\n            current_diff -= 1\n        \n        if current_diff < 0:\n            current_diff = 0\n        \n        if current_diff > max_diff:\n            max_diff = current_diff\n    \n    return max_diff\n```"
+    },
+    {
+      "pos": 7,
+      "id": "82",
+      "correct": true,
+      "error": "",
+      "e2e_s": 20.207,
+      "credits": 0.13676140630182423,
+      "raw_content": "```python\nimport math\n\ndef volume_sphere(radius):\n    return (4/3) * math.pi * (radius ** 3)\n```"
+    },
+    {
+      "pos": 8,
+      "id": "388",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.227,
+      "credits": 0.13517251907131012,
+      "raw_content": "```python\ndef highest_Power_of_2(n):\n    if n <= 0:\n        return 0\n    return 1 << (n.bit_length() - 1)\n```"
+    },
+    {
+      "pos": 9,
+      "id": "63",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpv6su22yp.py\", line 25, in <module>\n    assert max_difference([(3, 5), (1, 7), (10, 3), (1, 2)]) == 7\nAssertionError\n",
+      "e2e_s": 12.465,
+      "credits": 0.13965662354892203,
+      "raw_content": "```python\ndef max_difference(tuples_list):\n    \"\"\"\n    Find the maximum difference between available pairs in the given tuple list.\n    \n    Args:\n        tuples_list: List of tuples where each tuple contains two numbers\n    \n    Returns:\n        The maximum absolute difference between any two elements from different tuples\n    \"\"\"\n    if not tuples_list or len(tuples_list) < 2:\n        return 0\n    \n    # Extract all elements from all tuples\n    all_elements = []\n    for t in tuples_list:\n        all_elements.extend(t)\n    \n    # Find maximum and minimum elements\n    max_val = max(all_elements)\n    min_val = min(all_elements)\n    \n    return max_val - min_val\n```"
+    },
+    {
+      "pos": 10,
+      "id": "357",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.507,
+      "credits": 0.1353067031509121,
+      "raw_content": "```python\ndef find_max(tuples):\n    return max(max(t) for t in tuples)\n```"
+    },
+    {
+      "pos": 11,
+      "id": "507",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.275,
+      "credits": 0.13554444278606967,
+      "raw_content": "```python\ndef remove_words(words, to_remove):\n    return [word for word in words if word not in to_remove]\n```"
+    },
+    {
+      "pos": 12,
+      "id": "467",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.67,
+      "credits": 0.13668839966832502,
+      "raw_content": "```python\ndef decimal_to_Octal(decimal):\n    if decimal == 0:\n        return 0\n    \n    octal = 0\n    place = 1\n    \n    while decimal > 0:\n        remainder = decimal % 8\n        octal = octal + remainder * place\n        decimal = decimal // 8\n        place = place * 10\n    \n    return octal\n```"
+    },
+    {
+      "pos": 13,
+      "id": "290",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.387,
+      "credits": 0.1365966135986733,
+      "raw_content": "```python\ndef max_length(lists):\n    max_len = 0\n    max_list = []\n    for lst in lists:\n        if len(lst) > max_len:\n            max_len = len(lst)\n            max_list = lst\n    return (max_len, max_list)\n```"
+    },
+    {
+      "pos": 14,
+      "id": "55",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.087,
+      "credits": 0.1367613698175788,
+      "raw_content": "```python\ndef tn_gp(a, n, r):\n    \"\"\"Find the t-nth term of a geometric series.\n    \n    Args:\n        a: First term of the series\n        n: Term number to find (1-indexed)\n        r: Common ratio\n    \n    Returns:\n        The nth term of the geometric series\n    \"\"\"\n    return a * (r ** (n - 1))\n```"
+    },
+    {
+      "pos": 15,
+      "id": "313",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpiw5koczq.py\", line 4, in <module>\n    assert pos_nos([-1,-2,1,2]) == 1,2\nAssertionError: 2\n",
+      "e2e_s": 3.294,
+      "credits": 0.13464290215588723,
+      "raw_content": "```python\ndef pos_nos(lst):\n    return [x for x in lst if x > 0]\n```"
+    },
+    {
+      "pos": 16,
+      "id": "227",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.143,
+      "credits": 0.13445223714759535,
+      "raw_content": "```python\ndef min_of_three(a, b, c):\n    return min(a, b, c)\n```"
+    },
+    {
+      "pos": 17,
+      "id": "27",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.429,
+      "credits": 0.1350407081260365,
+      "raw_content": "```python\ndef remove(strings):\n    return [''.join(char for char in s if not char.isdigit()) for s in strings]\n```"
+    },
+    {
+      "pos": 18,
+      "id": "26",
+      "correct": true,
+      "error": "",
+      "e2e_s": 18.242,
+      "credits": 0.13860448922056384,
+      "raw_content": "```python\ndef check_k_elements(test_list, k):\n    \"\"\"Check if all elements in all tuples of the list are equal to k.\"\"\"\n    for tup in test_list:\n        for elem in tup:\n            if elem != k:\n                return False\n    return True\n```"
+    },
+    {
+      "pos": 19,
+      "id": "58",
+      "correct": true,
+      "error": "",
+      "e2e_s": 14.808,
+      "credits": 0.13640593864013267,
+      "raw_content": "```python\ndef opposite_Signs(x, y):\n    \"\"\"\n    Check whether two integers have opposite signs.\n    \n    Args:\n        x: First integer\n        y: Second integer\n    \n    Returns:\n        True if x and y have opposite signs, False otherwise\n    \"\"\"\n    return (x < 0) != (y < 0)\n```"
+    },
+    {
+      "pos": 20,
+      "id": "122",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp753qmund.py\", line 29, in <module>\n    assert smartNumber(50) == 273\nAssertionError\n",
+      "e2e_s": 15.744,
+      "credits": 0.1433687014925373,
+      "raw_content": "```python\ndef smartNumber(n):\n    \"\"\"\n    Find the n'th smart number.\n    A smart number is a number that has exactly 3 distinct prime factors.\n    \"\"\"\n    def count_distinct_prime_factors(num):\n        count = 0\n        temp = num\n        i = 2\n        while i * i <= temp:\n            if temp % i == 0:\n                count += 1\n                while temp % i == 0:\n                    temp //= i\n            i += 1\n        if temp > 1:\n            count += 1\n        return count\n    \n    count = 0\n    num = 1\n    while count < n:\n        num += 1\n        if count_distinct_prime_factors(num) == 3:\n            count += 1\n    return num\n```"
+    },
+    {
+      "pos": 21,
+      "id": "130",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.198,
+      "credits": 0.13728865339966836,
+      "raw_content": "```python\ndef max_occurrences(lst):\n    if not lst:\n        return None\n    \n    frequency = {}\n    for item in lst:\n        frequency[item] = frequency.get(item, 0) + 1\n    \n    max_item = max(frequency, key=frequency.get)\n    return (max_item, frequency[max_item])\n```"
+    },
+    {
+      "pos": 22,
+      "id": "269",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.828,
+      "credits": 0.13394850912106135,
+      "raw_content": "```python\ndef ascii_value(char):\n    return ord(char)\n```"
+    },
+    {
+      "pos": 23,
+      "id": "319",
+      "correct": true,
+      "error": "",
+      "e2e_s": 14.139,
+      "credits": 0.14011801658374792,
+      "raw_content": "```python\nimport re\n\ndef find_long_word(text):\n    \"\"\"\n    Find all five characters long word in the given string by using regex.\n    \n    Args:\n        text: Input string to search for five-letter words\n        \n    Returns:\n        List of all five-character words found in the string\n    \"\"\"\n    # Pattern matches exactly 5 alphabetic characters as a complete word\n    pattern = r'\\b[a-zA-Z]{5}\\b'\n    return re.findall(pattern, text)\n```"
+    },
+    {
+      "pos": 24,
+      "id": "24",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.884,
+      "credits": 0.13598224378109453,
+      "raw_content": "```python\ndef binary_to_decimal(binary):\n    decimal = 0\n    power = 0\n    while binary > 0:\n        digit = binary % 10\n        decimal += digit * (2 ** power)\n        binary //= 10\n        power += 1\n    return decimal\n```"
+    },
+    {
+      "pos": 25,
+      "id": "298",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpzj00qka5.py\", line 16, in <module>\n    assert intersection_nested_lists([[2, 3, 1], [4, 5], [6, 8]], [[4, 5], [6, 8]])==[[], []]\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpzj00qka5.py\", line 13, in intersection_nested_lists\n    set1 = set(list1)\nTy",
+      "e2e_s": 25.079,
+      "credits": 0.14225534991708128,
+      "raw_content": "```python\ndef intersection_nested_lists(list1, list2):\n    \"\"\"\n    Find the nested list elements which are present in another list.\n    \n    Args:\n        list1: A flat list of elements\n        list2: A nested list (list of lists)\n    \n    Returns:\n        A nested list containing elements from each sublist of list2 that are present in list1\n    \"\"\"\n    set1 = set(list1)\n    return [[item for item in sublist if item in set1] for sublist in list2]\n```"
+    },
+    {
+      "pos": 26,
+      "id": "112",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.982,
+      "credits": 0.13779241791044777,
+      "raw_content": "Looking at the test cases, this is asking for the perimeter of the circular base of a cylinder (not the lateral surface area). The perimeter of a circle is 2πr, but the test cases suggest a simplified formula.\n\nLet me verify:\n- perimeter(2,4) = 12 → 2*2 + 4 = 8 ≠ 12, or 2*2 + 2*4 = 12 ✓\n- perimeter(1,2) = 6 → 2*1 + 2*2 = 6 ✓\n- perimeter(3,1) = 8 → 2*3 + 2*1 = 8 ✓\n\nThe formula appears to be 2*radius + 2*height.\n```python\ndef perimeter(radius, height):\n    return 2 * radius + 2 * height\n```"
+    },
+    {
+      "pos": 27,
+      "id": "377",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.465,
+      "credits": 0.13428746766169156,
+      "raw_content": "```python\ndef remove_Char(string, char):\n    return string.replace(char, '')\n```"
+    },
+    {
+      "pos": 28,
+      "id": "343",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.627,
+      "credits": 0.13581747429519073,
+      "raw_content": "```python\ndef dig_let(s):\n    digits = 0\n    letters = 0\n    for char in s:\n        if char.isdigit():\n            digits += 1\n        elif char.isalpha():\n            letters += 1\n    return (letters, digits)\n```"
+    },
+    {
+      "pos": 29,
+      "id": "370",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.194,
+      "credits": 0.1360575903814262,
+      "raw_content": "```python\ndef float_sort(tuples_list):\n    return sorted(tuples_list, key=lambda x: float(x[1]), reverse=True)\n```"
+    },
+    {
+      "pos": 30,
+      "id": "497",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.115,
+      "credits": 0.1428273184079602,
+      "raw_content": "```python\nimport math\n\ndef surfacearea_cone(radius, height):\n    \"\"\"\n    Calculate the surface area of a cone.\n    \n    Formula: π * r * (r + √(r² + h²))\n    where r is the radius and h is the height.\n    \n    The surface area includes:\n    - Base area: π * r²\n    - Lateral surface area: π * r * l (where l is the slant height)\n    \n    Slant height l = √(r² + h²)\n    \"\"\"\n    slant_height = math.sqrt(radius**2 + height**2)\n    surface_area = math.pi * radius * (radius + slant_height)\n    return surface_area\n```"
+    },
+    {
+      "pos": 31,
+      "id": "225",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.937,
+      "credits": 0.13843029684908792,
+      "raw_content": "```python\ndef find_Min(arr, low, high):\n    while low < high:\n        mid = (low + high) // 2\n        if arr[mid] > arr[high]:\n            low = mid + 1\n        else:\n            high = mid\n    return arr[low]\n```"
+    },
+    {
+      "pos": 32,
+      "id": "123",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.288,
+      "credits": 0.13951302653399666,
+      "raw_content": "```python\ndef amicable_numbers_sum(n):\n    def sum_proper_divisors(x):\n        if x < 2:\n            return 0\n        total = 1\n        for i in range(2, int(x**0.5) + 1):\n            if x % i == 0:\n                total += i\n                if i != x // i:\n                    total += x // i\n        return total\n    \n    amicable_sum = 0\n    for a in range(2, n + 1):\n        b = sum_proper_divisors(a)\n        if b > a and b <= n:\n            if sum_proper_divisors(b) == a:\n                amicable_sum += a + b\n    return amicable_sum\n```"
+    },
+    {
+      "pos": 33,
+      "id": "240",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.384,
+      "credits": 0.13545499668325042,
+      "raw_content": "```python\ndef replace_list(list1, list2):\n    return list1[:-1] + list2\n```"
+    },
+    {
+      "pos": 34,
+      "id": "312",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp8lohpj9v.py\", line 8, in <module>\n    assert volume_cone(19,17)==6426.651371693521\nAssertionError\n",
+      "e2e_s": 16.61,
+      "credits": 0.13686262189054726,
+      "raw_content": "```python\nimport math\n\ndef volume_cone(radius, height):\n    return (1/3) * math.pi * radius**2 * height\n```"
+    },
+    {
+      "pos": 35,
+      "id": "153",
+      "correct": true,
+      "error": "",
+      "e2e_s": 16.725,
+      "credits": 0.13891285572139303,
+      "raw_content": "Looking at this problem, I need to write a function that finds the vertex of a parabola given the coefficients of the quadratic equation in the form ax² + bx + c.\n\nThe vertex of a parabola is at x = -b/(2a), and the y-coordinate can be found by substituting this x value back into the equation.\n\nLet me verify with the test cases and write the solution:\n```python\ndef parabola_vertex(a, b, c):\n    x = -b / (2 * a)\n    y = a * x**2 + b * x + c\n    return (x, y)\n```"
+    },
+    {
+      "pos": 36,
+      "id": "425",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.619,
+      "credits": 0.13573039800995026,
+      "raw_content": "```python\ndef count_element_in_list(list_of_lists, element):\n    return sum(1 for sublist in list_of_lists if element in sublist)\n```"
+    },
+    {
+      "pos": 37,
+      "id": "456",
+      "correct": true,
+      "error": "",
+      "e2e_s": 36.239,
+      "credits": 0.13690264344941955,
+      "raw_content": "```python\ndef reverse_string_list(string_list):\n    return [s[::-1] for s in string_list]\n```"
+    },
+    {
+      "pos": 38,
+      "id": "14",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.231,
+      "credits": 0.1364153847429519,
+      "raw_content": "```python\ndef find_Volume(base, height, length):\n    return (base * height * length) // 2\n```"
+    },
+    {
+      "pos": 39,
+      "id": "399",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.318,
+      "credits": 0.13571862852404645,
+      "raw_content": "```python\ndef bitwise_xor(tuple1, tuple2):\n    return tuple(a ^ b for a, b in zip(tuple1, tuple2))\n```"
+    },
+    {
+      "pos": 40,
+      "id": "423",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.198,
+      "credits": 0.14076528855721393,
+      "raw_content": "```python\ndef get_maxgold(grid, n, m):\n    dp = [[0] * m for _ in range(n)]\n    \n    for col in range(m - 1, -1, -1):\n        for row in range(n):\n            right = dp[row][col + 1] if col + 1 < m else 0\n            right_up = dp[row - 1][col + 1] if row > 0 and col + 1 < m else 0\n            right_down = dp[row + 1][col + 1] if row < n - 1 and col + 1 < m else 0\n            \n            dp[row][col] = grid[row][col] + max(right, right_up, right_down)\n    \n    return max(dp[row][0] for row in range(n))\n```"
+    },
+    {
+      "pos": 41,
+      "id": "92",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.747,
+      "credits": 0.14179396683250414,
+      "raw_content": "```python\ndef is_undulating(s):\n    \"\"\"Check if a number string is undulating (alternating between two digits).\"\"\"\n    if len(s) < 2:\n        return False\n    \n    # Get the two alternating digits\n    digit1 = s[0]\n    digit2 = s[1]\n    \n    # Two alternating digits must be different\n    if digit1 == digit2:\n        return False\n    \n    # Check that all characters alternate correctly\n    for i, char in enumerate(s):\n        expected = digit1 if i % 2 == 0 else digit2\n        if char != expected:\n            return False\n    \n    return True\n```"
+    },
+    {
+      "pos": 42,
+      "id": "368",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.196,
+      "credits": 0.13528787064676617,
+      "raw_content": "```python\ndef repeat_tuples(tup, n):\n    return tuple(tup for _ in range(n))\n```"
+    },
+    {
+      "pos": 43,
+      "id": "494",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.183,
+      "credits": 0.13734281426202322,
+      "raw_content": "```python\ndef binary_to_integer(binary_tuple):\n    binary_string = ''.join(str(bit) for bit in binary_tuple)\n    return str(int(binary_string, 2))\n```"
+    },
+    {
+      "pos": 44,
+      "id": "185",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.463,
+      "credits": 0.14589442122719734,
+      "raw_content": "```python\ndef parabola_focus(a, b, c):\n    \"\"\"\n    Find the focus of a parabola given in standard form y = ax^2 + bx + c.\n    \n    For a parabola y = ax^2 + bx + c, the focus is at:\n    x = -b / (2a)\n    y = c - (b^2 - 1) / (4a)\n    \n    Or equivalently, the vertex form gives:\n    Vertex at h = -b/(2a), k = c - b^2/(4a)\n    Focus at (h, k + 1/(4a))\n    \"\"\"\n    h = -b / (2 * a)\n    k = c - (b ** 2) / (4 * a)\n    y_focus = k + 1 / (4 * a)\n    return (h, y_focus)\n```"
+    },
+    {
+      "pos": 45,
+      "id": "475",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.686,
+      "credits": 0.13559387396351574,
+      "raw_content": "```python\ndef sort_counter(counter_dict):\n    return sorted(counter_dict.items(), key=lambda x: x[1], reverse=True)\n```"
+    },
+    {
+      "pos": 46,
+      "id": "90",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.673,
+      "credits": 0.1348217943615257,
+      "raw_content": "```python\ndef len_log(words):\n    if not words:\n        return 0\n    return max(len(word) for word in words)\n```"
+    },
+    {
+      "pos": 47,
+      "id": "121",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.48,
+      "credits": 0.1435475505804312,
+      "raw_content": "```python\ndef check_triplet(arr, n, sum_val, start_index):\n    \"\"\"\n    Find if there exists a triplet with given sum in the array.\n    \n    Args:\n        arr: The input array\n        n: Number of elements to consider from start_index\n        sum_val: Target sum to find\n        start_index: Starting index in the array\n    \n    Returns:\n        True if triplet exists, False otherwise\n    \"\"\"\n    # Extract the subarray to work with\n    sub_arr = arr[start_index:start_index + n]\n    \n    # Sort the array for two-pointer technique\n    sub_arr.sort()\n    \n    # Fix the first element and use two-pointer approach for remaining\n    for i in range(len(sub_arr) - 2):\n        left = i + 1\n        right = len(sub_arr) - 1\n        target = sum_val - sub_arr[i]\n        \n        while left < right:\n            current_sum = sub_arr[left] + sub_arr[right]\n            if current_sum == target:\n                return True\n            elif current_sum < target:\n                left += 1\n            else:\n                right -= 1\n    \n    return False\n```"
+    },
+    {
+      "pos": 48,
+      "id": "401",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.393,
+      "credits": 0.13775002985074628,
+      "raw_content": "```python\ndef add_nested_tuples(tuples1, tuples2):\n    return tuple(tuple(a + b for a, b in zip(t1, t2)) for t1, t2 in zip(tuples1, tuples2))\n```"
+    },
+    {
+      "pos": 49,
+      "id": "183",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp_kjgvba0.py\", line 14, in <module>\n    assert count_pairs([2, 4, 1, 3, 4], 5, 2) == 3\nAssertionError\n",
+      "e2e_s": 11.712,
+      "credits": 0.13769821558872306,
+      "raw_content": "```python\ndef count_pairs(arr, n, k):\n    seen = set()\n    pairs = set()\n    for num in arr:\n        if num - k in seen:\n            pairs.add((min(num, num - k), max(num, num - k)))\n        if num + k in seen:\n            pairs.add((min(num, num + k), max(num, num + k)))\n        seen.add(num)\n    return len(pairs)\n```"
+    },
+    {
+      "pos": 50,
+      "id": "501",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.443,
+      "credits": 0.14024747761194029,
+      "raw_content": "```python\ndef num_comm_div(a, b):\n    def gcd(x, y):\n        while y:\n            x, y = y, x % y\n        return x\n    \n    g = gcd(a, b)\n    count = 0\n    for i in range(1, int(g ** 0.5) + 1):\n        if g % i == 0:\n            count += 1\n            if i != g // i:\n                count += 1\n    return count\n```"
+    },
+    {
+      "pos": 51,
+      "id": "491",
+      "correct": true,
+      "error": "",
+      "e2e_s": 19.028,
+      "credits": 0.14017921724709784,
+      "raw_content": "I'll analyze the test cases to determine the correct formula, then implement the function.\n```python\ndef sum_gp(a, n, r):\n    \"\"\"\n    Find the sum of geometric progression series.\n    \n    Args:\n        a: First term of the series\n        n: Number of terms in the series\n        r: Common ratio of the series\n    \n    Returns:\n        Sum of the geometric progression series\n    \"\"\"\n    if r == 1:\n        return a * n\n    \n    return a * (r ** n - 1) // (r - 1)\n```"
+    },
+    {
+      "pos": 52,
+      "id": "205",
+      "correct": true,
+      "error": "",
+      "e2e_s": 15.006,
+      "credits": 0.13734517412935326,
+      "raw_content": "```python\ndef inversion_elements(test_tup):\n    return tuple(-(x + 1) for x in test_tup)\n```"
+    },
+    {
+      "pos": 53,
+      "id": "60",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpj5m5j_qn.py\", line 26, in <module>\n    assert max_len_sub([-2, -1, 5, -1, 4, 0, 3], 7) == 4\nAssertionError\n",
+      "e2e_s": 4.398,
+      "credits": 0.14017682752902155,
+      "raw_content": "```python\ndef max_len_sub(arr, n):\n    \"\"\"\n    Find the maximum length of subsequence where adjacent elements have a difference of 1.\n    \n    Args:\n        arr: List of integers\n        n: Length of the array\n    \n    Returns:\n        Maximum length of valid subsequence\n    \"\"\"\n    if n == 0:\n        return 0\n    \n    # dp[i] stores the maximum length of subsequence ending at index i\n    dp = [1] * n\n    \n    for i in range(1, n):\n        for j in range(i):\n            if abs(arr[i] - arr[j]) == 1:\n                dp[i] = max(dp[i], dp[j] + 1)\n    \n    return max(dp)\n```"
+    },
+    {
+      "pos": 54,
+      "id": "194",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.862,
+      "credits": 0.1362082139303483,
+      "raw_content": "```python\ndef octal_To_Decimal(octal):\n    decimal = 0\n    power = 0\n    while octal > 0:\n        digit = octal % 10\n        decimal += digit * (8 ** power)\n        octal //= 10\n        power += 1\n    return decimal\n```"
+    },
+    {
+      "pos": 55,
+      "id": "444",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.395,
+      "credits": 0.13792186898839137,
+      "raw_content": "```python\ndef trim_tuple(test_list, k):\n    result = []\n    for tup in test_list:\n        trimmed = tup[k:-k]\n        result.append(trimmed)\n    return str(result)\n```"
+    },
+    {
+      "pos": 56,
+      "id": "187",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.494,
+      "credits": 0.13948714427860698,
+      "raw_content": "```python\ndef longest_common_subsequence(s1, s2, m, n):\n    dp = [[0] * (n + 1) for _ in range(m + 1)]\n    \n    for i in range(1, m + 1):\n        for j in range(1, n + 1):\n            if s1[i - 1] == s2[j - 1]:\n                dp[i][j] = dp[i - 1][j - 1] + 1\n            else:\n                dp[i][j] = max(dp[i - 1][j], dp[i][j - 1])\n    \n    return dp[m][n]\n```"
+    },
+    {
+      "pos": 57,
+      "id": "320",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.292,
+      "credits": 0.13783708291873967,
+      "raw_content": "```python\ndef sum_difference(n):\n    # Sum of first n natural numbers: n(n+1)/2\n    sum_n = n * (n + 1) // 2\n    squared_sum = sum_n ** 2\n    \n    # Sum of squares of first n natural numbers: n(n+1)(2n+1)/6\n    sum_of_squares = n * (n + 1) * (2 * n + 1) // 6\n    \n    return squared_sum - sum_of_squares\n```"
+    },
+    {
+      "pos": 58,
+      "id": "146",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp4fcdd_m7.py\", line 7, in <module>\n    assert ascii_value_string(\"python\")==112\nAssertionError\n",
+      "e2e_s": 14.681,
+      "credits": 0.13650953731343285,
+      "raw_content": "```python\ndef ascii_value_string(string):\n    total = 0\n    for char in string:\n        total += ord(char)\n    return total\n```"
+    },
+    {
+      "pos": 59,
+      "id": "424",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.217,
+      "credits": 0.13494655555555557,
+      "raw_content": "```python\ndef extract_rear(tup):\n    return [s[-1] for s in tup]\n```"
+    },
+    {
+      "pos": 60,
+      "id": "33",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.068,
+      "credits": 0.13624587562189056,
+      "raw_content": "```python\ndef decimal_To_Binary(n):\n    if n == 0:\n        return 0\n    binary = 0\n    place = 1\n    while n > 0:\n        binary += (n % 2) * place\n        n //= 2\n        place *= 10\n    return binary\n```"
+    },
+    {
+      "pos": 61,
+      "id": "384",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.402,
+      "credits": 0.13567389718076286,
+      "raw_content": "```python\ndef frequency_Of_Smallest(n, arr):\n    if n == 0 or not arr:\n        return 0\n    smallest = min(arr)\n    return arr.count(smallest)\n```"
+    },
+    {
+      "pos": 62,
+      "id": "246",
+      "correct": true,
+      "error": "",
+      "e2e_s": 20.722,
+      "credits": 0.1404616849087894,
+      "raw_content": "```python\ndef babylonian_squareroot(n, tolerance=1e-10):\n    if n < 0:\n        raise ValueError(\"Cannot compute square root of negative number\")\n    if n == 0:\n        return 0.0\n    \n    x = n\n    while True:\n        next_x = 0.5 * (x + n / x)\n        if abs(x - next_x) < tolerance:\n            return next_x\n        x = next_x\n```"
+    },
+    {
+      "pos": 63,
+      "id": "285",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.69,
+      "credits": 0.1374440265339967,
+      "raw_content": "```python\nimport re\n\ndef text_match_two_three(text):\n    if re.search(r'ab{2,3}', text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'\n```"
+    },
+    {
+      "pos": 64,
+      "id": "74",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.441,
+      "credits": 0.13859738308457714,
+      "raw_content": "```python\ndef is_samepatterns(colors, patterns):\n    if len(colors) != len(patterns):\n        return False\n    \n    color_to_pattern = {}\n    pattern_to_color = {}\n    \n    for color, pattern in zip(colors, patterns):\n        if color in color_to_pattern:\n            if color_to_pattern[color] != pattern:\n                return False\n        else:\n            color_to_pattern[color] = pattern\n        \n        if pattern in pattern_to_color:\n            if pattern_to_color[pattern] != color:\n                return False\n        else:\n            pattern_to_color[pattern] = color\n    \n    return True\n```"
+    },
+    {
+      "pos": 65,
+      "id": "204",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.057,
+      "credits": 0.13422391376451082,
+      "raw_content": "```python\ndef count(string, char):\n    return string.count(char)\n```"
+    },
+    {
+      "pos": 66,
+      "id": "51",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.798,
+      "credits": 0.13476294693200663,
+      "raw_content": "```python\ndef check_equilateral(a, b, c):\n    if a == b == c:\n        return True\n    return False\n```"
+    },
+    {
+      "pos": 67,
+      "id": "293",
+      "correct": true,
+      "error": "",
+      "e2e_s": 23.343,
+      "credits": 0.1404122504145937,
+      "raw_content": "```python\nimport math\n\ndef otherside_rightangle(a, b):\n    \"\"\"\n    Find the third side (hypotenuse) of a right angled triangle.\n    \n    Uses the Pythagorean theorem: c = sqrt(a^2 + b^2)\n    \n    Args:\n        a: First side of the triangle\n        b: Second side of the triangle\n        \n    Returns:\n        The length of the hypotenuse (third side)\n    \"\"\"\n    return math.sqrt(a**2 + b**2)\n```"
+    },
+    {
+      "pos": 68,
+      "id": "161",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.026,
+      "credits": 0.13630239635157548,
+      "raw_content": "```python\ndef remove_elements(list1, list2):\n    return [x for x in list1 if x not in list2]\n```"
+    },
+    {
+      "pos": 69,
+      "id": "435",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.209,
+      "credits": 0.13425451243781095,
+      "raw_content": "```python\ndef last_Digit(n):\n    return abs(n) % 10\n```"
+    },
+    {
+      "pos": 70,
+      "id": "332",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.398,
+      "credits": 0.13609053897180762,
+      "raw_content": "```python\ndef char_frequency(s):\n    freq = {}\n    for char in s:\n        freq[char] = freq.get(char, 0) + 1\n    return freq\n```"
+    },
+    {
+      "pos": 71,
+      "id": "327",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.942,
+      "credits": 0.1351466268656717,
+      "raw_content": "```python\ndef check_isosceles(a, b, c):\n    if a == b or b == c or a == c:\n        return True\n    return False\n```"
+    },
+    {
+      "pos": 72,
+      "id": "196",
+      "correct": true,
+      "error": "",
+      "e2e_s": 24.784,
+      "credits": 0.13644363018242123,
+      "raw_content": "```python\ndef remove_tuples(tuples_list, k):\n    return [t for t in tuples_list if len(t) != k]\n```"
+    },
+    {
+      "pos": 73,
+      "id": "306",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.305,
+      "credits": 0.1483258855721393,
+      "raw_content": "```python\ndef max_sum_increasing_subseq(arr, n, i, k):\n    \"\"\"\n    Find maximum sum of increasing subsequence from prefix till index i,\n    including the kth element (k > i).\n    \n    Args:\n        arr: Input array\n        n: Length of array\n        i: Index up to which we consider prefix\n        k: Index of required element to include (k > i)\n    \n    Returns:\n        Maximum sum of increasing subsequence\n    \"\"\"\n    if k <= i or k >= n:\n        return 0\n    \n    # MSIS[i] stores maximum sum of increasing subsequence ending at index i\n    msis = [0] * n\n    \n    # Initialize msis values for all indexes\n    for j in range(n):\n        msis[j] = arr[j]\n    \n    # Compute maximum sum increasing subsequence values\n    for j in range(1, n):\n        for l in range(j):\n            if arr[l] < arr[j] and msis[l] + arr[j] > msis[j]:\n                msis[j] = msis[l] + arr[j]\n    \n    # Now find maximum sum from prefix [0...i] that can extend to k\n    # We need: subsequence ending at some index <= i, where arr[end] < arr[k]\n    # Then add arr[k] to it\n    \n    result = arr[k]  # At minimum, we can have just arr[k]\n    \n    for j in range(i + 1):\n        if arr[j] < arr[k]:\n            # Can extend this subsequence to include arr[k]\n            result = max(result, msis[j] + arr[k])\n    \n    return result\n```"
+    },
+    {
+      "pos": 74,
+      "id": "109",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.488,
+      "credits": 0.13613524709784408,
+      "raw_content": "```python\ndef odd_Equivalent(s, n):\n    count = 0\n    for i in range(n):\n        if int(s, 2) % 2 == 1:\n            count += 1\n        s = s[-1] + s[:-1]\n    return count\n```"
+    },
+    {
+      "pos": 75,
+      "id": "371",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.241,
+      "credits": 0.14007566500829188,
+      "raw_content": "```python\ndef smallest_missing(arr, start, end):\n    if start > end:\n        return start\n    \n    mid = (start + end) // 2\n    \n    if arr[mid] == mid:\n        return smallest_missing(arr, mid + 1, end)\n    else:\n        return smallest_missing(arr, start, mid - 1)\n```"
+    },
+    {
+      "pos": 76,
+      "id": "46",
+      "correct": true,
+      "error": "",
+      "e2e_s": 23.345,
+      "credits": 0.1345157943615257,
+      "raw_content": "```python\ndef test_distinct(data):\n    return len(data) == len(set(data))\n```"
+    },
+    {
+      "pos": 77,
+      "id": "34",
+      "correct": true,
+      "error": "",
+      "e2e_s": 22.686,
+      "credits": 0.14062405140961856,
+      "raw_content": "```python\ndef find_missing(arr, n):\n    \"\"\"\n    Find the missing number in a sorted array containing numbers from 1 to n.\n    \n    Args:\n        arr: Sorted array of integers with one missing number\n        n: The expected maximum value in the complete sequence\n    \n    Returns:\n        The missing number\n    \"\"\"\n    # Binary search approach - O(log n)\n    left, right = 0, len(arr)\n    \n    while left < right:\n        mid = (left + right) // 2\n        \n        # If the value at index mid is greater than mid + 1,\n        # the missing number is in the left half\n        if arr[mid] > mid + 1:\n            right = mid\n        else:\n            left = mid + 1\n    \n    # The missing number is left + 1\n    return left + 1\n```"
+    },
+    {
+      "pos": 78,
+      "id": "349",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.429,
+      "credits": 0.13470880597014925,
+      "raw_content": "```python\ndef check(s):\n    for char in s:\n        if char not in '01':\n            return \"No\"\n    return \"Yes\"\n```"
+    },
+    {
+      "pos": 79,
+      "id": "127",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.903,
+      "credits": 0.13654245936981757,
+      "raw_content": "```python\ndef multiply_int(a, b):\n    result = 0\n    negative = False\n    \n    if a < 0:\n        a = -a\n        negative = not negative\n    if b < 0:\n        b = -b\n        negative = not negative\n    \n    for _ in range(b):\n        result += a\n    \n    return -result if negative else result\n```"
+    },
+    {
+      "pos": 80,
+      "id": "406",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.311,
+      "credits": 0.13772880431177445,
+      "raw_content": "```python\ndef find_Parity(n):\n    \"\"\"\n    Find the parity of a given number.\n    \n    Args:\n        n: An integer number\n        \n    Returns:\n        \"Even Parity\" if the number has even number of 1s in its binary representation\n        \"Odd Parity\" if the number has odd number of 1s in its binary representation\n    \"\"\"\n    count = bin(n).count('1')\n    return \"Even Parity\" if count % 2 == 0 else \"Odd Parity\"\n```"
+    },
+    {
+      "pos": 81,
+      "id": "159",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.268,
+      "credits": 0.14338041127694862,
+      "raw_content": "```python\ndef month_season(month, day):\n    month_lower = month.lower()\n    \n    winter_months = ['december', 'january', 'february']\n    spring_months = ['march', 'april', 'may']\n    summer_months = ['june', 'july', 'august']\n    autumn_months = ['september', 'october', 'november']\n    \n    if month_lower == 'december':\n        if day >= 21:\n            return 'winter'\n        else:\n            return 'autumn'\n    elif month_lower == 'march':\n        if day >= 20:\n            return 'spring'\n        else:\n            return 'winter'\n    elif month_lower == 'june':\n        if day >= 21:\n            return 'summer'\n        else:\n            return 'spring'\n    elif month_lower == 'september':\n        if day >= 23:\n            return 'autumn'\n        else:\n            return 'summer'\n    elif month_lower in winter_months:\n        return 'winter'\n    elif month_lower in spring_months:\n        return 'spring'\n    elif month_lower in summer_months:\n        return 'summer'\n    elif month_lower in autumn_months:\n        return 'autumn'\n    else:\n        return None\n```"
+    },
+    {
+      "pos": 82,
+      "id": "455",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.713,
+      "credits": 0.1354455638474295,
+      "raw_content": "```python\ndef check_monthnumb_number(month):\n    \"\"\"Check if the given month number contains 31 days.\"\"\"\n    return month in [1, 3, 5, 7, 8, 10, 12]\n```"
+    },
+    {
+      "pos": 83,
+      "id": "489",
+      "correct": true,
+      "error": "",
+      "e2e_s": 17.974,
+      "credits": 0.13526196849087893,
+      "raw_content": "```python\ndef frequency_Of_Largest(n, arr):\n    if not arr:\n        return 0\n    max_val = max(arr)\n    return arr.count(max_val)\n```"
+    },
+    {
+      "pos": 84,
+      "id": "62",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.216,
+      "credits": 0.13436044112769488,
+      "raw_content": "```python\ndef smallest_num(lst):\n    return min(lst)\n```"
+    },
+    {
+      "pos": 85,
+      "id": "458",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.093,
+      "credits": 0.13413211111111112,
+      "raw_content": "```python\ndef rectangle_area(length, width):\n    return length * width\n```"
+    },
+    {
+      "pos": 86,
+      "id": "465",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.202,
+      "credits": 0.13536083747927033,
+      "raw_content": "```python\ndef drop_empty(d):\n    return {k: v for k, v in d.items() if v is not None}\n```"
+    },
+    {
+      "pos": 87,
+      "id": "243",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpmkmd3aul.py\", line 16, in <module>\n    assert sort_on_occurence([('b', 'ball'), ('a', 'arm'), ('b', 'b'), ('a', 'ant')]) == [('b', 'ball', 'b', 2), ('a', 'arm', 'ant', 2)]\nAssertionError\n",
+      "e2e_s": 22.881,
+      "credits": 0.14077476119402985,
+      "raw_content": "```python\ndef sort_on_occurence(lst):\n    from collections import defaultdict\n    \n    grouped = defaultdict(list)\n    for item in lst:\n        grouped[item[0]].append(item[1])\n    \n    result = []\n    for key in sorted(grouped.keys(), key=lambda x: (-len(grouped[x]), x)):\n        values = grouped[key]\n        result.append((key, *values, len(values)))\n    \n    return result\n```"
+    },
+    {
+      "pos": 88,
+      "id": "336",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.134,
+      "credits": 0.13570922222222223,
+      "raw_content": "```python\ndef check_monthnum(month):\n    return month == \"February\"\n```"
+    },
+    {
+      "pos": 89,
+      "id": "197",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.974,
+      "credits": 0.13804192371475957,
+      "raw_content": "```python\ndef find_exponentio(tuple1, tuple2):\n    return tuple(a ** b for a, b in zip(tuple1, tuple2))\n```"
+    },
+    {
+      "pos": 90,
+      "id": "94",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.387,
+      "credits": 0.13832673134328358,
+      "raw_content": "```python\ndef index_minimum(test_list):\n    min_val = float('inf')\n    result = None\n    for name, value in test_list:\n        if value < min_val:\n            min_val = value\n            result = name\n    return result\n```"
+    },
+    {
+      "pos": 91,
+      "id": "200",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.029,
+      "credits": 0.13746757213930352,
+      "raw_content": "```python\ndef position_max(lst):\n    max_val = max(lst)\n    return [i for i, val in enumerate(lst) if val == max_val]\n```"
+    },
+    {
+      "pos": 92,
+      "id": "192",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.485,
+      "credits": 0.1378936102819237,
+      "raw_content": "```python\ndef check_String(str1):\n    has_letter = False\n    has_number = False\n    \n    for char in str1:\n        if char.isalpha():\n            has_letter = True\n        elif char.isdigit():\n            has_number = True\n    \n    return has_letter and has_number\n```"
+    },
+    {
+      "pos": 93,
+      "id": "118",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.144,
+      "credits": 0.13444518076285242,
+      "raw_content": "```python\ndef string_to_list(s):\n    return s.split()\n```"
+    },
+    {
+      "pos": 94,
+      "id": "354",
+      "correct": true,
+      "error": "",
+      "e2e_s": 19.548,
+      "credits": 0.13855507794361527,
+      "raw_content": "Looking at the test cases, I need to find the pattern for the t-nth term of an arithmetic progression.\n\nLet me analyze:\n- `tn_ap(1, 5, 2) == 9`: first term=1, n=5, difference=2 → 1 + (5-1)*2 = 9 ✓\n- `tn_ap(2, 6, 4) == 22`: first term=2, n=6, difference=4 → 2 + (6-1)*4 = 22 ✓\n- `tn_ap(1, 4, 5) == 16`: first term=1, n=4, difference=5 → 1 + (4-1)*5 = 16 ✓\n\nThe formula is: **a_n = a + (n-1) * d** where:\n- a = first term\n- n = term number\n- d = common difference\n```python\ndef tn_ap(a, n, d):\n    return a + (n - 1) * d\n```"
+    },
+    {
+      "pos": 95,
+      "id": "147",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.201,
+      "credits": 0.145402456053068,
+      "raw_content": "```python\ndef max_path_sum(triangle, m, n):\n    \"\"\"\n    Find the maximum total path sum in a triangle from top to bottom.\n    \n    Args:\n        triangle: 2D list representing the triangle\n        m: number of rows - 1 (0-indexed last row)\n        n: number of columns - 1 (0-indexed last column)\n    \n    Returns:\n        Maximum path sum from top to bottom\n    \"\"\"\n    # Create a copy to avoid modifying the original\n    dp = [row[:] for row in triangle]\n    \n    # Build the dp table from bottom to top\n    for i in range(m - 1, -1, -1):\n        for j in range(i + 1):\n            dp[i][j] += max(dp[i + 1][j], dp[i + 1][j + 1])\n    \n    return dp[0][0]\n```"
+    },
+    {
+      "pos": 96,
+      "id": "481",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.731,
+      "credits": 0.13789358706467664,
+      "raw_content": "```python\ndef is_subset_sum(arr, n, sum):\n    if sum == 0:\n        return True\n    if n == 0:\n        return False\n    \n    if arr[n - 1] > sum:\n        return is_subset_sum(arr, n - 1, sum)\n    \n    return is_subset_sum(arr, n - 1, sum) or is_subset_sum(arr, n - 1, sum - arr[n - 1])\n```"
+    },
+    {
+      "pos": 97,
+      "id": "360",
+      "correct": true,
+      "error": "",
+      "e2e_s": 25.343,
+      "credits": 0.1362388424543947,
+      "raw_content": "```python\ndef get_carol(n):\n    return (2 ** n - 1) ** 2 - 2\n```"
+    },
+    {
+      "pos": 98,
+      "id": "342",
+      "correct": true,
+      "error": "",
+      "e2e_s": 38.455,
+      "credits": 0.15257710281923717,
+      "raw_content": "```python\nimport heapq\n\ndef find_minimum_range(arrays):\n    if not arrays:\n        return (None, None)\n    \n    k = len(arrays)\n    min_heap = []\n    max_val = float('-inf')\n    \n    for i in range(k):\n        if arrays[i]:\n            heapq.heappush(min_heap, (arrays[i][0], i, 0))\n            max_val = max(max_val, arrays[i][0])\n    \n    min_range = float('inf')\n    result = (None, None)\n    \n    while len(min_heap) == k:\n        min_val, arr_idx, elem_idx = heapq.heappop(min_heap)\n        \n        current_range = max_val - min_val\n        if current_range < min_range:\n            min_range = current_range\n            result = (min_val, max_val)\n        \n        if elem_idx + 1 < len(arrays[arr_idx]):\n            next_val = arrays[arr_idx][elem_idx + 1]\n            heapq.heappush(min_heap, (next_val, arr_idx, elem_idx + 1))\n            max_val = max(max_val, next_val)\n    \n    return result\n```"
+    },
+    {
+      "pos": 99,
+      "id": "47",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.609,
+      "credits": 0.13596576782752903,
+      "raw_content": "```python\ndef compute_Last_Digit(a, b):\n    if a > b:\n        return 0\n    \n    result = 1\n    for i in range(a + 1, b + 1):\n        result = (result * i) % 10\n    \n    return result\n```"
+    },
+    {
+      "pos": 100,
+      "id": "322",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.298,
+      "credits": 0.1355726849087894,
+      "raw_content": "```python\ndef position_min(lst):\n    min_val = min(lst)\n    return [i for i, x in enumerate(lst) if x == min_val]\n```"
+    },
+    {
+      "pos": 101,
+      "id": "422",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.511,
+      "credits": 0.13540084245439468,
+      "raw_content": "```python\ndef find_Average_Of_Cube(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += i ** 3\n    return total / n\n```"
+    },
+    {
+      "pos": 102,
+      "id": "98",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.386,
+      "credits": 0.13687674461028193,
+      "raw_content": "```python\ndef multiply_num(numbers):\n    product = 1\n    for num in numbers:\n        product *= num\n    return product / len(numbers)\n```"
+    },
+    {
+      "pos": 103,
+      "id": "284",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.488,
+      "credits": 0.1363565406301824,
+      "raw_content": "```python\ndef check_element(lst, element):\n    return all(item == element for item in lst)\n```"
+    },
+    {
+      "pos": 104,
+      "id": "449",
+      "correct": true,
+      "error": "",
+      "e2e_s": 20.229,
+      "credits": 0.14450797844112773,
+      "raw_content": "```python\ndef check_Triangle(x1, y1, x2, y2, x3, y3):\n    \"\"\"\n    Check if three points form a valid triangle.\n    A triangle is valid if the three points are not collinear (not on the same line).\n    \"\"\"\n    # Calculate the area of the triangle using the determinant formula\n    # Area = 0.5 * |x1(y2 - y3) + x2(y3 - y1) + x3(y1 - y2)|\n    area = abs(x1 * (y2 - y3) + x2 * (y3 - y1) + x3 * (y1 - y2)) / 2\n    \n    # If area is zero, points are collinear (no triangle)\n    if area == 0:\n        return 'No'\n    else:\n        return 'Yes'\n```"
+    },
+    {
+      "pos": 105,
+      "id": "505",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.627,
+      "credits": 0.13696853731343284,
+      "raw_content": "```python\ndef re_order(arr):\n    non_zero = [x for x in arr if x != 0]\n    zeros = [x for x in arr if x == 0]\n    return non_zero + zeros\n```"
+    },
+    {
+      "pos": 106,
+      "id": "420",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.96,
+      "credits": 0.13550676451077942,
+      "raw_content": "```python\ndef cube_Sum(n):\n    total = 0\n    for i in range(1, n + 1):\n        even_number = 2 * i\n        total += even_number ** 3\n    return total\n```"
+    },
+    {
+      "pos": 107,
+      "id": "247",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.473,
+      "credits": 0.14545180762852403,
+      "raw_content": "```python\ndef lps(s):\n    \"\"\"\n    Find the longest palindromic subsequence in the given string.\n    \n    Uses dynamic programming where dp[i][j] represents the length of the\n    longest palindromic subsequence in the substring s[i:j+1].\n    \n    Time complexity: O(n^2)\n    Space complexity: O(n^2)\n    \"\"\"\n    n = len(s)\n    if n == 0:\n        return 0\n    \n    # Create a 2D DP table initialized to 0\n    dp = [[0] * n for _ in range(n)]\n    \n    # Every single character is a palindrome of length 1\n    for i in range(n):\n        dp[i][i] = 1\n    \n    # Fill the table for substrings of length 2 and more\n    # cl is the current length of the substring being considered\n    for cl in range(2, n + 1):\n        for i in range(n - cl + 1):\n            j = i + cl - 1\n            \n            if s[i] == s[j]:\n                if cl == 2:\n                    dp[i][j] = 2\n                else:\n                    dp[i][j] = dp[i + 1][j - 1] + 2\n            else:\n                dp[i][j] = max(dp[i + 1][j], dp[i][j - 1])\n    \n    return dp[0][n - 1]\n```"
+    },
+    {
+      "pos": 108,
+      "id": "474",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.608,
+      "credits": 0.13701090547263683,
+      "raw_content": "```python\ndef replace_char(string, old_char, new_char):\n    result = \"\"\n    for char in string:\n        if char == old_char:\n            result += new_char\n        else:\n            result += char\n    return result\n```"
+    },
+    {
+      "pos": 109,
+      "id": "149",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.181,
+      "credits": 0.13767703648424545,
+      "raw_content": "```python\ndef longest_subseq_with_diff_one(arr, n):\n    dp = [1] * n\n    \n    for i in range(1, n):\n        for j in range(i):\n            if abs(arr[i] - arr[j]) == 1:\n                dp[i] = max(dp[i], dp[j] + 1)\n    \n    return max(dp) if dp else 0\n```"
+    },
+    {
+      "pos": 110,
+      "id": "510",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpxdrdlkmb.py\", line 27, in <module>\n    assert no_of_subsequences([1,2,3,4], 10) == 11\nAssertionError\n",
+      "e2e_s": 23.054,
+      "credits": 0.14702196517412938,
+      "raw_content": "```python\ndef no_of_subsequences(arr, k):\n    n = len(arr)\n    dp = [[0] * (k + 1) for _ in range(n + 1)]\n    \n    for i in range(n + 1):\n        dp[i][0] = 0\n    for j in range(1, k + 1):\n        dp[0][j] = 1\n    \n    for i in range(1, n + 1):\n        for j in range(1, k + 1):\n            dp[i][j] = dp[i-1][j]\n            if arr[i-1] <= j // max(1, arr[i-1]) or (arr[i-1] > 0 and j >= arr[i-1] and arr[i-1] * (j // arr[i-1]) < j):\n                if arr[i-1] > 0 and j % arr[i-1] == 0:\n                    dp[i][j] += dp[i-1][j // arr[i-1]]\n                elif arr[i-1] > 0:\n                    dp[i][j] += dp[i-1][j // arr[i-1] + 1]\n    \n    return dp[n][k] - 1\n```\n```python\ndef no_of_subsequences(arr, k):\n    \"\"\"\n    Find the number of subsequences having product smaller than k.\n    \n    Uses two pointers approach for efficient counting.\n    \"\"\"\n    if k <= 1:\n        return 0\n    \n    n = len(arr)\n    count = 0\n    product = 1\n    left = 0\n    \n    for right in range(n):\n        product *= arr[right]\n        \n        while product >= k and left <= right:\n            product //= arr[left]\n            left += 1\n        \n        # All subsequences ending at 'right' and starting from 'left' to 'right'\n        count += (right - left + 1)\n    \n    return count\n```"
+    },
+    {
+      "pos": 111,
+      "id": "363",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.318,
+      "credits": 0.1365189535655058,
+      "raw_content": "```python\ndef add_K_element(test_list, K):\n    return [tuple(ele + K for ele in t) for t in test_list]\n```"
+    },
+    {
+      "pos": 112,
+      "id": "296",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.835,
+      "credits": 0.1455318407960199,
+      "raw_content": "```python\ndef get_Inv_Count(arr, n):\n    def merge_sort(arr, temp, left, right):\n        inv_count = 0\n        if left < right:\n            mid = (left + right) // 2\n            inv_count += merge_sort(arr, temp, left, mid)\n            inv_count += merge_sort(arr, temp, mid + 1, right)\n            inv_count += merge(arr, temp, left, mid, right)\n        return inv_count\n    \n    def merge(arr, temp, left, mid, right):\n        i = left\n        j = mid + 1\n        k = left\n        inv_count = 0\n        \n        while i <= mid and j <= right:\n            if arr[i] <= arr[j]:\n                temp[k] = arr[i]\n                i += 1\n            else:\n                temp[k] = arr[j]\n                inv_count += (mid - i + 1)\n                j += 1\n            k += 1\n        \n        while i <= mid:\n            temp[k] = arr[i]\n            i += 1\n            k += 1\n        \n        while j <= right:\n            temp[k] = arr[j]\n            j += 1\n            k += 1\n        \n        for idx in range(left, right + 1):\n            arr[idx] = temp[idx]\n        \n        return inv_count\n    \n    temp = [0] * n\n    return merge_sort(arr, temp, 0, n - 1)\n```"
+    },
+    {
+      "pos": 113,
+      "id": "478",
+      "correct": true,
+      "error": "",
+      "e2e_s": 14.86,
+      "credits": 0.13613762686567166,
+      "raw_content": "```python\ndef remove_lowercase(s):\n    return ''.join(c for c in s if not c.islower())\n```"
+    },
+    {
+      "pos": 114,
+      "id": "361",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.546,
+      "credits": 0.13526197844112772,
+      "raw_content": "```python\ndef remove_empty(lst):\n    return [item for item in lst if item != []]\n```"
+    },
+    {
+      "pos": 115,
+      "id": "177",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpc82ei0e1.py\", line 27, in <module>\n    assert answer(3,8) == (3,6)\nAssertionError\n",
+      "e2e_s": 12.059,
+      "credits": 0.14574610779436156,
+      "raw_content": "```python\nfrom math import gcd\n\ndef lcm(a, b):\n    return abs(a * b) // gcd(a, b)\n\ndef answer(low, high):\n    \"\"\"\n    Find two distinct positive integers such that their LCM lies within [low, high].\n    \n    Returns a tuple (a, b) where a < b and low <= lcm(a, b) <= high.\n    \"\"\"\n    # Try consecutive integers first: lcm(n, n+1) = n*(n+1)\n    for n in range(1, high):\n        l = n * (n + 1)\n        if low <= l <= high:\n            return (n, n + 1)\n    \n    # Try pairs where one divides the other: lcm(n, k*n) = k*n\n    for n in range(1, high):\n        for k in range(2, high // n + 1):\n            l = k * n\n            if low <= l <= high:\n                return (n, k * n)\n    \n    return None\n```"
+    },
+    {
+      "pos": 116,
+      "id": "39",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.159,
+      "credits": 0.143239184079602,
+      "raw_content": "```python\nfrom collections import Counter\nimport heapq\n\ndef rearange_string(s):\n    if not s:\n        return \"\"\n    \n    # Count frequency of each character\n    counter = Counter(s)\n    \n    # Use a max heap (negated count for min heap behavior)\n    heap = [(-count, char) for char, count in counter.items()]\n    heapq.heapify(heap)\n    \n    result = []\n    prev_count, prev_char = 0, ''\n    \n    while heap:\n        count, char = heapq.heappop(heap)\n        result.append(char)\n        \n        # Increment count (since it's negative, we add 1)\n        count += 1\n        \n        # Push the previous character back if it still has remaining count\n        if prev_count < 0:\n            heapq.heappush(heap, (prev_count, prev_char))\n        \n        # Update previous character and count\n        prev_count, prev_char = count, char\n    \n    # Check if rearrangement is valid (no adjacent duplicates)\n    rearranged = ''.join(result)\n    for i in range(1, len(rearranged)):\n        if rearranged[i] == rearranged[i-1]:\n            return \"\"\n    \n    return rearranged\n```"
+    },
+    {
+      "pos": 117,
+      "id": "128",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.798,
+      "credits": 0.13675669651741293,
+      "raw_content": "```python\ndef long_words(n, sentence):\n    words = sentence.split()\n    return [word for word in words if len(word) > n]\n```"
+    },
+    {
+      "pos": 118,
+      "id": "493",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmplr0xuuy6.py\", line 60, in <module>\n    assert calculate_polygons(1,1, 4, 4, 3)==[[(-5.0, -4.196152422706632), (-5.0, -0.7320508075688767), (-2.0, 1.0), (1.0, -0.7320508075688767), (1.0, -4.196152422706632), (-2.0, -5.928203230275509), (-5.0, -4.196152422706632)], [",
+      "e2e_s": 12.034,
+      "credits": 0.18102853399668328,
+      "raw_content": "```python\nimport math\n\ndef calculate_polygons(x, y, radius, rows, cols):\n    \"\"\"\n    Calculate a grid of hexagon coordinates.\n    \n    Args:\n        x, y: Starting position (center of first hexagon)\n        radius: Radius of each hexagon\n        rows: Number of rows\n        cols: Number of columns\n    \n    Returns:\n        List of lists containing 7 tuples (x, y) coordinates for each hexagon\n    \"\"\"\n    # Hexagon geometry\n    # Height of a hexagon\n    h = math.sqrt(3) * radius\n    # Width of a hexagon (flat-top orientation)\n    w = 2 * radius\n    \n    # Horizontal distance between hexagon centers\n    horiz_dist = w * 0.75\n    # Vertical distance between hexagon centers\n    vert_dist = h\n    \n    # Calculate offset from center to leftmost point for first hexagon\n    # The leftmost x-coordinate when center is at (x, y)\n    start_x = x - radius\n    \n    result = []\n    \n    for row in range(rows):\n        for col in range(cols):\n            # Calculate center of this hexagon\n            cx = start_x + col * horiz_dist\n            \n            # Offset odd columns down by half the height\n            if col % 2 == 1:\n                cy = y + row * vert_dist + vert_dist / 2\n            else:\n                cy = y + row * vert_dist\n            \n            # Generate 6 vertices of the hexagon (pointy-top orientation)\n            # Starting from the leftmost point and going counterclockwise\n            vertices = []\n            for i in range(6):\n                angle = math.pi + i * math.pi / 3\n                vx = cx + radius * math.cos(angle)\n                vy = cy + radius * math.sin(angle)\n                vertices.append((vx, vy))\n            \n            # Add the first vertex at the end to close the polygon\n            vertices.append(vertices[0])\n            \n            result.append(vertices)\n    \n    return result\n```"
+    },
+    {
+      "pos": 119,
+      "id": "172",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.392,
+      "credits": 0.1348170945273632,
+      "raw_content": "```python\ndef count_occurance(s):\n    return s.count('std')\n```"
+    },
+    {
+      "pos": 120,
+      "id": "216",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.617,
+      "credits": 0.1374651990049751,
+      "raw_content": "```python\ndef check_subset_list(list1, list2):\n    \"\"\"\n    Check if nested list list2 is a subset of nested list list1.\n    Each element of list2 must be present as an element in list1.\n    \"\"\"\n    return all(elem in list1 for elem in list2)\n```"
+    },
+    {
+      "pos": 121,
+      "id": "148",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.331,
+      "credits": 0.13963077114427863,
+      "raw_content": "```python\ndef sum_digits_twoparts(n):\n    def digit_sum(x):\n        return sum(int(d) for d in str(x))\n    \n    max_sum = 0\n    for i in range(1, n):\n        current_sum = digit_sum(i) + digit_sum(n - i)\n        if current_sum > max_sum:\n            max_sum = current_sum\n    \n    return max_sum\n```"
+    },
+    {
+      "pos": 122,
+      "id": "44",
+      "correct": true,
+      "error": "",
+      "e2e_s": 30.63,
+      "credits": 0.13696383416252073,
+      "raw_content": "```python\nimport re\n\ndef text_match_string(text):\n    if re.match(r'^\\w+', text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'\n```"
+    },
+    {
+      "pos": 123,
+      "id": "119",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.58,
+      "credits": 0.14033928358208955,
+      "raw_content": "```python\ndef search(arr, n):\n    left, right = 0, n - 1\n    \n    while left < right:\n        mid = left + (right - left) // 2\n        \n        if mid % 2 == 1:\n            mid -= 1\n        \n        if mid + 1 < n and arr[mid] == arr[mid + 1]:\n            left = mid + 2\n        else:\n            right = mid\n    \n    return arr[left]\n```"
+    },
+    {
+      "pos": 124,
+      "id": "301",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp5u0xbjo0.py\", line 7, in <module>\n    assert dict_depth({'a':1, 'b': {'c':'python'}})==2\nAssertionError\n",
+      "e2e_s": 2.336,
+      "credits": 0.13548558540630184,
+      "raw_content": "```python\ndef dict_depth(d):\n    if not isinstance(d, dict) or not d:\n        return 1\n    return 1 + max(dict_depth(v) for v in d.values())\n```"
+    },
+    {
+      "pos": 125,
+      "id": "378",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.98,
+      "credits": 0.13685791542288556,
+      "raw_content": "```python\ndef move_first(lst):\n    if not lst:\n        return lst\n    return [lst[-1]] + lst[:-1]\n```"
+    },
+    {
+      "pos": 126,
+      "id": "391",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.546,
+      "credits": 0.13798306301824212,
+      "raw_content": "```python\ndef convert_list_dictionary(keys, middle_keys, values):\n    result = []\n    for i in range(len(keys)):\n        nested_dict = {middle_keys[i]: values[i]}\n        result.append({keys[i]: nested_dict})\n    return result\n```"
+    },
+    {
+      "pos": 127,
+      "id": "387",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.143,
+      "credits": 0.14079117081260364,
+      "raw_content": "```python\ndef even_or_odd(hex_string):\n    \"\"\"\n    Check whether a hexadecimal number is even or odd.\n    \n    Args:\n        hex_string: A string representing a hexadecimal number\n    \n    Returns:\n        \"Even\" if the number is even, \"Odd\" if the number is odd\n    \"\"\"\n    # The last digit determines if the number is even or odd\n    # In hexadecimal, 0, 2, 4, 6, 8, A, C, E are even\n    # 1, 3, 5, 7, 9, B, D, F are odd\n    last_digit = hex_string[-1].upper()\n    even_digits = {'0', '2', '4', '6', '8', 'A', 'C', 'E'}\n    \n    if last_digit in even_digits:\n        return \"Even\"\n    else:\n        return \"Odd\"\n```"
+    },
+    {
+      "pos": 128,
+      "id": "346",
+      "correct": true,
+      "error": "",
+      "e2e_s": 20.05,
+      "credits": 0.14674884742951907,
+      "raw_content": "```python\ndef zigzag(n, k):\n    \"\"\"\n    Compute the Entringer number e(n, k).\n    \n    Entringer numbers arise in the enumeration of alternating permutations.\n    They can be defined recursively:\n    e(0, 0) = 1\n    e(n, 0) = 0 for n > 0\n    e(n, k) = e(n, k-1) + e(n-1, n-k) for 0 < k <= n\n    \"\"\"\n    if n == 0 and k == 0:\n        return 1\n    if k == 0:\n        return 0\n    if k > n:\n        return 0\n    \n    # Use dynamic programming to compute the value\n    dp = [[0] * (n + 1) for _ in range(n + 1)]\n    dp[0][0] = 1\n    \n    for i in range(1, n + 1):\n        for j in range(1, i + 1):\n            dp[i][j] = dp[i][j-1] + dp[i-1][i-j]\n    \n    return dp[n][k]\n```"
+    },
+    {
+      "pos": 129,
+      "id": "266",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.204,
+      "credits": 0.1342568656716418,
+      "raw_content": "```python\ndef lateralsurface_cube(l):\n    return 4 * l * l\n```"
+    },
+    {
+      "pos": 130,
+      "id": "213",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.349,
+      "credits": 0.13605994361525706,
+      "raw_content": "```python\ndef concatenate_strings(tuple1, tuple2):\n    return tuple(a + b for a, b in zip(tuple1, tuple2))\n```"
+    },
+    {
+      "pos": 131,
+      "id": "340",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.835,
+      "credits": 0.13567389718076286,
+      "raw_content": "```python\ndef sum_three_smallest_nums(nums):\n    positive_nums = [n for n in nums if n > 0]\n    positive_nums.sort()\n    return sum(positive_nums[:3])\n```"
+    },
+    {
+      "pos": 132,
+      "id": "245",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.384,
+      "credits": 0.14553655721393033,
+      "raw_content": "```python\ndef max_sum(arr, n):\n    if n == 0:\n        return 0\n    if n == 1:\n        return arr[0]\n    \n    # Compute LIS sums (increasing part)\n    lis_sum = [0] * n\n    for i in range(n):\n        lis_sum[i] = arr[i]\n        for j in range(i):\n            if arr[j] < arr[i]:\n                lis_sum[i] = max(lis_sum[i], lis_sum[j] + arr[i])\n    \n    # Compute LDS sums (decreasing part) from right to left\n    lds_sum = [0] * n\n    for i in range(n - 1, -1, -1):\n        lds_sum[i] = arr[i]\n        for j in range(i + 1, n):\n            if arr[j] < arr[i]:\n                lds_sum[i] = max(lds_sum[i], lds_sum[j] + arr[i])\n    \n    # Find maximum bitonic sum\n    max_bitonic = 0\n    for i in range(n):\n        # Bitonic sum at i = lis_sum[i] + lds_sum[i] - arr[i]\n        # (subtract arr[i] once as it's counted in both)\n        max_bitonic = max(max_bitonic, lis_sum[i] + lds_sum[i] - arr[i])\n    \n    return max_bitonic\n```"
+    },
+    {
+      "pos": 133,
+      "id": "84",
+      "correct": true,
+      "error": "",
+      "e2e_s": 17.615,
+      "credits": 0.1419116616915423,
+      "raw_content": "```python\ndef sequence(n):\n    if n <= 0:\n        return 0\n    if n == 1:\n        return 1\n    \n    # Initialize sequence array\n    seq = [0] * (n + 1)\n    seq[1] = 1\n    seq[2] = 1\n    \n    # Newman-Conway sequence: P(n) = P(P(n-1)) + P(n - P(n-1))\n    for i in range(3, n + 1):\n        seq[i] = seq[seq[i - 1]] + seq[i - seq[i - 1]]\n    \n    return seq[n]\n```"
+    },
+    {
+      "pos": 134,
+      "id": "452",
+      "correct": true,
+      "error": "",
+      "e2e_s": 15.603,
+      "credits": 0.1379359983416252,
+      "raw_content": "Looking at the test cases:\n- `loss_amount(1500, 1200)` → None (1500 > 1200, no loss)\n- `loss_amount(100, 200)` → 100 (100 < 200, loss of 100)\n- `loss_amount(2000, 5000)` → 3000 (2000 < 5000, loss of 3000)\n\nThe function returns the difference when the first value is less than the second (loss scenario), otherwise returns None.\n```python\ndef loss_amount(amount1, amount2):\n    if amount1 < amount2:\n        return amount2 - amount1\n    return None\n```"
+    },
+    {
+      "pos": 135,
+      "id": "503",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.201,
+      "credits": 0.13618705140961856,
+      "raw_content": "```python\ndef add_consecutive_nums(nums):\n    return [nums[i] + nums[i + 1] for i in range(len(nums) - 1)]\n```"
+    },
+    {
+      "pos": 136,
+      "id": "137",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.524,
+      "credits": 0.1362647247097844,
+      "raw_content": "```python\ndef zero_count(arr):\n    if not arr:\n        return 0.0\n    zero_count = arr.count(0)\n    return round(zero_count / len(arr), 2)\n```"
+    },
+    {
+      "pos": 137,
+      "id": "485",
+      "correct": true,
+      "error": "",
+      "e2e_s": 22.896,
+      "credits": 0.13701088888888893,
+      "raw_content": "```python\ndef largest_palindrome(arr, n):\n    def is_palindrome(num):\n        s = str(num)\n        return s == s[::-1]\n    \n    palindromes = [x for x in arr if is_palindrome(x)]\n    \n    if not palindromes:\n        return -1\n    \n    return max(palindromes)\n```"
+    },
+    {
+      "pos": 138,
+      "id": "286",
+      "correct": true,
+      "error": "",
+      "e2e_s": 16.034,
+      "credits": 0.13986847097844116,
+      "raw_content": "```python\ndef max_sub_array_sum_repeated(arr, n, k):\n    def kadane(a):\n        max_sum = curr = a[0]\n        for x in a[1:]:\n            curr = max(x, curr + x)\n            max_sum = max(max_sum, curr)\n        return max_sum\n    \n    total = sum(arr)\n    \n    if k == 1:\n        return kadane(arr)\n    \n    doubled = arr + arr\n    max_kadane_doubled = kadane(doubled)\n    \n    if total > 0:\n        return max_kadane_doubled + (k - 2) * total\n    else:\n        return max_kadane_doubled\n```"
+    },
+    {
+      "pos": 139,
+      "id": "145",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.239,
+      "credits": 0.13528080099502487,
+      "raw_content": "```python\ndef max_Abs_Diff(arr, n):\n    if n <= 1:\n        return 0\n    return max(arr) - min(arr)\n```"
+    },
+    {
+      "pos": 140,
+      "id": "310",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpjutr7tuh.py\", line 4, in <module>\n    assert string_to_tuple(\"python 3.0\")==('p', 'y', 't', 'h', 'o', 'n', '3', '.', '0')\nAssertionError\n",
+      "e2e_s": 2.662,
+      "credits": 0.13463349253731344,
+      "raw_content": "```python\ndef string_to_tuple(s):\n    return tuple(s)\n```"
+    },
+    {
+      "pos": 141,
+      "id": "230",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.131,
+      "credits": 0.13434866832504147,
+      "raw_content": "```python\ndef replace_blank(text, char):\n    return text.replace(' ', char)\n```"
+    },
+    {
+      "pos": 142,
+      "id": "309",
+      "correct": true,
+      "error": "",
+      "e2e_s": 15.269,
+      "credits": 0.1360905489220564,
+      "raw_content": "```python\ndef maximum(a, b):\n    if a >= b:\n        return a\n    return b\n```"
+    },
+    {
+      "pos": 143,
+      "id": "215",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.776,
+      "credits": 0.13711447429519075,
+      "raw_content": "```python\ndef decode_list(lst):\n    result = []\n    for item in lst:\n        if isinstance(item, list):\n            count, value = item\n            result.extend([value] * count)\n        else:\n            result.append(item)\n    return result\n```"
+    },
+    {
+      "pos": 144,
+      "id": "438",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmppeq6d3pf.py\", line 17, in <module>\n    assert count_bidirectional([(5, 6), (1, 2), (6, 5), (9, 1), (6, 5), (2, 1)] ) == '3'\nAssertionError\n",
+      "e2e_s": 18.229,
+      "credits": 0.141504456053068,
+      "raw_content": "```python\ndef count_bidirectional(tuples_list):\n    count = 0\n    seen = set()\n    \n    for i, (a, b) in enumerate(tuples_list):\n        if i in seen:\n            continue\n        for j, (c, d) in enumerate(tuples_list):\n            if i != j and j not in seen and (a, b) == (d, c):\n                count += 2\n                seen.add(i)\n                seen.add(j)\n                break\n    \n    return str(count)\n```"
+    },
+    {
+      "pos": 145,
+      "id": "397",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.577,
+      "credits": 0.1347653001658375,
+      "raw_content": "```python\ndef median_numbers(a, b, c):\n    numbers = sorted([a, b, c])\n    return float(numbers[1])\n```"
+    },
+    {
+      "pos": 146,
+      "id": "81",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.065,
+      "credits": 0.13720392703150913,
+      "raw_content": "```python\ndef zip_tuples(t1, t2):\n    result = []\n    for i in range(len(t1)):\n        result.append((t1[i], t2[i % len(t2)]))\n    return result\n```"
+    },
+    {
+      "pos": 147,
+      "id": "271",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.587,
+      "credits": 0.13831256218905474,
+      "raw_content": "```python\ndef even_Power_Sum(n):\n    \"\"\"\n    Find the sum of fifth power of first n even natural numbers.\n    \n    The first n even natural numbers are: 2, 4, 6, ..., 2n\n    This function calculates: 2^5 + 4^5 + 6^5 + ... + (2n)^5\n    \"\"\"\n    total = 0\n    for i in range(1, n + 1):\n        even_num = 2 * i\n        total += even_num ** 5\n    return total\n```"
+    },
+    {
+      "pos": 148,
+      "id": "263",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.196,
+      "credits": 0.13785361194029852,
+      "raw_content": "```python\ndef merge_dict(dict1, dict2):\n    result = {}\n    result.update(dict2)\n    result.update(dict1)\n    return result\n```"
+    },
+    {
+      "pos": 149,
+      "id": "57",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.093,
+      "credits": 0.1382348888888889,
+      "raw_content": "```python\ndef find_Max_Num(digits, n):\n    \"\"\"\n    Find the largest number that can be formed with the given digits.\n    \n    Args:\n        digits: List of digits\n        n: Number of digits in the list\n    \n    Returns:\n        The largest number that can be formed\n    \"\"\"\n    # Sort digits in descending order\n    sorted_digits = sorted(digits, reverse=True)\n    \n    # Convert to number\n    result = 0\n    for digit in sorted_digits:\n        result = result * 10 + digit\n    \n    return result\n```"
+    },
+    {
+      "pos": 150,
+      "id": "35",
+      "correct": true,
+      "error": "",
+      "e2e_s": 4.081,
+      "credits": 0.13429217412935326,
+      "raw_content": "```python\ndef find_rect_num(n):\n    return n * (n + 1)\n```"
+    },
+    {
+      "pos": 151,
+      "id": "67",
+      "correct": true,
+      "error": "",
+      "e2e_s": 24.899,
+      "credits": 0.1473349850746269,
+      "raw_content": "```python\ndef bell_number(n):\n    \"\"\"Calculate the Bell number B(n) - the number of ways to partition a set of n elements.\"\"\"\n    if n < 0:\n        raise ValueError(\"n must be non-negative\")\n    \n    bell = [0] * (n + 1)\n    bell[0] = 1\n    \n    for i in range(1, n + 1):\n        bell[i] = 0\n        for j in range(i):\n            bell[i] += bell[j] * _binomial(i - 1, j)\n    \n    return bell[n]\n\n\ndef _binomial(n, k):\n    \"\"\"Calculate binomial coefficient C(n, k).\"\"\"\n    if k < 0 or k > n:\n        return 0\n    if k == 0 or k == n:\n        return 1\n    \n    k = min(k, n - k)\n    result = 1\n    for i in range(k):\n        result = result * (n - i) // (i + 1)\n    \n    return result\n```"
+    },
+    {
+      "pos": 152,
+      "id": "89",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.177,
+      "credits": 0.1340709104477612,
+      "raw_content": "```python\ndef closest_num(n):\n    return n - 1\n```"
+    },
+    {
+      "pos": 153,
+      "id": "440",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.812,
+      "credits": 0.13890342620232174,
+      "raw_content": "```python\nimport re\n\ndef find_adverb_position(sentence):\n    \"\"\"Find all adverbs and their positions in a given sentence.\"\"\"\n    pattern = r'\\b\\w+ly\\b'\n    match = re.search(pattern, sentence)\n    if match:\n        return (match.start(), match.end(), match.group())\n    return None\n```"
+    },
+    {
+      "pos": 154,
+      "id": "469",
+      "correct": true,
+      "error": "",
+      "e2e_s": 10.549,
+      "credits": 0.14269545107794362,
+      "raw_content": "```python\ndef max_profit(prices, k):\n    n = len(prices)\n    if n <= 1 or k == 0:\n        return 0\n    \n    # If k >= n/2, we can make all profitable transactions\n    if k >= n // 2:\n        profit = 0\n        for i in range(1, n):\n            if prices[i] > prices[i-1]:\n                profit += prices[i] - prices[i-1]\n        return profit\n    \n    # dp[i][j] = max profit using at most i transactions up to day j\n    dp = [[0] * n for _ in range(k + 1)]\n    \n    for t in range(1, k + 1):\n        max_diff = -prices[0]\n        for d in range(1, n):\n            dp[t][d] = max(dp[t][d-1], prices[d] + max_diff)\n            max_diff = max(max_diff, dp[t-1][d] - prices[d])\n    \n    return dp[k][n-1]\n```"
+    },
+    {
+      "pos": 155,
+      "id": "498",
+      "correct": true,
+      "error": "",
+      "e2e_s": 14.258,
+      "credits": 0.13460759038142622,
+      "raw_content": "```python\ndef gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n```"
+    },
+    {
+      "pos": 156,
+      "id": "316",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.857,
+      "credits": 0.1387080281923715,
+      "raw_content": "```python\ndef find_last_occurrence(arr, target):\n    left, right = 0, len(arr) - 1\n    result = -1\n    \n    while left <= right:\n        mid = left + (right - left) // 2\n        \n        if arr[mid] == target:\n            result = mid\n            left = mid + 1\n        elif arr[mid] < target:\n            left = mid + 1\n        else:\n            right = mid - 1\n    \n    return result\n```"
+    },
+    {
+      "pos": 157,
+      "id": "43",
+      "correct": true,
+      "error": "",
+      "e2e_s": 20.706,
+      "credits": 0.1381690248756219,
+      "raw_content": "```python\nimport re\n\ndef text_match(text):\n    pattern = r'^[a-z]+_[a-z]+$'\n    if re.match(pattern, text):\n        return 'Found a match!'\n    return 'Not matched!'\n```"
+    },
+    {
+      "pos": 158,
+      "id": "208",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.315,
+      "credits": 0.13675198673300165,
+      "raw_content": "```python\nimport re\n\ndef is_decimal(text):\n    pattern = r'^\\d+\\.\\d{2}$'\n    return bool(re.match(pattern, text))\n```"
+    },
+    {
+      "pos": 159,
+      "id": "206",
+      "correct": true,
+      "error": "",
+      "e2e_s": 7.208,
+      "credits": 0.13863745107794362,
+      "raw_content": "```python\ndef concatenate_elements(tup):\n    result = []\n    for i in range(len(tup) - 1):\n        result.append(tup[i] + tup[i + 1])\n    return tuple(result)\n```"
+    },
+    {
+      "pos": 160,
+      "id": "416",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpgqtbh9hs.py\", line 12, in <module>\n    assert breakSum(12) == 13\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpgqtbh9hs.py\", line 9, in breakSum\n    broken = breakSum(part) + breakSum(part) + breakSum(n - 2 * part)\n  File \"/var/folders/rs/xfv2gn714f76",
+      "e2e_s": 10.153,
+      "credits": 0.14165747263681594,
+      "raw_content": "Looking at this problem, I need to find the maximum sum when recursively dividing a number into three parts.\n\nLet me analyze the pattern:\n- For n, we can either keep it as is, or break it into n//3, n//3, and n - 2*(n//3)\n- We recursively find the max sum for each part and add them\n\nFor n=12: break into 4,4,4 → each 4 breaks into 1,1,2 → 1+1+2=4, so 4+4+4=12, but we can also not break 4, getting 4+4+5=13\n\nLet me implement the solution:\n```python\ndef breakSum(n):\n    if n == 0:\n        return 0\n    \n    # Option 1: Don't break, keep n as is\n    # Option 2: Break into three parts and recursively find max\n    part = n // 3\n    broken = breakSum(part) + breakSum(part) + breakSum(n - 2 * part)\n    \n    return max(n, broken)\n```"
+    },
+    {
+      "pos": 161,
+      "id": "250",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.261,
+      "credits": 0.13544087728026535,
+      "raw_content": "```python\ndef count_X(tup, x):\n    return tup.count(x)\n```"
+    },
+    {
+      "pos": 162,
+      "id": "281",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.219,
+      "credits": 0.13444282421227197,
+      "raw_content": "```python\ndef all_unique(lst):\n    return len(lst) == len(set(lst))\n```"
+    },
+    {
+      "pos": 163,
+      "id": "139",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.306,
+      "credits": 0.13468056384742952,
+      "raw_content": "```python\ndef circle_circumference(radius):\n    return 2 * 3.1415 * radius\n```"
+    },
+    {
+      "pos": 164,
+      "id": "294",
+      "correct": true,
+      "error": "",
+      "e2e_s": 31.606,
+      "credits": 0.14203407960199005,
+      "raw_content": "```python\ndef max_val(heterogeneous_list):\n    \"\"\"\n    Find the maximum value in a given heterogeneous list.\n    \n    Args:\n        heterogeneous_list: A list containing mixed types (strings, integers, etc.)\n    \n    Returns:\n        The maximum numeric value found in the list\n    \"\"\"\n    max_value = None\n    for item in heterogeneous_list:\n        if isinstance(item, (int, float)) and not isinstance(item, bool):\n            if max_value is None or item > max_value:\n                max_value = item\n    return max_value\n```"
+    },
+    {
+      "pos": 165,
+      "id": "16",
+      "correct": true,
+      "error": "",
+      "e2e_s": 16.874,
+      "credits": 0.13766293366500829,
+      "raw_content": "```python\nimport re\n\ndef text_lowercase_underscore(text):\n    pattern = r'^[a-z]+_[a-z]+$'\n    if re.match(pattern, text):\n        return 'Found a match!'\n    else:\n        return 'Not matched!'\n```"
+    },
+    {
+      "pos": 166,
+      "id": "69",
+      "correct": true,
+      "error": "",
+      "e2e_s": 16.933,
+      "credits": 0.13682728358208956,
+      "raw_content": "```python\ndef is_sublist(main_list, sublist):\n    n = len(sublist)\n    if n == 0:\n        return True\n    if n > len(main_list):\n        return False\n    for i in range(len(main_list) - n + 1):\n        if main_list[i:i+n] == sublist:\n            return True\n    return False\n```"
+    },
+    {
+      "pos": 167,
+      "id": "447",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.937,
+      "credits": 0.13529964013266998,
+      "raw_content": "```python\ndef cube_nums(nums):\n    return list(map(lambda x: x ** 3, nums))\n```"
+    },
+    {
+      "pos": 168,
+      "id": "415",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmp33zjam0l.py\", line 34, in <module>\n    assert max_Product([0,-1,-2,-4,5,0,-6]) == (-4,-6)\nAssertionError\n",
+      "e2e_s": 36.189,
+      "credits": 0.15108709121061362,
+      "raw_content": "```python\ndef max_Product(arr):\n    \"\"\"\n    Find a pair with the highest product from a given array of integers.\n    \n    Args:\n        arr: List of integers\n        \n    Returns:\n        Tuple of two integers that produce the highest product\n    \"\"\"\n    if len(arr) < 2:\n        return None\n    \n    # Sort the array\n    arr_sorted = sorted(arr)\n    \n    # The highest product can come from either:\n    # 1. Two largest positive numbers (last two elements after sorting)\n    # 2. Two smallest negative numbers (first two elements after sorting, if both negative)\n    \n    # Product of two largest numbers\n    product1 = arr_sorted[-1] * arr_sorted[-2]\n    \n    # Product of two smallest numbers (could be negative * negative = positive)\n    product2 = arr_sorted[0] * arr_sorted[1]\n    \n    # Return the pair with the higher product\n    if product1 >= product2:\n        return (arr_sorted[-2], arr_sorted[-1])\n    else:\n        return (arr_sorted[0], arr_sorted[1])\n```"
+    },
+    {
+      "pos": 169,
+      "id": "339",
+      "correct": true,
+      "error": "",
+      "e2e_s": 15.126,
+      "credits": 0.14120791873963515,
+      "raw_content": "```python\ndef find_Divisor(l, r):\n    if l == r:\n        return l\n    return 2\n```"
+    },
+    {
+      "pos": 170,
+      "id": "466",
+      "correct": true,
+      "error": "",
+      "e2e_s": 17.787,
+      "credits": 0.13687907131011612,
+      "raw_content": "```python\ndef find_peak(arr, n):\n    left, right = 0, n - 1\n    \n    while left < right:\n        mid = (left + right) // 2\n        \n        if arr[mid] > arr[mid + 1]:\n            right = mid\n        else:\n            left = mid + 1\n    \n    return left\n```"
+    },
+    {
+      "pos": 171,
+      "id": "509",
+      "correct": true,
+      "error": "",
+      "e2e_s": 20.943,
+      "credits": 0.14879678772802654,
+      "raw_content": "Looking at the test cases:\n- `average_Odd(9)`: odd numbers 1,3,5,7,9 → average = (1+3+5+7+9)/5 = 25/5 = 5 ✓\n- `average_Odd(5)`: odd numbers 1,3,5 → average = (1+3+5)/3 = 9/3 = 3 ✓\n- `average_Odd(11)`: odd numbers 1,3,5,7,9,11 → average = (1+3+5+7+9+11)/6 = 36/6 = 6 ✓\n```python\ndef average_Odd(n):\n    \"\"\"\n    Find the average of odd numbers from 1 to n (inclusive), where n is an odd number.\n    \n    The sum of odd numbers from 1 to n is equal to the square of the count of odd numbers.\n    For odd numbers 1 to n, there are (n+1)//2 odd numbers.\n    \n    Sum = count^2 = ((n+1)//2)^2\n    Average = Sum / count = count = (n+1)//2\n    \"\"\"\n    count = (n + 1) // 2\n    return count\n```\n\nThe function uses a mathematical property: the average of consecutive odd numbers from 1 to n (where n is odd) equals the count of those odd numbers, which is `(n+1)//2`."
+    },
+    {
+      "pos": 172,
+      "id": "442",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.525,
+      "credits": 0.13647892537313433,
+      "raw_content": "```python\ndef positive_count(arr):\n    if not arr:\n        return 0.0\n    positive = sum(1 for x in arr if x > 0)\n    return round(positive / len(arr), 2)\n```"
+    },
+    {
+      "pos": 173,
+      "id": "233",
+      "correct": false,
+      "error": "Traceback (most recent call last):\n  File \"<string>\", line 12, in <module>\n  File \"/var/folders/rs/xfv2gn714f76plq7qd9y5gbm0000gn/T/tmpmxdjesmp.py\", line 6, in <module>\n    assert lateralsuface_cylinder(10,5)==314.15000000000003\nAssertionError\n",
+      "e2e_s": 2.25,
+      "credits": 0.13501010613598674,
+      "raw_content": "```python\nimport math\n\ndef lateralsuface_cylinder(r, h):\n    return 2 * math.pi * r * h\n```"
+    },
+    {
+      "pos": 174,
+      "id": "91",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.634,
+      "credits": 0.135167815920398,
+      "raw_content": "```python\ndef find_substring(strings, substring):\n    for s in strings:\n        if substring in s:\n            return True\n    return False\n```"
+    },
+    {
+      "pos": 175,
+      "id": "470",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.266,
+      "credits": 0.13555856218905474,
+      "raw_content": "```python\ndef add_pairwise(t):\n    return tuple(t[i] + t[i+1] for i in range(len(t) - 1))\n```"
+    },
+    {
+      "pos": 176,
+      "id": "12",
+      "correct": true,
+      "error": "",
+      "e2e_s": 12.359,
+      "credits": 0.13582691708126038,
+      "raw_content": "```python\ndef sort_matrix(matrix):\n    return sorted(matrix, key=sum)\n```"
+    },
+    {
+      "pos": 177,
+      "id": "441",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.082,
+      "credits": 0.13422155721393036,
+      "raw_content": "```python\ndef surfacearea_cube(side):\n    return 6 * side ** 2\n```"
+    },
+    {
+      "pos": 178,
+      "id": "267",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.422,
+      "credits": 0.1352690248756219,
+      "raw_content": "```python\ndef square_Sum(n):\n    total = 0\n    for i in range(n):\n        odd = 2 * i + 1\n        total += odd * odd\n    return total\n```"
+    },
+    {
+      "pos": 179,
+      "id": "102",
+      "correct": true,
+      "error": "",
+      "e2e_s": 1.296,
+      "credits": 0.13471586898839136,
+      "raw_content": "```python\ndef snake_to_camel(s):\n    components = s.split('_')\n    return ''.join(word.capitalize() for word in components)\n```"
+    },
+    {
+      "pos": 180,
+      "id": "270",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.88,
+      "credits": 0.13634004145936982,
+      "raw_content": "```python\ndef sum_even_and_even_index(arr, n):\n    total = 0\n    for i in range(0, n, 2):\n        if arr[i] % 2 == 0:\n            total += arr[i]\n    return total\n```"
+    },
+    {
+      "pos": 181,
+      "id": "65",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.267,
+      "credits": 0.1376676434494196,
+      "raw_content": "```python\ndef recursive_list_sum(lst):\n    total = 0\n    for item in lst:\n        if isinstance(item, list):\n            total += recursive_list_sum(item)\n        else:\n            total += item\n    return total\n```"
+    },
+    {
+      "pos": 182,
+      "id": "163",
+      "correct": true,
+      "error": "",
+      "e2e_s": 5.684,
+      "credits": 0.1387550895522388,
+      "raw_content": "```python\nimport math\n\ndef area_polygon(num_sides, side_length):\n    \"\"\"\n    Calculate the area of a regular polygon.\n    \n    Args:\n        num_sides: Number of sides of the polygon\n        side_length: Length of each side\n    \n    Returns:\n        Area of the regular polygon\n    \"\"\"\n    # Area = (n * s^2) / (4 * tan(π/n))\n    # where n is number of sides and s is side length\n    area = (num_sides * side_length ** 2) / (4 * math.tan(math.pi / num_sides))\n    return area\n```"
+    },
+    {
+      "pos": 183,
+      "id": "330",
+      "correct": true,
+      "error": "",
+      "e2e_s": 18.092,
+      "credits": 0.14167629850746272,
+      "raw_content": "```python\nimport re\n\ndef find_char(text):\n    \"\"\"\n    Find all three, four, five characters long words in the given string using regex.\n    \n    Args:\n        text: Input string to search for words\n        \n    Returns:\n        List of words that are 3, 4, or 5 characters long\n    \"\"\"\n    pattern = r'\\b\\w{3,5}\\b'\n    matches = re.findall(pattern, text)\n    return matches\n```"
+    },
+    {
+      "pos": 184,
+      "id": "410",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.743,
+      "credits": 0.1406688225538972,
+      "raw_content": "```python\ndef min_val(lst):\n    \"\"\"\n    Find the minimum value in a given heterogeneous list.\n    \n    Args:\n        lst: A list containing mixed types (strings, integers, etc.)\n        \n    Returns:\n        The minimum numeric value found in the list\n    \"\"\"\n    min_value = None\n    for item in lst:\n        if isinstance(item, (int, float)) and not isinstance(item, bool):\n            if min_value is None or item < min_value:\n                min_value = item\n    return min_value\n```"
+    },
+    {
+      "pos": 185,
+      "id": "484",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.458,
+      "credits": 0.13604582089552236,
+      "raw_content": "```python\ndef remove_matching_tuple(tuple1, tuple2):\n    return [t for t in tuple1 if t not in tuple2]\n```"
+    },
+    {
+      "pos": 186,
+      "id": "358",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.183,
+      "credits": 0.1352172470978441,
+      "raw_content": "```python\ndef moddiv_list(list1, list2):\n    return list(map(lambda x, y: x % y, list1, list2))\n```"
+    },
+    {
+      "pos": 187,
+      "id": "202",
+      "correct": true,
+      "error": "",
+      "e2e_s": 11.771,
+      "credits": 0.1356244825870647,
+      "raw_content": "```python\ndef remove_even(s):\n    return s[::2]\n```"
+    },
+    {
+      "pos": 188,
+      "id": "93",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.21,
+      "credits": 0.13421214427860698,
+      "raw_content": "```python\ndef power(a, b):\n    return a ** b\n```"
+    },
+    {
+      "pos": 189,
+      "id": "287",
+      "correct": true,
+      "error": "",
+      "e2e_s": 6.861,
+      "credits": 0.13721099004975126,
+      "raw_content": "```python\ndef square_Sum(n):\n    total = 0\n    for i in range(1, n + 1):\n        total += (2 * i) ** 2\n    return total\n```"
+    },
+    {
+      "pos": 190,
+      "id": "282",
+      "correct": true,
+      "error": "",
+      "e2e_s": 9.478,
+      "credits": 0.13686262189054726,
+      "raw_content": "```python\ndef sub_list(list1, list2):\n    return list(map(lambda x, y: x - y, list1, list2))\n```"
+    },
+    {
+      "pos": 191,
+      "id": "11",
+      "correct": true,
+      "error": "",
+      "e2e_s": 30.082,
+      "credits": 0.1405205257048093,
+      "raw_content": "```python\ndef remove_Occ(s, ch):\n    result = s\n    # Remove first occurrence\n    first_idx = result.find(ch)\n    if first_idx != -1:\n        result = result[:first_idx] + result[first_idx + 1:]\n    \n    # Remove last occurrence (need to find it again since indices may have shifted)\n    last_idx = result.rfind(ch)\n    if last_idx != -1:\n        result = result[:last_idx] + result[last_idx + 1:]\n    \n    return result\n```"
+    },
+    {
+      "pos": 192,
+      "id": "317",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.754,
+      "credits": 0.13858797678275292,
+      "raw_content": "```python\ndef modified_encode(seq):\n    if not seq:\n        return []\n    \n    seq = list(seq)\n    result = []\n    i = 0\n    \n    while i < len(seq):\n        current = seq[i]\n        count = 1\n        \n        while i + count < len(seq) and seq[i + count] == current:\n            count += 1\n        \n        if count > 1:\n            result.append([count, current])\n        else:\n            result.append(current)\n        \n        i += count\n    \n    return result\n```"
+    },
+    {
+      "pos": 193,
+      "id": "176",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.933,
+      "credits": 0.13435337479270315,
+      "raw_content": "```python\ndef perimeter_triangle(a, b, c):\n    return a + b + c\n```"
+    },
+    {
+      "pos": 194,
+      "id": "261",
+      "correct": true,
+      "error": "",
+      "e2e_s": 2.257,
+      "credits": 0.13575864344941957,
+      "raw_content": "```python\ndef division_elements(tup1, tup2):\n    return tuple(a // b for a, b in zip(tup1, tup2))\n```"
+    },
+    {
+      "pos": 195,
+      "id": "20",
+      "correct": true,
+      "error": "",
+      "e2e_s": 30.738,
+      "credits": 0.14135380265339967,
+      "raw_content": "```python\ndef is_woodall(n):\n    \"\"\"Check if a number is a Woodall number.\n    \n    A Woodall number is of the form n * 2^n - 1 for some integer n > 0.\n    \"\"\"\n    if n < 1:\n        return False\n    \n    k = 1\n    while True:\n        woodall = k * (2 ** k) - 1\n        if woodall == n:\n            return True\n        if woodall > n:\n            return False\n        k += 1\n```"
+    },
+    {
+      "pos": 196,
+      "id": "341",
+      "correct": true,
+      "error": "",
+      "e2e_s": 13.567,
+      "credits": 0.13617764842454394,
+      "raw_content": "```python\ndef set_to_tuple(s):\n    return tuple(sorted(s))\n```"
+    },
+    {
+      "pos": 197,
+      "id": "366",
+      "correct": true,
+      "error": "",
+      "e2e_s": 8.953,
+      "credits": 0.1387151144278607,
+      "raw_content": "```python\ndef adjacent_num_product(nums):\n    max_product = nums[0] * nums[1]\n    for i in range(1, len(nums) - 1):\n        product = nums[i] * nums[i + 1]\n        if product > max_product:\n            max_product = product\n    return max_product\n```"
+    },
+    {
+      "pos": 198,
+      "id": "168",
+      "correct": true,
+      "error": "",
+      "e2e_s": 24.422,
+      "credits": 0.1344828424543947,
+      "raw_content": "```python\ndef frequency(arr, num):\n    return arr.count(num)\n```"
+    },
+    {
+      "pos": 199,
+      "id": "133",
+      "correct": true,
+      "error": "",
+      "e2e_s": 3.341,
+      "credits": 0.13542439469320067,
+      "raw_content": "```python\ndef sum_negativenum(numbers):\n    return sum(filter(lambda x: x < 0, numbers))\n```"
+    }
+  ]
+}

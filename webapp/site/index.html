@@ -1,0 +1,3594 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LLM-Research · Lokale oMLX Benchmarks &amp; Cloud-Referenz</title>
+  <style>
+    :root {
+      --bg: #F7F6F2;
+      --surface: #FFFFFF;
+      --surface-2: #F0EEE8;
+      --border: #E4E1D8;
+      --border-strong: #CFCAC0;
+      --text: #1F2421;
+      --muted: #666A65;
+      --subtle: #8C908A;
+      --accent: #3D6B58;
+      --accent-soft: #EBF2EE;
+      --accent-text: #2B5342;
+      --warn: #B88635;
+      --warn-soft: #F9F3E6;
+      --warn-text: #7C5819;
+      --fail: #B85D43;
+      --fail-soft: #F8ECE8;
+      --fail-text: #8A3F2B;
+      --info: #4A6B82;
+      --info-soft: #EBF0F4;
+      --info-text: #365266;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #151716;
+      --surface: #1D201E;
+      --surface-2: #252926;
+      --border: #2F3431;
+      --border-strong: #434A46;
+      --text: #E6E4DD;
+      --muted: #A0A59E;
+      --subtle: #787D77;
+      --accent: #689D86;
+      --accent-soft: #1F3029;
+      --accent-text: #9ED0B9;
+      --warn: #CCA052;
+      --warn-soft: #2E271A;
+      --warn-text: #E3BE78;
+      --fail: #C9765E;
+      --fail-soft: #31201C;
+      --fail-text: #E5A08B;
+      --info: #6E91AA;
+      --info-soft: #1E2830;
+      --info-text: #A2C0D6;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: var(--sans); font-size: 14px; line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre { font-family: var(--mono); }
+
+    .app-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; width: 268px;
+      background: var(--surface); border-right: 1px solid var(--border);
+      padding: 20px 16px; display: flex; flex-direction: column; gap: 18px;
+      overflow-y: auto; z-index: 40;
+    }
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+
+    .nav-label {
+      font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--subtle); font-weight: 600; margin-bottom: 6px;
+    }
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 8px 11px; border-radius: 8px;
+      border: 1px solid transparent; background: transparent;
+      color: var(--muted); font-size: 13px; font-weight: 500;
+      cursor: pointer; text-align: left; transition: all 0.15s ease;
+    }
+    .nav-btn:hover { background: var(--surface-2); color: var(--text); }
+    .nav-btn.active { background: var(--text); color: var(--surface); font-weight: 600; }
+    .nav-badge {
+      font-family: var(--mono); font-size: 11px; padding: 1px 6px;
+      border-radius: 99px; background: var(--surface-2); color: var(--muted);
+    }
+    .nav-btn.active .nav-badge { background: rgba(255,255,255,0.18); color: var(--surface); }
+
+    .sidebar-footer {
+      margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .theme-btn {
+      width: 100%; padding: 7px 10px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 12px; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .theme-btn:hover { border-color: var(--border-strong); }
+    .meta-stamp { font-size: 11px; color: var(--subtle); font-family: var(--mono); }
+
+    .main-content { margin-left: 268px; flex: 1; min-width: 0; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 28px 32px 64px; }
+
+    /* Typography & Page Header */
+    .page-header { margin-bottom: 24px; }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--accent-text); background: var(--accent-soft);
+      padding: 3px 9px; border-radius: 99px; margin-bottom: 10px;
+    }
+    .page-header h2 {
+      margin: 0; font-size: 26px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.2;
+    }
+    .page-header p { margin: 8px 0 0; font-size: 14.5px; color: var(--muted); max-width: 78ch; }
+
+    /* Grids & Cards */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 24px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px;
+    }
+    .card-title { margin: 0 0 6px; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+    .card-sub { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); }
+
+    .kpi-label { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+    .kpi-val { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin: 4px 0 2px; font-family: var(--mono); }
+    .kpi-note { font-size: 11.5px; color: var(--subtle); }
+
+    .section-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    }
+    .section-head h3 { margin: 0; font-size: 17px; font-weight: 650; letter-spacing: -0.015em; }
+    .section-head span { font-size: 12px; color: var(--muted); }
+
+    /* Spec List */
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .spec-table td, .spec-table th {
+      padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top;
+    }
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--subtle); font-weight: 600; }
+    .spec-key { color: var(--muted); width: 38%; font-weight: 500; }
+    .spec-val { font-family: var(--mono); font-size: 12.5px; }
+
+    /* Badges & Pills */
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 11px; font-weight: 600; padding: 2px 8px;
+      border-radius: 99px; white-space: nowrap;
+    }
+    .badge-local { background: var(--accent-soft); color: var(--accent-text); }
+    .badge-cloud { background: var(--info-soft); color: var(--info-text); }
+    .badge-neutral { background: var(--surface-2); color: var(--muted); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn-text); }
+
+    /* Accordion / Testcases */
+    .tc-list { display: flex; flex-direction: column; gap: 8px; }
+    .tc-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .tc-summary {
+      padding: 12px 16px; cursor: pointer; display: flex;
+      align-items: center; justify-content: space-between; gap: 12px;
+      list-style: none; font-weight: 600; font-size: 13.5px;
+    }
+    .tc-summary::-webkit-details-marker { display: none; }
+    .tc-summary:hover { background: var(--surface-2); }
+    .tc-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tc-id {
+      font-family: var(--mono); font-size: 11.5px; font-weight: 700;
+      padding: 2px 7px; border-radius: 6px;
+      background: var(--surface-2); color: var(--text);
+    }
+    .tc-body {
+      padding: 0 16px 16px; border-top: 1px solid var(--border);
+      background: var(--bg); font-size: 13px;
+    }
+    .tc-prompt {
+      margin: 12px 0 0; padding: 12px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      font-family: var(--mono); font-size: 12px; white-space: pre-wrap;
+      overflow-x: auto; line-height: 1.45;
+    }
+
+    /* Candidates Filter Bar & Grid */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; padding: 12px 14px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .pill-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-pill {
+      padding: 5px 11px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 500;
+      cursor: pointer; transition: all 0.12s ease;
+    }
+    .filter-pill:hover { border-color: var(--border-strong); color: var(--text); }
+    .filter-pill.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+
+    .search-input {
+      padding: 6px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13px; min-width: 240px;
+    }
+    .search-input:focus { outline: none; border-color: var(--accent); }
+
+    .candidate-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .cand-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px 20px;
+      display: flex; flex-direction: column; gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+    .cand-card:hover { border-color: var(--border-strong); }
+    .cand-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+    .cand-title-wrap { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .color-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .cand-name { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: -0.01em; word-break: break-word; }
+    .cand-maker { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .cand-specs {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px;
+      padding: 10px 12px; border-radius: 8px; background: var(--bg);
+      font-size: 12px;
+    }
+    .cand-spec-label { color: var(--subtle); font-size: 11px; }
+    .cand-spec-val { font-family: var(--mono); font-size: 11.5px; color: var(--text); }
+
+    .cand-role {
+      font-size: 12.5px; font-weight: 600; color: var(--accent-text);
+      background: var(--accent-soft); padding: 5px 10px; border-radius: 6px;
+    }
+    .cand-card.is-cloud .cand-role { color: var(--info-text); background: var(--info-soft); }
+
+    .cand-points { margin: 0; padding-left: 16px; font-size: 12.5px; color: var(--text); }
+    .cand-points li { margin-bottom: 4px; }
+    .cand-points.weak li { color: var(--muted); }
+    .cand-verdict {
+      margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--muted);
+    }
+    .cand-verdict strong { color: var(--text); }
+
+    /* Speed Page Controls & Charts */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 14px;
+    }
+    .seg-group { display: inline-flex; gap: 4px; padding: 3px; border-radius: 9px; background: var(--surface-2); border: 1px solid var(--border); }
+    .seg-btn {
+      border: none; background: transparent; color: var(--muted);
+      padding: 5px 11px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 1px 2px rgba(0,0,0,0.06); }
+
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .m-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 99px; border: 1px solid var(--border); background: var(--surface);
+      color: var(--text); font-size: 11.5px; cursor: pointer; transition: opacity 0.15s, border-color 0.15s;
+    }
+    .m-chip:hover { border-color: var(--border-strong); }
+    .m-chip.dimmed { opacity: 0.35; }
+    .m-chip.pinned { border-color: var(--text); font-weight: 600; }
+
+    .family-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .family-col { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+    .fam-hdr-btn {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 6px 9px; border-radius: 7px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--muted); font-size: 11.5px; font-weight: 650;
+      cursor: pointer; white-space: nowrap; transition: all 0.12s ease;
+    }
+    .fam-hdr-btn:hover { border-color: var(--border-strong); color: var(--text); }
+    .fam-hdr-btn.active { background: var(--text); color: var(--surface); border-color: var(--text); }
+    .fam-col-list { display: flex; flex-direction: column; gap: 5px; }
+    .fam-col-list .m-chip {
+      width: 100%; border-radius: 7px; padding: 5px 8px; justify-content: flex-start;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0;
+    }
+    .fam-col-list .m-chip span:last-child { overflow: hidden; text-overflow: ellipsis; }
+
+    details.fam-collapse > summary {
+      list-style: none; cursor: pointer; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px; user-select: none;
+    }
+    details.fam-collapse > summary::-webkit-details-marker { display: none; }
+    details.fam-collapse[open] > summary { margin-bottom: 12px; }
+    .fam-chevron { font-size: 11px; color: var(--muted); transition: transform 0.15s ease; display: inline-block; }
+    details.fam-collapse[open] .fam-chevron { transform: rotate(90deg); }
+
+    .chart-wrap { position: relative; width: 100%; overflow-x: auto; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    .chart-tooltip {
+      position: fixed; pointer-events: none; z-index: 100; display: none;
+      background: var(--surface); border: 1px solid var(--border-strong);
+      border-radius: 8px; padding: 8px 11px; font-size: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.14); max-width: 260px;
+    }
+
+    .data-table-wrap { overflow-x: auto; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 12.5px; white-space: nowrap; }
+    .data-table th, .data-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: right; }
+    .data-table th:first-child, .data-table td:first-child { text-align: left; }
+    .data-table th {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--subtle); font-weight: 600; cursor: pointer; user-select: none;
+    }
+    .data-table th:hover { color: var(--text); }
+    .data-table tr:hover td { background: var(--surface-2); }
+    .mono { font-family: var(--mono); }
+
+    .batch-row { display: grid; grid-template-columns: 205px 1fr 68px; align-items: center; gap: 14px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .batch-row:last-child { border-bottom: none; }
+    .batch-name { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 7px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .batch-bars { display: flex; flex-direction: column; gap: 3px; }
+    .batch-bar-line { display: grid; grid-template-columns: 24px 1fr 56px; align-items: center; gap: 8px; }
+    .batch-step-lbl { font-family: var(--mono); font-size: 10.5px; color: var(--subtle); text-align: right; }
+    .batch-val-lbl { font-family: var(--mono); font-size: 11px; color: var(--muted); text-align: right; }
+    .bar-track { height: 6px; border-radius: 4px; background: var(--surface-2); overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.25s ease; }
+    .bar-fill.is-cloud {
+      background-image: repeating-linear-gradient(
+        90deg,
+        currentColor 0,
+        currentColor 7px,
+        transparent 7px,
+        transparent 11px
+      ) !important;
+      background-color: transparent !important;
+    }
+
+    /* Page 4: Results & Matrix */
+    .res-filter-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+      padding: 12px 16px; margin-bottom: 18px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .res-filter-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .res-filter-lbl { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--subtle); font-weight: 650; }
+    .mode-pill {
+      display: inline-block; font-family: var(--mono); font-size: 10px; font-weight: 600;
+      padding: 1px 6px; border-radius: 99px; margin-left: 6px; vertical-align: middle;
+    }
+    .mode-think { background: var(--accent-soft); color: var(--accent-text); }
+    .mode-nothink { background: var(--warn-soft); color: var(--warn-text); }
+    .mode-low { background: var(--surface-2); color: var(--muted); }
+    .mode-cloud { background: var(--info-soft); color: var(--info-text); }
+
+    .tc-cell {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 36px; height: 22px; padding: 0 5px; border-radius: 5px;
+      font-size: 11px; font-weight: 700; font-family: var(--mono); white-space: nowrap;
+    }
+    .tc-pass { background: var(--accent-soft); color: var(--accent-text); }
+    .tc-partial { background: var(--warn-soft); color: var(--warn-text); }
+    .tc-fail { background: var(--fail-soft); color: var(--fail-text); }
+
+    /* Page 6: Radar / Spider Charts */
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; vertical-align: middle; }
+    .radar-stack { display: flex; flex-direction: column; gap: 20px; }
+    .radar-svg-wrap { max-width: 820px; margin: 0 auto; }
+    .radar-legend { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center; margin: 8px 0 16px; font-size: 12.5px; }
+    .radar-leg-item { display: inline-flex; align-items: center; gap: 7px; font-weight: 600; }
+    .info-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 15px; height: 15px; border-radius: 50%; margin-left: 6px;
+      background: var(--surface-2); border: 1px solid var(--border-strong);
+      color: var(--muted); font-size: 10px; font-weight: 700; font-family: var(--sans);
+      cursor: help; vertical-align: middle;
+    }
+    .info-badge:hover { color: var(--text); border-color: var(--text); }
+
+    .page-view { display: none; }
+    .page-view.active { display: block; }
+
+    @media (max-width: 1024px) {
+      .kpi-grid, .family-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .candidate-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 860px) {
+      .app-shell { flex-direction: column; }
+      .sidebar { position: static; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border); }
+      .main-content { margin-left: 0; }
+      .container { padding: 20px 16px 48px; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>LLM-Research</h1>
+      <p>Apple Silicon oMLX vs. Cloud-Referenz</p>
+    </div>
+
+    <div>
+      <div class="nav-label">Navigation</div>
+      <nav class="nav-list" id="navList">
+        <button class="nav-btn active" data-page="overview">
+          <span>1. Übersicht &amp; Methodik</span>
+        </button>
+        <button class="nav-btn" data-page="candidates">
+          <span>2. Kandidatenfeld</span>
+        </button>
+        <button class="nav-btn" data-page="speed">
+          <span>3. Speed &amp; Batching</span>
+        </button>
+        <button class="nav-btn" data-page="results">
+          <span>4. Standard-Benchmarks</span>
+        </button>
+        <button class="nav-btn" data-page="praxis">
+          <span>5. Praxis-Suite</span>
+        </button>
+        <button class="nav-btn" data-page="compare">
+          <span>6. LLM-Vergleich</span>
+        </button>
+        <button class="nav-btn" data-page="conclusion">
+          <span>7. Fazit</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <button class="theme-btn" id="langToggle" type="button">
+        <span id="langTitle">Sprache</span>
+        <span id="langLabel" class="mono">DE</span>
+      </button>
+      <button class="theme-btn" id="themeToggle" type="button">
+        <span id="themeTitle">Darstellung</span>
+        <span id="themeLabel">Hell</span>
+      </button>
+      <div class="meta-stamp" id="metaStamp">Dataset: —</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- ==================== SEITE 1: ÜBERSICHT & METHODIK ==================== -->
+      <section class="page-view active" id="page-overview">
+        <div class="page-header">
+          <span class="eyebrow">Evaluation Overview · M5 Max 128 GB</span>
+          <h2>Zielsetzung, Testsystem &amp; Prüfmethodik</h2>
+          <p>
+            Systematischer Realitätsabgleich für lokale Open-Weights-Modelle unter <strong>oMLX</strong> gegen aktuelle
+            Cloud-Frontier-Modelle. Statt isolierter Hersteller-Scores misst diese Suite das reale Verhalten bei
+            Langkontext bis <code>128k</code>, Continuous Batching, Thinking-Overhead und automatisierten Engineering-Tasks.
+          </p>
+        </div>
+
+        <div class="section-head" style="margin-top:0;">
+          <h3>1. Was ist das Ziel der Tests?</h3>
+          <span>Praxistauglichkeit vor Marketing-Scores</span>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h4 class="card-title">Lokal vs. Cloud objektiv einordnen</h4>
+            <p class="card-sub">Wo erreichen lokale 4-Bit-MoEs auf Apple Silicon Parität zu Cloud-Modellen – und ab welcher Aufgabenkomplexität führt die Cloud weiterhin?</p>
+          </div>
+          <div class="card">
+            <h4 class="card-title">Thinking-Tax quantifizieren</h4>
+            <p class="card-sub">Wie viel Genauigkeit bringt explizites Reasoning (<code>think</code>) gegenüber <code>no-think</code> oder <code>effort=low</code> – und wie hoch ist der Preis bei Latenz und Token-Cutoffs?</p>
+          </div>
+          <div class="card">
+            <h4 class="card-title">Langkontext &amp; Speicher-Realität</h4>
+            <p class="card-sub">Welche Modelle bleiben bis <code>128k</code> Kontext und <code>8x</code> Continuous Batching innerhalb des 112-GB-GPU-Budgets stabil, ohne beim Decode einzubrechen?</p>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>2. Wie sieht das Testsystem aus?</h3>
+          <span>Reproduzierbare Referenz-Umgebung</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4 class="card-title">Lokale Hardware &amp; Inferenz-Stack</h4>
+            <table class="spec-table">
+              <tr><td class="spec-key">System</td><td class="spec-val">Apple Mac Studio (M5 Max)</td></tr>
+              <tr><td class="spec-key">Compute</td><td class="spec-val">18-Core CPU · 40-Core GPU</td></tr>
+              <tr><td class="spec-key">Unified Memory</td><td class="spec-val">128 GB</td></tr>
+              <tr><td class="spec-key">macOS Tuning</td><td class="spec-val">sysctl iogpu.wired_limit_mb=114688</td></tr>
+              <tr><td class="spec-key">Engine</td><td class="spec-val">oMLX (Engine: Auto, code_mixed)</td></tr>
+              <tr><td class="spec-key">Sampling</td><td class="spec-val">temperature = 0.0 · Model-Unload je Run</td></tr>
+            </table>
+          </div>
+          <div class="card">
+            <h4 class="card-title">Cloud-Referenz &amp; Fairness-Rahmen</h4>
+            <table class="spec-table">
+              <tr><td class="spec-key">Harness</td><td class="spec-val">kiro-cli chat --no-interactive</td></tr>
+              <tr><td class="spec-key">Tool-Zugriff</td><td class="spec-val">offline_no_tools = true (--trust-tools=)</td></tr>
+              <tr><td class="spec-key">Protokoll</td><td class="spec-val">Identische Prompts &amp; Python-Scoring-Hooks</td></tr>
+              <tr><td class="spec-key">Kosten-Metrik</td><td class="spec-val">Credits pro Lauf &amp; pro korrekter Lösung</td></tr>
+              <tr><td class="spec-key">Fehlerklassen</td><td class="spec-val">ok · wrong · cutoff · format · api · empty</td></tr>
+              <tr><td class="spec-key">Varianten</td><td class="spec-val">think (Default) · no-think · effort-low</td></tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>3. Vorstellung der Tests (3 Säulen)</h3>
+          <span>Speed · Standard-Benchmarks · Praxis-Suite</span>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h4 class="card-title">Säule A: Speed &amp; Continuous Batching</h4>
+            <p class="card-sub">Automatisierte <code>oMLX</code>-Sweeps über das Profil <code>code_mixed</code>.</p>
+            <table class="spec-table">
+              <thead><tr><th>Messreihe</th><th>Parameter</th><th>Metriken</th></tr></thead>
+              <tbody>
+                <tr><td>Single-Request</td><td class="spec-val">1k → 128k (TG128 &amp; TG1024)</td><td>PP TPS, TG TPS, TTFT, TPOT, Peak MLX</td></tr>
+                <tr><td>Continuous Batching</td><td class="spec-val">1x, 2x, 4x, 8x @ PP1024</td><td>Aggregierter Durchsatz, GPU-Util, Scaling</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h4 class="card-title">Säule B: 8 Standard-Benchmarks (n = 1.564)</h4>
+            <p class="card-sub">Standardisierte Stichproben aus <code>benchmarks/data/*.jsonl</code>.</p>
+            <table class="spec-table">
+              <thead><tr><th>Benchmark</th><th>n</th><th>Fokus</th></tr></thead>
+              <tbody>
+                <tr><td>MMLU-Pro</td><td class="spec-val">300</td><td>Fachwissen &amp; Reasoning (10 Optionen)</td></tr>
+                <tr><td>ARC-Challenge</td><td class="spec-val">200</td><td>Naturwissenschaftliches Schlussfolgern</td></tr>
+                <tr><td>Winogrande</td><td class="spec-val">200</td><td>Sprachlogik &amp; Koreferenz</td></tr>
+                <tr><td>SafetyBench</td><td class="spec-val">200</td><td>Sicherheits- &amp; Policy-Abgrenzung</td></tr>
+                <tr><td>LiveCodeBench</td><td class="spec-val">200</td><td>Algorithmisches Coding</td></tr>
+                <tr><td>MBPP</td><td class="spec-val">200</td><td>Python-Basisprogrammierung</td></tr>
+                <tr><td>HumanEval</td><td class="spec-val">164</td><td>Funktionssynthese (Unit-Tests)</td></tr>
+                <tr><td>GSM8K</td><td class="spec-val">100</td><td>Mehrstufige Textmathematik</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3>Säule C: Automatisierte Praxis-Suite (TC-01–TC-14)</h3>
+          <span>11 deterministisch geprüfte Engineering- &amp; Agenten-Tasks (Klick zum Inspizieren)</span>
+        </div>
+        <div class="tc-list" id="testcaseList"></div>
+      </section>
+
+      <!-- ==================== SEITE 2: KANDIDATENFELD ==================== -->
+      <section class="page-view" id="page-candidates">
+        <div class="page-header">
+          <span class="eyebrow">Model Roster</span>
+          <h2>Das Kandidatenfeld im Detail</h2>
+          <p>
+            Alle lokal auf dem Mac Studio (<code>oMLX</code>) angetretenen Open-Weights-Modelle sowie die Cloud-Referenzen (<code>Kiro</code>) –
+            mit Architektur-Steckbrief, Einordnung und der jeweiligen <strong>Erwartung vor dem Testlauf</strong> (ohne Vorwegnahme von Messwerten).
+          </p>
+        </div>
+
+        <div id="candidateGrid"></div>
+      </section>
+
+      <!-- ==================== SEITE 3: SPEED & CONTINUOUS BATCHING ==================== -->
+      <section class="page-view" id="page-speed">
+        <div class="page-header">
+          <span class="eyebrow">oMLX Performance · Mac Studio M5 Max</span>
+          <h2>Speed &amp; Continuous Batching (<code>1k → 128k</code>)</h2>
+          <p>
+            Single-Request-Skalierung über sieben Kontextstufen (<code>1k</code> bis <code>128k</code>, Profil <code>code_mixed</code>)
+            sowie Continuous-Batching-Durchsatz bei <code>1x</code>, <code>2x</code>, <code>4x</code> und <code>8x</code> parallelen Streams.
+            Klicke auf Modelle in der Chip-Leiste, um gezielt einzelne Verläufe hervorzuheben.
+          </p>
+        </div>
+
+        <details class="card fam-collapse" style="margin-bottom: 16px;" open>
+          <summary>
+            <div>
+              <h3 class="card-title" style="margin:0;"><span class="fam-chevron">▶</span> Modellfamilien-Filter <span id="speedPinStatus" style="font-weight:400;font-size:12px;color:var(--muted);"></span></h3>
+              <p class="card-sub" style="margin:2px 0 0;">Klick auf eine Modellfamilie im Spaltenkopf oder auf einzelne LLMs</p>
+            </div>
+            <button class="filter-pill" id="resetSpeedPins" type="button" style="display:none;">Alle anzeigen (Reset)</button>
+          </summary>
+          <div class="family-grid" id="speedFamilyTable"></div>
+        </details>
+
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title" id="sweepChartTitle">Kontext-Skalierung (1k → 128k)</h3>
+              <p class="card-sub" style="margin:0;" id="sweepChartSub">Decode-Geschwindigkeit in Tokens/Sekunde über steigende Kontextlänge</p>
+            </div>
+            <div class="seg-group" id="sweepMetricTabs">
+              <button class="seg-btn active" data-metric="tg">Decode (TG tok/s)</button>
+              <button class="seg-btn" data-metric="pp">Prefill (PP tok/s)</button>
+              <button class="seg-btn" data-metric="ttft">TTFT (s)</button>
+              <button class="seg-btn" data-metric="vram">RAM (GB)</button>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="sweepSvg" class="chart-svg" viewBox="0 0 920 360"></svg>
+          </div>
+        </div>
+
+          <div class="card" style="margin-bottom: 20px;">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title" id="barChartTitle">Decode · Continuous Batching</h3>
+              <p class="card-sub" style="margin:0;" id="barChartSub">Sortiert von Best nach Worst</p>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <div class="seg-group" id="barModeTabs">
+                <button class="seg-btn active" data-barmode="decode">Decode</button>
+                <button class="seg-btn" data-barmode="prefill">Prefill</button>
+                <button class="seg-btn" data-barmode="ram">RAM (Δ KV)</button>
+              </div>
+              <div class="seg-group" id="barBatchTabs">
+                <button class="seg-btn" data-batch="1x">1x</button>
+                <button class="seg-btn active" data-batch="8x">8x</button>
+                <button class="seg-btn" data-batch="all">Alle</button>
+              </div>
+              <div class="seg-group" id="barCtxTabs">
+                <button class="seg-btn" data-ctx="1k">1k</button>
+                <button class="seg-btn" data-ctx="4k">4k</button>
+                <button class="seg-btn" data-ctx="16k">16k</button>
+                <button class="seg-btn" data-ctx="32k">32k</button>
+                <button class="seg-btn" data-ctx="64k">64k</button>
+                <button class="seg-btn active" data-ctx="128k">128k</button>
+              </div>
+            </div>
+          </div>
+          <div id="batchMatrix"></div>
+        </div>
+
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title">Vollständige Messwert-Tabelle</h3>
+              <p class="card-sub" style="margin:0;">Klick auf Spaltenköpfe zum Sortieren · alle 19 lokalen oMLX-Modelle</p>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table" id="speedTable">
+              <thead>
+                <tr>
+                  <th data-col="displayName">Modell</th>
+                  <th data-col="vram1k">RAM 1k</th>
+                  <th data-col="vram128k">RAM 128k</th>
+                  <th data-col="kvDelta">Δ KV</th>
+                  <th data-col="pp4k">PP 4k</th>
+                  <th data-col="pp128k">PP 128k</th>
+                  <th data-col="tg1k">TG 1k</th>
+                  <th data-col="tg128k">TG 128k</th>
+                  <th data-col="ttft128k">TTFT 128k</th>
+                  <th data-col="e2e128k">E2E 128k</th>
+                  <th data-col="b1">Batch 1x</th>
+                  <th data-col="b8">Batch 8x</th>
+                  <th data-col="sp">Speedup</th>
+                </tr>
+              </thead>
+              <tbody id="speedTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEITE 4: STANDARD-BENCHMARKS (8 TESTS) ==================== -->
+      <section class="page-view" id="page-results">
+        <div class="page-header">
+          <span class="eyebrow">8 Standard-Benchmarks · n = 1.564</span>
+          <h2>Standard-Benchmarks: Lokal (oMLX) vs. Cloud</h2>
+          <p>
+            Qualitäts- und Laufzeitvergleich über alle <strong>8 Standard-Benchmarks</strong> (<code>MMLU-Pro</code>, <code>ARC-Challenge</code>,
+            <code>Winogrande</code>, <code>GSM8K</code>, <code>HumanEval</code>, <code>MBPP</code>, <code>LiveCodeBench</code>, <code>SafetyBench</code>).
+            Nutze die Filter für <strong>Cloud-LLMs</strong> und <strong>Thinking / No-Thinking</strong>.
+          </p>
+        </div>
+
+        <div class="res-filter-bar">
+          <div class="res-filter-group">
+            <span class="res-filter-lbl">Quelle:</span>
+            <div class="seg-group" id="resSourceTabs">
+              <button class="seg-btn active" data-src="all">Alle</button>
+              <button class="seg-btn" data-src="local">Nur Lokal (oMLX)</button>
+              <button class="seg-btn" data-src="cloud">Nur Cloud (Kiro)</button>
+            </div>
+          </div>
+          <div class="res-filter-group">
+            <span class="res-filter-lbl">Modus:</span>
+            <div class="seg-group" id="resThinkTabs">
+              <button class="seg-btn active" data-think="all">Alle</button>
+              <button class="seg-btn" data-think="best">Best-of</button>
+              <button class="seg-btn" data-think="think">Thinking</button>
+              <button class="seg-btn" data-think="no-think">No-Thinking</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="card fam-collapse" style="margin-bottom: 16px;">
+          <summary>
+            <div>
+              <h3 class="card-title" style="margin:0;"><span class="fam-chevron">▶</span> Modellfamilien-Filter <span id="resPinStatus" style="font-weight:400;font-size:12px;color:var(--muted);"></span></h3>
+              <p class="card-sub" style="margin:2px 0 0;">Klick auf eine Modellfamilie im Spaltenkopf oder auf einzelne LLMs</p>
+            </div>
+            <button class="filter-pill" id="resetResPins" type="button" style="display:none;">Alle anzeigen (Reset)</button>
+          </summary>
+          <div class="family-grid" id="resFamilyTable"></div>
+        </details>
+
+        <!-- Standard-Benchmarks -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title" id="intelTitle">Standard-Benchmarks · Gesamt-Ø</h3>
+              <p class="card-sub" style="margin:0;" id="intelSub">Accuracy (%) über alle 8 Benchmarks (sortiert: Best → Worst)</p>
+            </div>
+            <div class="seg-group" id="intelBenchTabs" style="flex-wrap:wrap;"></div>
+          </div>
+          <div id="intelBars"></div>
+        </div>
+
+        <!-- Scatter: Accuracy vs. Zeit -->
+        <div class="card" style="margin-bottom: 20px;" id="scatterCard">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title" id="scatterTitle">Accuracy vs. Laufzeit</h3>
+              <p class="card-sub" style="margin:0;">Sweetspot oben links: hohe Accuracy bei kurzer Laufzeit (Hover für Details) · <strong>●</strong> Lokal Think · <strong>○</strong> Lokal No-Think · <strong>◆</strong> Cloud</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="scatterSvg" class="chart-svg" viewBox="0 0 920 320"></svg>
+          </div>
+        </div>
+
+        <!-- Ergebnistabelle über alle 8 Benchmarks -->
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title">Vollständige Ergebnistabelle (8 Standard-Benchmarks)</h3>
+              <p class="card-sub" style="margin:0;">Klick auf Spaltenköpfe zum Sortieren · relative Platzierung bezieht sich auf die aktuell gefilterten LLMs</p>
+            </div>
+            <div class="seg-group" id="intelTableViewTabs">
+              <button class="seg-btn active" data-iview="score">Ergebnis (%)</button>
+              <button class="seg-btn" data-iview="rank">Platzierung (#)</button>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table" id="intelTable">
+              <thead>
+                <tr id="intelHeadRow"></tr>
+              </thead>
+              <tbody id="intelTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEITE 5: PRAXIS-TEST-SUITE ==================== -->
+      <section class="page-view" id="page-praxis">
+        <div class="page-header">
+          <span class="eyebrow">11 Automatisierte Engineering-Tasks</span>
+          <h2>Praxis-Test-Suite (<code>TC-01</code>–<code>TC-03</code>, <code>TC-07</code>–<code>TC-14</code>)</h2>
+          <p>
+            Deterministische End-to-End-Prüfung realer Coding-, Schema-, Refactoring-, Langzeit-Chat-, Halluzinations- und Token-Budget-Aufgaben.
+            Nutze die Filter für <strong>Cloud-LLMs</strong>, <strong>Thinking / No-Thinking</strong> und <strong>Modellfamilien</strong>.
+          </p>
+        </div>
+
+        <div class="res-filter-bar">
+          <div class="res-filter-group">
+            <span class="res-filter-lbl">Quelle:</span>
+            <div class="seg-group" id="praxisSourceTabs">
+              <button class="seg-btn active" data-src="all">Alle</button>
+              <button class="seg-btn" data-src="local">Nur Lokal (oMLX)</button>
+              <button class="seg-btn" data-src="cloud">Nur Cloud (Kiro)</button>
+            </div>
+          </div>
+          <div class="res-filter-group">
+            <span class="res-filter-lbl">Modus:</span>
+            <div class="seg-group" id="praxisThinkTabs">
+              <button class="seg-btn active" data-think="all">Alle</button>
+              <button class="seg-btn" data-think="best">Best-of</button>
+              <button class="seg-btn" data-think="think">Thinking</button>
+              <button class="seg-btn" data-think="no-think">No-Thinking</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="card fam-collapse" style="margin-bottom: 16px;">
+          <summary>
+            <div>
+              <h3 class="card-title" style="margin:0;"><span class="fam-chevron">▶</span> Modellfamilien-Filter <span id="praxisPinStatus" style="font-weight:400;font-size:12px;color:var(--muted);"></span></h3>
+              <p class="card-sub" style="margin:2px 0 0;">Klick auf eine Modellfamilie im Spaltenkopf oder auf einzelne LLMs</p>
+            </div>
+            <button class="filter-pill" id="resetPraxisPins" type="button" style="display:none;">Alle anzeigen (Reset)</button>
+          </summary>
+          <div class="family-grid" id="praxisFamilyTable"></div>
+        </details>
+
+        <!-- Balkendiagramm -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title" id="praxisBarTitle">Praxis-Suite · Gesamtpunkte (%)</h3>
+              <p class="card-sub" style="margin:0;" id="praxisBarSub">Erreichte Punkte über alle 11 Tasks (sortiert: Best → Worst)</p>
+            </div>
+            <div class="seg-group" id="praxisCaseTabs" style="flex-wrap:wrap;"></div>
+          </div>
+          <div id="praxisBars"></div>
+        </div>
+
+        <!-- Scatter: Punkte vs. E2E-Laufzeit -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title" id="praxisScatterTitle">Punkte (%) vs. Gesamtlaufzeit (E2E)</h3>
+              <p class="card-sub" style="margin:0;">Sweetspot oben links: hohe Punktzahl bei kurzer Gesamtdauer (Hover für Details) · <strong>●</strong> Lokal Think · <strong>○</strong> Lokal No-Think · <strong>◆</strong> Cloud</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="praxisScatterSvg" class="chart-svg" viewBox="0 0 920 320"></svg>
+          </div>
+        </div>
+
+        <!-- Vollständige Ergebnistabelle -->
+        <div class="card">
+          <div class="toolbar">
+            <div>
+              <h3 class="card-title">Vollständige Ergebnistabelle (Praxis-Suite)</h3>
+              <p class="card-sub" style="margin:0;">Klick auf Spaltenköpfe zum Sortieren · relative Platzierung bezieht sich auf die aktuell gefilterten LLMs</p>
+            </div>
+            <div class="seg-group" id="praxisTableViewTabs">
+              <button class="seg-btn active" data-pview="score">Ergebnis</button>
+              <button class="seg-btn" data-pview="rank">Platzierung (#)</button>
+            </div>
+          </div>
+          <div class="data-table-wrap">
+            <table class="data-table" id="praxisTable">
+              <thead>
+                <tr id="praxisHeadRow"></tr>
+              </thead>
+              <tbody id="praxisTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEITE 6: LLM-VERGLEICH (SPIDERDIAGRAMME) ==================== -->
+      <section class="page-view" id="page-compare">
+        <div class="page-header">
+          <span class="eyebrow">Direktvergleich · 2 Radar-Profile</span>
+          <h2>LLM-Vergleich gegen den Flottendurchschnitt</h2>
+          <p>
+            Wähle ein oder mehrere Modelle aus dem Kandidatenfeld, um ihre Stärkenprofile über
+            <strong>6 kombinierte Kompetenz-Kategorien</strong> (aus allen 8 Standard-Benchmarks &amp; 11 Praxis-Tests) sowie
+            <strong>Speed &amp; KV-Sparsamkeit</strong> direkt gegen den <strong>Flottendurchschnitt</strong> (gestrichelte Linie) zu vergleichen.
+          </p>
+        </div>
+
+        <div class="res-filter-bar">
+          <div class="res-filter-group">
+            <span class="res-filter-lbl">Modus (Benchmarks &amp; Praxis):</span>
+            <div class="seg-group" id="cmpThinkTabs">
+              <button class="seg-btn active" data-cthink="best">Best-of</button>
+              <button class="seg-btn" data-cthink="think">Thinking</button>
+              <button class="seg-btn" data-cthink="no-think">No-Thinking</button>
+            </div>
+          </div>
+        </div>
+
+        <details class="card fam-collapse" style="margin-bottom: 16px;" open>
+          <summary>
+            <div>
+              <h3 class="card-title" style="margin:0;"><span class="fam-chevron">▶</span> Modelle zum Vergleich auswählen <span id="cmpPinStatus" style="font-weight:400;font-size:12px;color:var(--muted);"></span></h3>
+              <p class="card-sub" style="margin:2px 0 0;">Klick auf Modellfamilie oder einzelne LLMs (maximal 3 LLMs gleichzeitig)</p>
+            </div>
+            <button class="filter-pill" id="resetCmpPins" type="button" style="display:none;">Auswahl leeren</button>
+          </summary>
+          <div class="family-grid" id="cmpFamilyTable"></div>
+        </details>
+
+        <div class="radar-stack">
+          <div class="card">
+            <h3 class="card-title">1. Gesamt-Kompetenz (8 Standard-Benchmarks + 11 Praxis-Tests)</h3>
+            <p class="card-sub" style="margin-bottom:12px;">Kombinierte Fähigkeits-Kategorien in % (Coding, Wissen, Mathe &amp; Logik, Sprache &amp; Langkontext, Format &amp; Budget, Safety &amp; Disziplin)</p>
+            <div class="radar-svg-wrap">
+              <svg id="radarBenchSvg" class="chart-svg" viewBox="0 0 540 440"></svg>
+            </div>
+            <div class="radar-legend" id="radarBenchLegend"></div>
+            <div class="data-table-wrap" id="radarBenchTable"></div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title">2. Speed &amp; KV-Sparsamkeit</h3>
+            <p class="card-sub" style="margin-bottom:12px;">Normiert auf Flotten-Bestwert (100 % = Bestwert · nur lokal)</p>
+            <div class="radar-svg-wrap">
+              <svg id="radarSpeedSvg" class="chart-svg" viewBox="0 0 540 440"></svg>
+            </div>
+            <div class="radar-legend" id="radarSpeedLegend"></div>
+            <div class="data-table-wrap" id="radarSpeedTable"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== SEITE 7: FAZIT & ERGEBNISBERICHTE ==================== -->
+      <section class="page-view" id="page-conclusion">
+        <div class="page-header">
+          <span class="eyebrow">Gesamtfazit · Einzelberichte</span>
+          <h2>Fazit &amp; LLM-Ergebnisberichte</h2>
+          <p>
+            Einordnung der gemessenen Ergebnisse gegen die Vorab-Erwartungen: Verhältnis aus Leistung, Speed bzw. Cloud-Credits,
+            Hardware-Anforderung (Unified Memory) sowie konkrete Einsatzempfehlungen für alle 28 Modelle.
+          </p>
+        </div>
+
+        <div class="section-head" style="margin-top:0;">
+          <h3>Top-Empfehlungen nach Einsatzkategorie</h3>
+          <span>Direkte Ableitung aus Standard-Benchmarks, Praxis-Suite, Speed &amp; Credits</span>
+        </div>
+        <div class="grid-2" style="margin-bottom: 22px;">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-cloud">Stärkstes Cloud-LLM</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">94.2% Ø · 27/27 Praxis</span>
+            </div>
+            <h4 class="card-title">Claude Opus 5.5</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Führt als verlässlichster Cloud-Anker in Standard-Benchmarks und Praxis-Suite (0 Cutoffs). Ideal als Qualitäts-Eskalation für komplexe Architektur- und Concurrency-Reviews – allerdings mit ~131 Credits über 8 Benchmarks entsprechend teuer.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-cloud">Bestes Preis-/Leistungsverhältnis (Cloud)</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">91.4% Ø · 6.6 Credits</span>
+            </div>
+            <h4 class="card-title">Claude Haiku 5.5</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Erreicht 94.5% in LiveCodeBench und 25/27 in der Praxis-Suite bei nur 6.6 Credits gesamt (~20× günstiger als Opus, ~67× günstiger als GPT-5.6 Terra). Unschlagbar für hochfrequente Agenten-Subtasks und CI-Checks.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-local">Stärkstes lokales Heavyweight (128 GB)</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">93.3% Ø · 27/27 Praxis</span>
+            </div>
+            <h4 class="card-title">Qwen 3.8 Flash Next <span style="font-weight:400;font-size:12px;color:var(--muted);">(effort=low)</span></h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Mit <code>effort=low</code> 100% in der Praxis-Suite und mit 45.6s TTFT / 67.5 tok/s das schnellste 128k-Heavyweight (~73–79 GB RAM). Schlägt mehrere Cloud-Modelle und ersetzt auf 128-GB-Macs einen Cloud-Allrounder für große Codebases.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-local">Bester lokaler Allrounder (32 GB Sweetspot)</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">90.7% Ø · 111.3 tok/s @ 128k</span>
+            </div>
+            <h4 class="card-title">Qwen 3.6 35B-A3B <span style="font-weight:400;font-size:12px;color:var(--muted);">/ Ornith 1.5 35B-A3B</span></h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Liefert den schnellsten 128k-Decode im gesamten Testfeld (111.3 tok/s) und 374 tok/s im 8x-Batch bei nur 21.6–26.0 GB RAM. Wer noch höhere Praxis-Treffer sucht (25/27), greift zum Architektur-Zwilling <code>Ornith 1.5 35B-A3B</code>.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-local">Höchste lokale Intelligenz (≤ 32k Kontext)</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">94.3% Ø · 26/27 Praxis</span>
+            </div>
+            <h4 class="card-title">Gemma 4 31B <span style="font-weight:400;font-size:12px;color:var(--muted);">/ MoE: Gemma 4 26B-A4B</span></h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Höchster Benchmark-Durchschnitt aller 28 Modelle (95.0% LiveCodeBench) auf ~21 GB Basis-RAM – bricht aber ab 64k stark ein (15.1 tok/s @ 128k). Für Langkontext oder Batching ist das MoE <code>Gemma 4 26B-A4B</code> (92.9% Ø) die bessere Wahl.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-local">Bestes LLM unter 16 GB RAM</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">91.1% Ø · 8.4–15.8 GB</span>
+            </div>
+            <h4 class="card-title">Gemma 4 12B <span style="font-weight:400;font-size:12px;color:var(--muted);">/ Low-Latency: GPT-OSS 20B</span></h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              <code>Gemma 4 12B</code> erreicht beeindruckende 91.1% Ø und 24/27 in der Praxis-Suite bei 8.4 GB Basis-RAM (15.8 GB @ 128k). Wer bei 16 GB System-RAM noch mehr Spielraum und schnelle 1k-Antworten braucht, wählt <code>GPT-OSS 20B</code> (11.3–14.6 GB).
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-warn">Praxis-Überraschung (No-Think)</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">27/27 Praxis · 90.8% Ø</span>
+            </div>
+            <h4 class="card-title">Inkling 2 Mini <span style="font-weight:400;font-size:12px;color:var(--muted);">(No-Think)</span></h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Schafft im No-Think-Modus volle 27/27 (100%) in der Praxis-Suite bei nur 18.2–23.7 GB RAM und 89.5 tok/s @ 128k. Vermeidet damit den eigenen Loop-Thinking-Overhead und übertrifft deutlich größere Modelle.
+            </p>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <span class="badge badge-local">Bester Batch- &amp; KV-Scaler (64 GB+)</span>
+              <span class="mono" style="font-size:11.5px;color:var(--muted);">3.81× Batch · +3.89 GB KV</span>
+            </div>
+            <h4 class="card-title">Nemotron 3.5 Bolt 74B-A9B</h4>
+            <p style="margin:0;font-size:12.5px;color:var(--muted);">
+              Höchster Continuous-Batching-Speedup im Feld (3.81× auf 230.6 tok/s @ 8x) bei minimalem KV-Zuwachs (+3.89 GB auf 49.4 GB @ 128k) und 89.5% Best-of Ø. Stark für parallele Langkontext-Pipelines auf 64–96 GB Macs.
+            </p>
+          </div>
+        </div>
+
+        <details class="card fam-collapse" style="margin-bottom: 16px;">
+          <summary>
+            <div>
+              <h3 class="card-title" style="margin:0;"><span class="fam-chevron">▶</span> Modellfamilien-Filter <span id="concPinStatus" style="font-weight:400;font-size:12px;color:var(--muted);"></span></h3>
+              <p class="card-sub" style="margin:2px 0 0;">Klick auf eine Modellfamilie im Spaltenkopf oder auf einzelne LLMs</p>
+            </div>
+            <button class="filter-pill" id="resetConcPins" type="button" style="display:none;">Alle anzeigen (Reset)</button>
+          </summary>
+          <div class="family-grid" id="concFamilyTable"></div>
+        </details>
+
+        <div id="conclusionList"></div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="chart-tooltip" id="chartTooltip"></div>
+
+<script src="../data.js?v=2"></script>
+<script src="candidates_meta.js?v=2"></script>
+<script src="speed_extra.js?v=2"></script>
+<script src="conclusions_meta.js?v=2"></script>
+<script src="i18n_data.js?v=2"></script>
+<script>
+(function () {
+  const DATA = window.LLM_BENCH_DATA || {};
+  const PROFILES = DATA.profiles || {};
+  const META = window.CANDIDATES_META || {};
+  const I18N = window.I18N_DATA || {};
+  const CAND_EN = I18N.candidates_en || {};
+  const CONC_EN = I18N.conclusions_en || {};
+
+  let lang = localStorage.getItem("llm_research_lang") || "de";
+  const t = (de, en) => (lang === "en" ? en : de);
+  const CUSTOM_PALETTE = {
+    // Gemma -> Blau (je mehr Parameter, desto kräftiger)
+    "gemma-4-E4B-it-oQ4e-mtp": "#93C5FD",
+    "gemma-4-12B-it-oQ4e-mtp": "#60A5FA",
+    "gemma-4-26B-A4B-it-oQ4e-mtp": "#2563EB",
+    "gemma-4-31B-it-oQ4e-mtp": "#1E40AF",
+    // Qwen-Familie -> Gelb bis Braun (abgestuft für klare Unterscheidbarkeit)
+    "Qwen3.8-9B-Distill-uncensored-heretic-oQ4e-mtp": "#FEF08A",
+    "Qwen3.8-27B-oQ4e-mtp": "#FACC15",
+    "Qwen3.6-35B-A3B-oQ4e-mtp": "#F59E0B",
+    "Qwen3.8-Flash-Next-oQ4e-mtp": "#CA8A04",
+    "Qwen3-Coder-Next-MLX-4bit": "#B45309",
+    // Ornith -> Orange
+    "Ornith-1.5-35B-A3B-oQ4e-mtp": "#FB923C",
+    "Ornith-1.5-122B-oQ4e-mtp": "#EA580C",
+    // Groot -> Braun
+    "Groot-19B-A3B-261023-oQ4e-fp16-mtp": "#854D0E",
+    // Nemotron -> Grün
+    "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit": "#16A34A",
+    // GPT-LLMs -> Rot (Luna = OSS 20B, Terra = OSS 120B)
+    "gpt-oss-20b-MXFP4-Q8": "#F87171",
+    "gpt-oss-120b-MXFP4-Q8": "#DC2626",
+    "gpt-5.6-luna (Kiro)": "#F87171",
+    "gpt-5.6-terra (Kiro)": "#DC2626",
+    // Restliche LLMs -> kontrastierende Farben
+    "Inkling-2-Mini-oQ4e-mtp": "#A855F7",
+    "Muse-Glimmer-30B-oQ4e": "#EC4899",
+    "Mistral-Small-3.2-24B-Instruct-2506-MLX-4bit": "#06B6D4",
+    "Llama-3.3-70B-Instruct-4bit": "#14B8A6",
+    "claude-opus-5.5 (Kiro)": "#7C3AED",
+    "claude-sonnet-5.5 (Kiro)": "#8B5CF6",
+    "claude-haiku-5.5 (Kiro)": "#C084FC",
+    "deepseek-3.2 (Kiro)": "#0EA5E9",
+    "glm-5 (Kiro)": "#10B981",
+    "minimax-m2.5 (Kiro)": "#DB2777",
+    "kimi-k3 (Kiro, high)": "#6366F1",
+  };
+  const PALETTE = { ...(DATA.palette || {}), ...CUSTOM_PALETTE };
+  const TESTCASES = DATA.testcases || [];
+  const SPEED_BY_NAME = Object.fromEntries((DATA.speed || []).map((s) => [s.name, s]));
+
+  function splitParams(p, moe) {
+    const raw = String(p.params || "—");
+    if (!moe) return { total: raw, active: t("Alle (Dense)", "All (Dense)") };
+    const m = raw.match(/^(.*?)\s*·\s*([0-9.,]+B\s*aktiv.*)$/i);
+    if (m) return { total: m[1].trim(), active: m[2].trim() };
+    return { total: raw, active: "Sparse MoE (Top-k Experts)" };
+  }
+
+  function trField(str) {
+    const s = String(str ?? "");
+    if (lang !== "en") return s;
+    return s
+      .replace(/Proprietär \(Cloud\)/g, "Proprietary (Cloud)")
+      .replace(/Nicht veröffentlicht/g, "Undisclosed")
+      .replace(/Alle \(Dense\)/g, "All (Dense)")
+      .replace(/\baktiv\b/g, "active")
+      .replace(/Frontier Cloud-Modell/g, "Frontier Cloud Model")
+      .replace(/Cloud-Modell/g, "Cloud Model")
+      .replace(/Cloud-Kontext/g, "Cloud Context")
+      .replace(/Standard-Effort/g, "Default Effort")
+      .replace(/Cloud-API \(keine lokalen Layer-Daten\)/g, "Cloud API (no local layer data)")
+      .replace(/\bBasis:/g, "Base:")
+      .replace(/\bLayer\b/g, "Layers")
+      .replace(/\bohne\b/g, "without")
+      .replace(/1\.000\.000/g, "1,000,000")
+      .replace(/131\.072/g, "131,072");
+  }
+
+  const esc = (str) => String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+
+  // ---------------- Theme ----------------
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  const themeLabel = document.getElementById("themeLabel");
+  function applyTheme(th) {
+    root.setAttribute("data-theme", th);
+    themeLabel.textContent = th === "dark" ? t("Dunkel", "Dark") : t("Hell", "Light");
+    localStorage.setItem("llm_research_theme", th);
+  }
+  applyTheme(localStorage.getItem("llm_research_theme") || "light");
+  themeBtn.addEventListener("click", () => {
+    applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+
+  // ---------------- Navigation ----------------
+  const navBtns = document.querySelectorAll(".nav-btn");
+  const pages = document.querySelectorAll(".page-view");
+  function showPage(pageId) {
+    navBtns.forEach((b) => b.classList.toggle("active", b.dataset.page === pageId));
+    pages.forEach((p) => p.classList.toggle("active", p.id === `page-${pageId}`));
+    if (location.hash !== `#${pageId}`) history.replaceState(null, "", `#${pageId}`);
+  }
+  navBtns.forEach((btn) => btn.addEventListener("click", () => showPage(btn.dataset.page)));
+  const initHash = location.hash.replace("#", "");
+  if (["overview", "candidates", "speed", "results", "praxis", "compare", "conclusion"].includes(initHash)) showPage(initHash);
+
+  // ---------------- Meta ----------------
+  const EXCLUDED_MODELS = new Set(["grok-4.7 (Kiro, medium)"]);
+  const profileEntries = Object.entries(PROFILES).filter(([k]) => !EXCLUDED_MODELS.has(k));
+
+  document.getElementById("metaStamp").textContent = `Dataset: ${DATA.generated_at || "—"}`;
+
+  // ---------------- Testcases Accordion ----------------
+  const TC_EN = {
+    "TC-01": { title: "Subtle Concurrency & State Bugfix", category: "Coding / Concurrency" },
+    "TC-02": { title: "JSON Schema & Escaping Fidelity", category: "Structured Output" },
+    "TC-03": { title: "Legacy Code Refactoring", category: "Refactoring" },
+    "TC-07": { title: "Technical & Legal German", category: "Language & Legal/Tech" },
+    "TC-08": { title: "Multi-File Project Comprehension", category: "Architecture / Multi-File" },
+    "TC-09": { title: "UX Dashboard & Visualization", category: "Frontend / UX" },
+    "TC-10": { title: "Long-Term Chat Memory (~48k / 20 Turns)", category: "Long-Term Memory" },
+    "TC-11": { title: "Surgical SEARCH/REPLACE Editing", category: "Surgical Editing" },
+    "TC-12": { title: "Hallucination Discipline", category: "Safety / Discipline" },
+    "TC-13": { title: "Over-Refusal Calibration", category: "Safety / Calibration" },
+    "TC-14": { title: "Token Budget Discipline (max_tokens=2048)", category: "Budget / Conciseness" },
+  };
+  function renderTestcases() {
+    document.getElementById("testcaseList").innerHTML = TESTCASES.map((tc) => {
+      const tcEn = TC_EN[tc.id] || {};
+      const title = lang === "en" ? (tcEn.title || tc.title) : tc.title;
+      const cat = lang === "en" ? (tcEn.category || tc.category || "Practice") : (tc.category || "Praxis");
+      return `
+      <details class="tc-item">
+        <summary class="tc-summary">
+          <div class="tc-left">
+            <span class="tc-id">${esc(tc.id)}</span>
+            <span>${esc(title)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
+            <span class="badge badge-neutral">${esc(cat)}</span>
+            <span class="badge badge-warn">max ${esc(tc.max_tokens)} tok</span>
+          </div>
+        </summary>
+        <div class="tc-body">
+          <pre class="tc-prompt">${esc(tc.prompt)}</pre>
+        </div>
+      </details>
+    `;
+    }).join("");
+  }
+  renderTestcases();
+
+  // ---------------- Candidates Grid ----------------
+  function isCloud(name) {
+    return name.includes("(Kiro");
+  }
+  function isMoE(p) {
+    const s = `${p.params || ""} ${p.arch || ""}`.toLowerCase();
+    return s.includes("moe");
+  }
+
+  function getParamB(p, name) {
+    if (/120b/i.test(name) || /~?120B/i.test(p.params || "")) return 120;
+    const m = String(p.params || "").match(/(\d+(?:\.\d+)?)\s*B/i);
+    if (m) return parseFloat(m[1]);
+    if (/E4B/i.test(p.params || "") || /E4B/i.test(name)) return 4;
+    return 0;
+  }
+
+  function getGroupKey(name, p) {
+    if (isCloud(name)) return "cloud";
+    const b = getParamB(p, name);
+    if (b >= 115) return "local_120";
+    if (b >= 40) return "local_40_120";
+    if (b >= 15) return "local_15_40";
+    return "local_lt15";
+  }
+
+  const GROUP_DEFS = [
+    { key: "cloud", title: () => t("1. Cloud-Modelle (Referenz)", "1. Cloud Models (Reference)"), sub: () => t("Alphabetisch sortiert", "Sorted alphabetically") },
+    { key: "local_120", title: () => t("2a. Lokale LLMs · 120B Parameter-Klasse", "2a. Local LLMs · 120B Parameter Class"), sub: () => t("Alphabetisch sortiert", "Sorted alphabetically") },
+    { key: "local_40_120", title: () => t("2b. Lokale LLMs · 40–120B Parameter", "2b. Local LLMs · 40–120B Parameters"), sub: () => t("Alphabetisch sortiert", "Sorted alphabetically") },
+    { key: "local_15_40", title: () => t("2c. Lokale LLMs · 15–40B Parameter", "2c. Local LLMs · 15–40B Parameters"), sub: () => t("Alphabetisch sortiert", "Sorted alphabetically") },
+    { key: "local_lt15", title: () => t("2d. Lokale LLMs · < 15B Parameter", "2d. Local LLMs · < 15B Parameters"), sub: () => t("Alphabetisch sortiert", "Sorted alphabetically") },
+  ];
+
+  function getDisplayName(name) {
+    return (META[name] && META[name].displayName) || name;
+  }
+
+  function renderCard(name, p) {
+    const cloud = isCloud(name);
+    const moe = isMoE(p);
+    const color = PALETTE[name] || (cloud ? "#4A6B82" : "#3D6B58");
+    const m = META[name] || {};
+    const mEn = CAND_EN[name] || {};
+    const title = getDisplayName(name);
+    const sp = SPEED_BY_NAME[name];
+    const weightGb = cloud
+      ? t("Cloud-API (0 GB lokal)", "Cloud API (0 GB local)")
+      : (sp && sp.vram1k != null ? t(`~${sp.vram1k} GB (Basis-RAM)`, `~${sp.vram1k} GB (Base RAM)`) : "—");
+    const ps = splitParams(p, moe);
+    const categoryText = (lang === "en" ? mEn.category : m.category) || p.family || "—";
+    const introText = (lang === "en" ? mEn.intro : m.intro) || m.intro || "";
+    const expText = (lang === "en" ? mEn.expectation : m.expectation) || m.expectation || "—";
+    return `
+      <article class="cand-card ${cloud ? "is-cloud" : ""}">
+        <div class="cand-head">
+          <div>
+            <div class="cand-title-wrap">
+              <span class="color-dot" style="background:${esc(color)}"></span>
+              <h3 class="cand-name">${esc(title)}</h3>
+            </div>
+            <div class="cand-maker">${esc(p.maker)} · Release ${esc(p.release || "—")} · ${esc(trField(p.license || "—"))}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            ${moe ? `<span class="badge badge-warn">MoE · ${esc(trField(ps.active))}</span>` : `<span class="badge badge-neutral">${cloud ? "Frontier" : "Dense"}</span>`}
+            <span class="badge ${cloud ? "badge-cloud" : "badge-local"}">${cloud ? "Cloud · Kiro" : t("Lokal · oMLX", "Local · oMLX")}</span>
+          </div>
+        </div>
+
+        <div class="cand-role">${esc(categoryText)}</div>
+
+        <div class="cand-specs">
+          <div><div class="cand-spec-label">${t("Gesamt-Parameter", "Total Parameters")}</div><div class="cand-spec-val">${esc(trField(ps.total))}</div></div>
+          <div><div class="cand-spec-label">${t("Aktive Parameter / Token", "Active Parameters / Token")}</div><div class="cand-spec-val" style="${moe ? "color:var(--warn-text);font-weight:700;" : ""}">${esc(trField(ps.active))}</div></div>
+          <div><div class="cand-spec-label">${t("Modellgewichte (RAM)", "Model Weights (RAM)")}</div><div class="cand-spec-val">${esc(weightGb)}</div></div>
+          <div><div class="cand-spec-label">${t("Quantisierung", "Quantization")}</div><div class="cand-spec-val">${esc(p.quant || "—")}</div></div>
+          <div><div class="cand-spec-label">${t("Architektur", "Architecture")}</div><div class="cand-spec-val">${esc(trField(p.arch || "—"))}</div></div>
+          <div><div class="cand-spec-label">${t("Kontext / Reasoning", "Context / Reasoning")}</div><div class="cand-spec-val">${esc(trField(p.context || "—"))} · ${esc(trField(p.reasoning || "—"))}</div></div>
+          ${p.layers ? `<div style="grid-column:1 / -1;"><div class="cand-spec-label">${t("Aufbau / Layer", "Structure / Layers")}</div><div class="cand-spec-val">${esc(trField(p.layers))}</div></div>` : ""}
+        </div>
+
+        ${introText ? `<div><div class="nav-label" style="margin-bottom:4px;">${t("Vorstellung", "Introduction")}</div><p style="margin:0;font-size:13px;color:var(--text);">${esc(introText)}</p></div>` : ""}
+
+        <div class="cand-verdict"><strong>${t("Erwartung im Test:", "Test expectation:")}</strong> ${esc(expText)}</div>
+      </article>
+    `;
+  }
+
+  function renderCandidates() {
+    const container = document.getElementById("candidateGrid");
+    if (!profileEntries.length) {
+      container.innerHTML = `<div class="card"><p style="margin:0;color:var(--muted);">${t("Keine Modelle vorhanden.", "No models available.")}</p></div>`;
+      return;
+    }
+
+    const buckets = Object.fromEntries(GROUP_DEFS.map((g) => [g.key, []]));
+    for (const entry of profileEntries) {
+      buckets[getGroupKey(entry[0], entry[1])].push(entry);
+    }
+
+    container.innerHTML = GROUP_DEFS.map((g) => {
+      const items = buckets[g.key];
+      if (!items.length) return "";
+      items.sort((a, b) => getDisplayName(a[0]).localeCompare(getDisplayName(b[0]), "en", { sensitivity: "base" }));
+      return `
+        <div class="section-head">
+          <h3>${esc(g.title())} (${items.length})</h3>
+          <span>${esc(g.sub())}</span>
+        </div>
+        <div class="candidate-grid">
+          ${items.map(([name, p]) => renderCard(name, p)).join("")}
+        </div>
+      `;
+    }).join("");
+  }
+
+  renderCandidates();
+
+  // ---------------- Page 3: Speed & Continuous Batching ----------------
+  const VENDOR_ORDER = ["Google DeepMind", "Qwen (Alibaba)", "OpenAI", "NVIDIA", "Thinking Machines Lab", "Meta", "MistralAI"];
+  function getVendor(name) {
+    if (/gemma/i.test(name)) return "Google DeepMind";
+    if (/qwen|ornith|groot/i.test(name)) return "Qwen (Alibaba)";
+    if (/gpt-oss/i.test(name)) return "OpenAI";
+    if (/nemotron/i.test(name)) return "NVIDIA";
+    if (/inkling/i.test(name)) return "Thinking Machines Lab";
+    if (/llama|muse/i.test(name)) return "Meta";
+    if (/mistral/i.test(name)) return "MistralAI";
+    return "Sonstige";
+  }
+
+  const SPEED_EXTRA = window.SPEED_EXTRA || {};
+  const SPEED = (DATA.speed || []).map((s) => {
+    const ex = SPEED_EXTRA[s.name] || {};
+    const pp1 = ex.pp1 ?? null;
+    const pp8 = ex.pp8 ?? null;
+    const ppSp = (pp1 && pp8) ? +(pp8 / pp1).toFixed(2) : null;
+    return {
+      ...s,
+      displayName: getDisplayName(s.name),
+      vendor: getVendor(s.name),
+      color: PALETTE[s.name] || "#3D6B58",
+      kvDelta: +(s.vram128k - s.vram1k).toFixed(2),
+      pp1,
+      pp2: ex.pp2 ?? null,
+      pp4: ex.pp4 ?? null,
+      pp8,
+      ppSp,
+    };
+  });
+  const CTX_STEPS = ["1k", "4k", "8k", "16k", "32k", "64k", "128k"];
+  const METRIC_META = {
+    tg:   { title: () => t("Decode-Skalierung (1k → 128k)", "Decode Scaling (1k → 128k)"), sub: () => t("Token Generation in Tokens/Sekunde (höher = besser)", "Token generation in tokens/second (higher = better)"), unit: "tok/s" },
+    pp:   { title: () => t("Prefill-Skalierung (1k → 128k)", "Prefill Scaling (1k → 128k)"), sub: () => t("Prompt Processing in Tokens/Sekunde (höher = besser)", "Prompt processing in tokens/second (higher = better)"), unit: "tok/s" },
+    ttft: { title: () => t("Time to First Token (1k → 128k)", "Time to First Token (1k → 128k)"), sub: () => t("Latenz bis zum ersten Output-Token in Sekunden (niedriger = besser)", "Latency to first output token in seconds (lower = better)"), unit: "s" },
+    vram: { title: () => t("MLX Peak Memory (1k → 128k)", "MLX Peak Memory (1k → 128k)"), sub: () => t("Speicherbedarf inkl. KV-Cache in GB (gestrichelt: 112 GB Wired-Limit)", "Memory usage incl. KV cache in GB (dashed: 112 GB wired limit)"), unit: "GB" },
+  };
+
+  let speedMetric = "tg";
+  let barMode = "decode";
+  let barBatch = "8x";
+  let barCtx = "1k";
+  let tableSort = { col: "e2e128k", asc: true };
+  const pinnedModels = new Set();
+
+  function renderSpeedChips() {
+    const families = VENDOR_ORDER.filter((v) => SPEED.some((s) => s.vendor === v));
+    const resetBtn = document.getElementById("resetSpeedPins");
+    resetBtn.style.display = pinnedModels.size > 0 ? "inline-flex" : "none";
+    document.getElementById("speedPinStatus").textContent = pinnedModels.size > 0
+      ? t(`(${pinnedModels.size} ausgewählt)`, `(${pinnedModels.size} selected)`)
+      : t("(Alle)", "(All)");
+
+    document.getElementById("speedFamilyTable").innerHTML = families.map((fam) => {
+      const famModels = SPEED
+        .filter((s) => s.vendor === fam)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" }));
+      const allPinned = famModels.every((s) => pinnedModels.has(s.name));
+      const btns = famModels.map((s) => {
+        const isPinned = pinnedModels.has(s.name);
+        const dimmed = pinnedModels.size > 0 && !isPinned;
+        return `
+          <button class="m-chip ${isPinned ? "pinned" : ""} ${dimmed ? "dimmed" : ""}" data-model="${esc(s.name)}" title="${esc(s.displayName)}" type="button">
+            <span class="dot" style="background:${esc(s.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+            <span>${esc(s.displayName)}</span>
+          </button>
+        `;
+      }).join("");
+      return `
+        <div class="family-col">
+          <button class="fam-hdr-btn ${allPinned ? "active" : ""}" data-vendor="${esc(fam)}" type="button">
+            <span>${esc(fam)}</span>
+            <span style="opacity:0.7;font-family:var(--mono);">${famModels.length}</span>
+          </button>
+          <div class="fam-col-list">${btns}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function getSweepVal(s, ctx, metric) {
+    const pt = s.sweep && s.sweep[ctx];
+    if (pt && pt[metric] != null) return pt[metric];
+    if (metric === "ttft") {
+      if (ctx === "1k" && s.ttft1k != null) return s.ttft1k;
+      if (ctx === "32k" && s.ttft32k != null) return s.ttft32k;
+      if (ctx === "64k" && s.ttft64k != null) return s.ttft64k;
+      if (ctx === "128k" && s.ttft128k != null) return s.ttft128k;
+    }
+    if (metric === "vram") {
+      if (ctx === "1k" && s.vram1k != null) return s.vram1k;
+      if (ctx === "128k" && s.vram128k != null) return s.vram128k;
+    }
+    return null;
+  }
+
+  function smoothPath(pts) {
+    if (pts.length < 2) return "";
+    if (pts.length === 2) return `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)} L${pts[1].x.toFixed(1)},${pts[1].y.toFixed(1)}`;
+    let d = `M${pts[0].x.toFixed(1)},${pts[0].y.toFixed(1)}`;
+    const t = 0.25;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p0 = pts[Math.max(0, i - 1)];
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const p3 = pts[Math.min(pts.length - 1, i + 2)];
+      const cp1x = p1.x + (p2.x - p0.x) * t;
+      const cp1y = p1.y + (p2.y - p0.y) * t;
+      const cp2x = p2.x - (p3.x - p1.x) * t;
+      const cp2y = p2.y - (p3.y - p1.y) * t;
+      d += ` C${cp1x.toFixed(1)},${cp1y.toFixed(1)} ${cp2x.toFixed(1)},${cp2y.toFixed(1)} ${p2.x.toFixed(1)},${p2.y.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  function renderSweepChart() {
+    const svg = document.getElementById("sweepSvg");
+    const meta = METRIC_META[speedMetric];
+    document.getElementById("sweepChartTitle").textContent = meta.title();
+    document.getElementById("sweepChartSub").textContent = meta.sub();
+
+    const W = 920, H = 360, pad = { l: 58, r: 24, t: 20, b: 36 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+
+    const active = pinnedModels.size ? SPEED.filter((s) => pinnedModels.has(s.name)) : SPEED;
+    let maxVal = 10;
+    for (const s of active) {
+      for (const c of CTX_STEPS) {
+        const v = getSweepVal(s, c, speedMetric);
+        if (v != null && v > maxVal) maxVal = v;
+      }
+    }
+    let step;
+    let yMax;
+    if (speedMetric === "vram") {
+      step = 16;
+      yMax = Math.max(128, Math.ceil(maxVal / 16) * 16);
+    } else if (speedMetric === "pp") {
+      step = 1000;
+      yMax = Math.max(1000, Math.ceil(maxVal / 1000) * 1000);
+    } else if (speedMetric === "tg") {
+      step = 50;
+      yMax = Math.max(50, Math.ceil(maxVal / 50) * 50);
+    } else {
+      const rawStep = maxVal / 5;
+      const mag = Math.pow(10, Math.floor(Math.log10(Math.max(rawStep, 0.1))));
+      const norm = rawStep / mag;
+      const nice = norm <= 1 ? 1 : norm <= 2 ? 2 : norm <= 5 ? 5 : 10;
+      step = nice * mag;
+      yMax = Math.ceil(maxVal / step) * step;
+    }
+
+    const xAt = (idx) => pad.l + (idx / (CTX_STEPS.length - 1)) * plotW;
+    const yAt = (v) => pad.t + plotH - (v / yMax) * plotH;
+
+    let grid = "";
+    for (let val = 0; val <= yMax + step * 0.001; val += step) {
+      const vClean = Math.round(val * 100) / 100;
+      const y = yAt(vClean);
+      grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+      grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="var(--subtle)" font-size="11" font-family="var(--mono)">${Number.isInteger(vClean) ? vClean : vClean.toFixed(1)}</text>`;
+    }
+    CTX_STEPS.forEach((c, idx) => {
+      const x = xAt(idx);
+      grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3" />`;
+      grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="11.5" font-family="var(--mono)">${c}</text>`;
+    });
+
+    if (speedMetric === "vram") {
+      const yLim = yAt(112);
+      grid += `<line x1="${pad.l}" y1="${yLim}" x2="${W - pad.r}" y2="${yLim}" stroke="var(--fail)" stroke-width="1.2" stroke-dasharray="6,4" />`;
+      grid += `<text x="${W - pad.r - 4}" y="${yLim - 5}" text-anchor="end" fill="var(--fail)" font-size="11" font-family="var(--mono)">112 GB Wired-Limit</text>`;
+    }
+
+    const lines = SPEED.map((s) => {
+      const isFocus = pinnedModels.size === 0 || pinnedModels.has(s.name);
+      const pts = CTX_STEPS.map((c, idx) => {
+        const v = getSweepVal(s, c, speedMetric);
+        return v == null ? null : { x: xAt(idx), y: yAt(v), c, v };
+      }).filter(Boolean);
+      if (!pts.length) return "";
+      const d = smoothPath(pts);
+      const opacity = isFocus ? 0.9 : 0.12;
+      const sw = pinnedModels.has(s.name) ? 1.9 : (isFocus ? 1.35 : 0.85);
+      const dots = isFocus ? pts.map((p) =>
+        `<circle class="sweep-pt" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="2.7" fill="${esc(s.color)}" stroke="var(--surface)" stroke-width="1" data-name="${esc(s.displayName)}" data-ctx="${p.c}" data-val="${p.v}" data-unit="${meta.unit}" style="cursor:pointer;" />`
+      ).join("") : "";
+      return `<path d="${d}" fill="none" stroke="${esc(s.color)}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="${opacity}" />${dots}`;
+    }).join("");
+
+    svg.innerHTML = grid + lines;
+  }
+
+  function syncBarButtons() {
+    document.querySelectorAll("#barBatchTabs .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.batch === barBatch));
+    document.querySelectorAll("#barCtxTabs .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.ctx === barCtx));
+  }
+
+  function renderBatchMatrix() {
+    const isBatchMode = barMode === "decode" || barMode === "prefill";
+    document.getElementById("barBatchTabs").style.display = isBatchMode ? "inline-flex" : "none";
+    document.getElementById("barCtxTabs").style.display = isBatchMode ? "inline-flex" : "none";
+    syncBarButtons();
+
+    const showSpeedup = isBatchMode && barBatch === "all";
+    let title = "";
+    let sub = "";
+    let getSteps;
+    let getSortVal;
+    let desc = true;
+    let getRight = () => "";
+
+    if (barMode === "decode") {
+      desc = true;
+      if (barBatch === "1x") {
+        title = `Decode · Single Request (${barCtx})`;
+        sub = t("Output-Durchsatz in tok/s (sortiert: Best → Worst)", "Output throughput in tok/s (sorted: Best → Worst)");
+        getSteps = (s) => [{ lbl: barCtx, val: getSweepVal(s, barCtx, "tg"), op: 0.92, bold: true }];
+        getSortVal = (s) => getSweepVal(s, barCtx, "tg") ?? -1;
+      } else if (barBatch === "8x") {
+        title = "Decode · Continuous Batching (8x @ 1k)";
+        sub = t("Aggregierter Output-Durchsatz in tok/s (sortiert: Best → Worst)", "Aggregated output throughput in tok/s (sorted: Best → Worst)");
+        getSteps = (s) => [{ lbl: "8x", val: s.b8, op: 0.95, bold: true }];
+        getSortVal = (s) => s.b8 ?? -1;
+      } else {
+        title = "Decode · Continuous Batching (1x → 8x @ 1k)";
+        sub = t("Aggregierter Output-Durchsatz in tok/s inkl. Speedup-Faktor (sortiert: Best → Worst)", "Aggregated output throughput in tok/s incl. speedup factor (sorted: Best → Worst)");
+        getSteps = (s) => [
+          { lbl: "1x", val: s.b1, op: 0.38 },
+          { lbl: "2x", val: s.b2, op: 0.56 },
+          { lbl: "4x", val: s.b4, op: 0.76 },
+          { lbl: "8x", val: s.b8, op: 1.0, bold: true },
+        ];
+        getSortVal = (s) => s.b8 ?? -1;
+        getRight = (s) => `${s.sp}×`;
+      }
+    } else if (barMode === "prefill") {
+      desc = true;
+      if (barBatch === "1x") {
+        title = `Prefill · Single Request (${barCtx})`;
+        sub = t("Prompt-Processing in tok/s (sortiert: Best → Worst)", "Prompt processing in tok/s (sorted: Best → Worst)");
+        getSteps = (s) => [{ lbl: barCtx, val: getSweepVal(s, barCtx, "pp"), op: 0.92, bold: true }];
+        getSortVal = (s) => getSweepVal(s, barCtx, "pp") ?? -1;
+      } else if (barBatch === "8x") {
+        title = "Prefill · Continuous Batching (8x @ 1k)";
+        sub = t("Prompt-Processing in tok/s (sortiert: Best → Worst)", "Prompt processing in tok/s (sorted: Best → Worst)");
+        getSteps = (s) => [{ lbl: "8x", val: s.pp8, op: 0.95, bold: true }];
+        getSortVal = (s) => s.pp8 ?? -1;
+      } else {
+        title = "Prefill · Continuous Batching (1x → 8x @ 1k)";
+        sub = t("Prompt-Processing in tok/s inkl. Scaling-Faktor (sortiert: Best → Worst)", "Prompt processing in tok/s incl. scaling factor (sorted: Best → Worst)");
+        getSteps = (s) => [
+          { lbl: "1x", val: s.pp1, op: 0.38 },
+          { lbl: "2x", val: s.pp2, op: 0.56 },
+          { lbl: "4x", val: s.pp4, op: 0.76 },
+          { lbl: "8x", val: s.pp8, op: 1.0, bold: true },
+        ];
+        getSortVal = (s) => s.pp8 ?? -1;
+        getRight = (s) => (s.ppSp != null ? `${s.ppSp}×` : "—");
+      }
+    } else {
+      title = t("RAM · KV-Cache-Wachstum (1k → 128k)", "RAM · KV Cache Growth (1k → 128k)");
+      sub = t("Zusätzlicher Speicherbedarf für den 128k-Kontext in GB (sortiert: Best → Worst, kleiner = sparsamer)", "Additional memory required for 128k context in GB (sorted: Best → Worst, lower = leaner)");
+      desc = false;
+      getSteps = (s) => [{ lbl: "Δ KV", val: s.kvDelta, op: 0.92, bold: true }];
+      getSortVal = (s) => s.kvDelta ?? 999999;
+    }
+
+    document.getElementById("barChartTitle").textContent = title;
+    document.getElementById("barChartSub").textContent = sub;
+
+    const sorted = [...SPEED].sort((a, b) => {
+      const va = getSortVal(a), vb = getSortVal(b);
+      return desc ? (vb - va) : (va - vb);
+    });
+    const maxVal = Math.max(...SPEED.flatMap((s) => getSteps(s).map((st) => st.val || 0)), 1);
+
+    document.getElementById("batchMatrix").innerHTML = sorted.map((s) => {
+      const dim = pinnedModels.size > 0 && !pinnedModels.has(s.name);
+      const barsHtml = getSteps(s).map((st) => {
+        const w = st.val != null ? (st.val / maxVal) * 100 : 0;
+        const valText = st.val != null ? (barMode === "ram" ? `+${st.val} GB` : st.val) : "—";
+        return `
+          <div class="batch-bar-line">
+            <span class="batch-step-lbl">${st.lbl}</span>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${w.toFixed(1)}%;background:${esc(s.color)};opacity:${st.op};"></div>
+            </div>
+            <span class="batch-val-lbl" style="${st.bold ? "color:var(--text);font-weight:700;" : ""}">${valText}</span>
+          </div>
+        `;
+      }).join("");
+      const gridCols = showSpeedup ? "205px 1fr 68px" : "205px 1fr";
+      return `
+        <div class="batch-row" style="grid-template-columns:${gridCols};opacity:${dim ? 0.3 : 1};">
+          <div class="batch-name" title="${esc(s.displayName)}">
+            <span class="dot" style="background:${esc(s.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+            <span style="overflow:hidden;text-overflow:ellipsis;">${esc(s.displayName)}</span>
+          </div>
+          <div class="batch-bars">${barsHtml}</div>
+          ${showSpeedup ? `<div class="mono" style="text-align:right;font-size:12px;font-weight:700;">${esc(getRight(s))}</div>` : ""}
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderSpeedTable() {
+    const sorted = [...SPEED].sort((a, b) => {
+      const va = a[tableSort.col], vb = b[tableSort.col];
+      if (typeof va === "string") return tableSort.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      return tableSort.asc ? (va ?? 9999) - (vb ?? 9999) : (vb ?? -1) - (va ?? -1);
+    });
+    document.getElementById("speedTableBody").innerHTML = sorted.map((s) => `
+      <tr>
+        <td style="font-weight:600;"><span class="dot" style="background:${esc(s.color)};margin-right:6px;"></span>${esc(s.displayName)}</td>
+        <td class="mono">${s.vram1k} GB</td>
+        <td class="mono">${s.vram128k} GB</td>
+        <td class="mono" style="color:${s.kvDelta > 10 ? "var(--fail-text)" : "var(--accent-text)"};">+${s.kvDelta} GB</td>
+        <td class="mono">${s.pp4k}</td>
+        <td class="mono">${s.pp128k}</td>
+        <td class="mono">${s.tg1k}</td>
+        <td class="mono"><strong>${s.tg128k}</strong></td>
+        <td class="mono">${s.ttft128k}s</td>
+        <td class="mono"><strong>${s.e2e128k}s</strong></td>
+        <td class="mono">${s.b1}</td>
+        <td class="mono"><strong>${s.b8}</strong></td>
+        <td class="mono">${s.sp}×</td>
+      </tr>
+    `).join("");
+  }
+
+  document.getElementById("resetSpeedPins").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    pinnedModels.clear();
+    renderSpeedChips();
+    renderSweepChart();
+    renderBatchMatrix();
+  });
+
+  document.getElementById("speedFamilyTable").addEventListener("click", (e) => {
+    const famBtn = e.target.closest(".fam-hdr-btn[data-vendor]");
+    if (famBtn) {
+      const vModels = SPEED.filter((s) => s.vendor === famBtn.dataset.vendor);
+      const allPinned = vModels.every((s) => pinnedModels.has(s.name));
+      vModels.forEach((s) => (allPinned ? pinnedModels.delete(s.name) : pinnedModels.add(s.name)));
+    } else {
+      const mBtn = e.target.closest(".m-chip[data-model]");
+      if (!mBtn) return;
+      const m = mBtn.dataset.model;
+      if (pinnedModels.has(m)) pinnedModels.delete(m); else pinnedModels.add(m);
+    }
+    renderSpeedChips();
+    renderSweepChart();
+    renderBatchMatrix();
+  });
+
+  document.getElementById("sweepMetricTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    speedMetric = btn.dataset.metric;
+    document.querySelectorAll("#sweepMetricTabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderSweepChart();
+  });
+
+  document.getElementById("barModeTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    barMode = btn.dataset.barmode;
+    document.querySelectorAll("#barModeTabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderBatchMatrix();
+  });
+
+  document.getElementById("barBatchTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    barBatch = btn.dataset.batch;
+    if (barBatch !== "1x") barCtx = "1k";
+    renderBatchMatrix();
+  });
+
+  document.getElementById("barCtxTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    barCtx = btn.dataset.ctx;
+    if ((barMode === "decode" || barMode === "prefill") && barCtx !== "1k") {
+      barBatch = "1x";
+    }
+    renderBatchMatrix();
+  });
+
+  document.querySelector("#speedTable thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-col]");
+    if (!th) return;
+    const col = th.dataset.col;
+    tableSort = { col, asc: tableSort.col === col ? !tableSort.asc : (col === "displayName" || col === "cls" || col === "e2e128k" || col === "ttft128k") };
+    renderSpeedTable();
+  });
+
+  const tooltip = document.getElementById("chartTooltip");
+  document.getElementById("sweepSvg").addEventListener("mousemove", (e) => {
+    const pt = e.target.closest(".sweep-pt");
+    if (!pt) { tooltip.style.display = "none"; return; }
+    tooltip.innerHTML = `<strong>${esc(pt.dataset.name)}</strong><br/>${t("Kontext", "Context")}: <code>${esc(pt.dataset.ctx)}</code> · ${t("Wert", "Value")}: <strong>${esc(pt.dataset.val)} ${esc(pt.dataset.unit)}</strong>`;
+    tooltip.style.display = "block";
+    tooltip.style.left = `${e.clientX + 12}px`;
+    tooltip.style.top = `${e.clientY - 12}px`;
+  });
+  document.getElementById("sweepSvg").addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+
+  renderSpeedChips();
+  renderSweepChart();
+  renderBatchMatrix();
+  renderSpeedTable();
+
+  // ---------------- Page 4: oMLX Testergebnisse ----------------
+  const INTEL = DATA.intelligence || [];
+  const PRAXIS = DATA.praxis_runs || [];
+  const PRAXIS_CASE_IDS = (TESTCASES.length ? TESTCASES.map((t) => t.id) : ["TC-01", "TC-02", "TC-03", "TC-07", "TC-08", "TC-09", "TC-10", "TC-11", "TC-12", "TC-13", "TC-14"]);
+
+  let resSource = "all";
+  let resThink = "all";
+  let activeBench = "AVG";
+  let intelTableView = "score";
+  let intelTableSort = { col: "avg", asc: false };
+  const resPinnedModels = new Set();
+
+  const RES_FAMILY_ORDER = [
+    "Anthropic", "OpenAI", "Google DeepMind", "Qwen (Alibaba)",
+    "NVIDIA", "Thinking Machines Lab", "Meta", "MistralAI",
+    "DeepSeek", "Z.ai", "MiniMax", "Moonshot AI",
+  ];
+  function getResFamily(baseName) {
+    if (/claude/i.test(baseName)) return "Anthropic";
+    if (/gpt/i.test(baseName)) return "OpenAI";
+    if (/gemma/i.test(baseName)) return "Google DeepMind";
+    if (/qwen|ornith|groot/i.test(baseName)) return "Qwen (Alibaba)";
+    if (/nemotron/i.test(baseName)) return "NVIDIA";
+    if (/inkling/i.test(baseName)) return "Thinking Machines Lab";
+    if (/llama|muse/i.test(baseName)) return "Meta";
+    if (/mistral/i.test(baseName)) return "MistralAI";
+    if (/deepseek/i.test(baseName)) return "DeepSeek";
+    if (/glm/i.test(baseName)) return "Z.ai";
+    if (/minimax/i.test(baseName)) return "MiniMax";
+    if (/kimi/i.test(baseName)) return "Moonshot AI";
+    return "Sonstige";
+  }
+
+  const PURE_NO_THINK_MODELS = new Set([
+    "Qwen3-Coder-Next-MLX-4bit",
+    "Llama-3.3-70B-Instruct-4bit",
+    "Mistral-Small-3.2-24B-Instruct-2506-MLX-4bit",
+  ]);
+
+  // Alle eindeutigen Basis-Modelle aus INTEL sammeln (unter Berücksichtigung von EXCLUDED_MODELS)
+  const RES_BASE_MODELS = (() => {
+    const map = new Map();
+    for (const b of INTEL) {
+      for (const pt of (b.points || [])) {
+        const info = parseRunVariant(pt.model);
+        if (EXCLUDED_MODELS.has(info.base) || EXCLUDED_MODELS.has(info.raw)) continue;
+        if (!map.has(info.base)) {
+          map.set(info.base, {
+            base: info.base,
+            displayName: info.displayName,
+            family: getResFamily(info.base),
+            color: info.color,
+            isCloud: info.isCloud,
+          });
+        }
+      }
+    }
+    return Array.from(map.values());
+  })();
+
+  function renderResFamilyFilter() {
+    const families = RES_FAMILY_ORDER.filter((f) => RES_BASE_MODELS.some((m) => m.family === f));
+    const resetBtn = document.getElementById("resetResPins");
+    resetBtn.style.display = resPinnedModels.size > 0 ? "inline-flex" : "none";
+    document.getElementById("resPinStatus").textContent = resPinnedModels.size > 0
+      ? t(`(${resPinnedModels.size} ausgewählt)`, `(${resPinnedModels.size} selected)`)
+      : t("(Alle)", "(All)");
+
+    document.getElementById("resFamilyTable").innerHTML = families.map((fam) => {
+      const famModels = RES_BASE_MODELS
+        .filter((m) => m.family === fam)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" }));
+      const allPinned = famModels.every((m) => resPinnedModels.has(m.base));
+      const btns = famModels.map((m) => {
+        const isPinned = resPinnedModels.has(m.base);
+        const dimmed = resPinnedModels.size > 0 && !isPinned;
+        return `
+          <button class="m-chip ${isPinned ? "pinned" : ""} ${dimmed ? "dimmed" : ""}" data-resmodel="${esc(m.base)}" title="${esc(m.displayName)}" type="button">
+            <span class="dot" style="background:${esc(m.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+            <span>${esc(m.displayName)}</span>
+          </button>
+        `;
+      }).join("");
+      return `
+        <div class="family-col">
+          <button class="fam-hdr-btn ${allPinned ? "active" : ""}" data-resfam="${esc(fam)}" type="button">
+            <span>${esc(fam)}</span>
+            <span style="opacity:0.7;font-family:var(--mono);">${famModels.length}</span>
+          </button>
+          <div class="fam-col-list">${btns}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function parseRunVariant(rawName) {
+    const s = String(rawName || "");
+    const cloud = s.includes("(Kiro");
+    let thinkMode = "think";
+    let isEffortLow = false;
+    let base = s;
+    if (/\(no-think\)/i.test(s)) {
+      thinkMode = "no-think";
+      base = s.replace(/\s*\(no-think\)/i, "").trim();
+    } else if (/\(effort=low\)/i.test(s)) {
+      isEffortLow = true;
+      base = s.replace(/\s*\(effort=low\)/i, "").trim();
+      if (/gpt-oss/i.test(base)) {
+        thinkMode = "no-think";
+      } else if (/inkling|flash-next|3\.8-27b/i.test(base)) {
+        thinkMode = "think";
+      } else {
+        thinkMode = "effort-low";
+      }
+    } else if (PURE_NO_THINK_MODELS.has(base)) {
+      thinkMode = "no-think";
+    }
+    return {
+      raw: s,
+      base,
+      displayName: getDisplayName(base),
+      isCloud: cloud,
+      thinkMode,
+      isEffortLow,
+      color: PALETTE[base] || (cloud ? "#4A6B82" : "#3D6B58"),
+    };
+  }
+
+  function passesResFilter(info, applyPinned = false) {
+    if (EXCLUDED_MODELS.has(info.base) || EXCLUDED_MODELS.has(info.raw)) return false;
+    if (info.thinkMode === "effort-low") return false;
+    if (resSource === "local" && info.isCloud) return false;
+    if (resSource === "cloud" && !info.isCloud) return false;
+    if (resThink !== "all" && resThink !== "best" && info.thinkMode !== resThink) return false;
+    if (applyPinned && resPinnedModels.size > 0 && !resPinnedModels.has(info.base)) return false;
+    return true;
+  }
+
+  function modeBadgeHtml(info) {
+    if (info.isCloud) return `<span class="mode-pill mode-cloud">Cloud</span>`;
+    if (info.bestMix) return `<span class="mode-pill mode-think">${esc(info.bestMix)}</span>`;
+    if (info.thinkMode === "no-think") return `<span class="mode-pill mode-nothink">${info.isEffortLow ? "No-Think (low)" : "No-Think"}</span>`;
+    return `<span class="mode-pill mode-think">${info.isEffortLow ? "Think (low)" : "Think"}</span>`;
+  }
+
+  function renderIntelTabs() {
+    const tabs = [{ id: "AVG", label: t("Gesamt-Ø", "Overall Avg") }].concat(
+      INTEL.map((b) => ({ id: b.id, label: b.id.replace("_CHALLENGE", "").replace("_", "-") }))
+    );
+    document.getElementById("intelBenchTabs").innerHTML = tabs.map((tab) =>
+      `<button class="seg-btn ${activeBench === tab.id ? "active" : ""}" data-bench="${esc(tab.id)}" type="button">${esc(tab.label)}</button>`
+    ).join("");
+  }
+
+  function pickBestIntelPerBase(list) {
+    if (resThink !== "best") return list;
+    const best = new Map();
+    for (const item of list) {
+      const key = item.info.base;
+      const cur = best.get(key);
+      if (!cur || item.y > cur.y || (item.y === cur.y && (item.x ?? 9999) < (cur.x ?? 9999))) {
+        best.set(key, item);
+      }
+    }
+    return Array.from(best.values());
+  }
+
+  function getFilteredIntelPoints() {
+    if (activeBench === "AVG") {
+      if (resThink === "best") {
+        // Pro Benchmark und Basis-Modell den besten Lauf (think vs. no-think) wählen und danach kombinieren
+        const byBase = new Map();
+        for (const b of INTEL) {
+          const perBenchBest = new Map();
+          for (const pt of (b.points || [])) {
+            const info = parseRunVariant(pt.model);
+            if (!passesResFilter(info, true)) continue;
+            const cur = perBenchBest.get(info.base);
+            if (!cur || (pt.y ?? -1) > (cur.pt.y ?? -1) || ((pt.y ?? -1) === (cur.pt.y ?? -1) && (pt.x ?? 9999) < (cur.pt.x ?? 9999))) {
+              perBenchBest.set(info.base, { info, pt });
+            }
+          }
+          for (const [base, winner] of perBenchBest) {
+            if (!byBase.has(base)) {
+              byBase.set(base, { info: { ...winner.info }, ys: [], xs: [], tCount: 0, ntCount: 0 });
+            }
+            const agg = byBase.get(base);
+            if (winner.pt.y != null) agg.ys.push(winner.pt.y);
+            if (winner.pt.x != null) agg.xs.push(winner.pt.x);
+            if (winner.info.thinkMode === "no-think") agg.ntCount += 1; else agg.tCount += 1;
+          }
+        }
+        const list = [];
+        for (const [, e] of byBase) {
+          if (!e.ys.length) continue;
+          const avgY = +(e.ys.reduce((a, b) => a + b, 0) / e.ys.length).toFixed(1);
+          const sumX = e.xs.length ? +(e.xs.reduce((a, b) => a + b, 0)).toFixed(1) : null;
+          if (!e.info.isCloud) {
+            e.info.bestMix = e.ntCount === 0 ? "Think" : (e.tCount === 0 ? "No-Think" : `${e.tCount}T/${e.ntCount}NT`);
+          }
+          list.push({
+            info: e.info,
+            y: avgY,
+            x: sumX,
+            note: t(
+              `Best-of über ${e.ys.length}/${INTEL.length} Benchmarks (${e.info.isCloud ? "Cloud" : `${e.tCount}× Think, ${e.ntCount}× No-Think`})${sumX != null ? ` · Σ ${sumX}m` : ""}`,
+              `Best-of across ${e.ys.length}/${INTEL.length} benchmarks (${e.info.isCloud ? "Cloud" : `${e.tCount}× Think, ${e.ntCount}× No-Think`})${sumX != null ? ` · Σ ${sumX}m` : ""}`
+            ),
+          });
+        }
+        return list;
+      }
+
+      const byModel = new Map();
+      for (const b of INTEL) {
+        for (const pt of (b.points || [])) {
+          const info = parseRunVariant(pt.model);
+          if (!passesResFilter(info, true)) continue;
+          if (!byModel.has(pt.model)) {
+            byModel.set(pt.model, { info, ys: [], xs: [], count: 0 });
+          }
+          const entry = byModel.get(pt.model);
+          if (pt.y != null) entry.ys.push(pt.y);
+          if (pt.x != null) entry.xs.push(pt.x);
+          entry.count += 1;
+        }
+      }
+      const list = [];
+      for (const [, e] of byModel) {
+        if (!e.ys.length) continue;
+        const avgY = +(e.ys.reduce((a, b) => a + b, 0) / e.ys.length).toFixed(1);
+        const sumX = e.xs.length ? +(e.xs.reduce((a, b) => a + b, 0)).toFixed(1) : null;
+        list.push({
+          info: e.info,
+          y: avgY,
+          x: sumX,
+          note: t(
+            `Ø über ${e.ys.length}/${INTEL.length} Benchmarks${sumX != null ? ` · Σ ${sumX}m` : ""}`,
+            `Avg across ${e.ys.length}/${INTEL.length} benchmarks${sumX != null ? ` · Σ ${sumX}m` : ""}`
+          ),
+        });
+      }
+      return list;
+    }
+
+    const benchObj = INTEL.find((b) => b.id === activeBench);
+    if (!benchObj) return [];
+    const list = [];
+    for (const pt of (benchObj.points || [])) {
+      const info = parseRunVariant(pt.model);
+      if (!passesResFilter(info, true)) continue;
+      list.push({ info, y: pt.y, x: pt.x, note: pt.note || "" });
+    }
+    return pickBestIntelPerBase(list);
+  }
+
+  function renderIntelSection() {
+    const pts = getFilteredIntelPoints().sort((a, b) => (b.y - a.y) || ((a.x ?? 9999) - (b.x ?? 9999)));
+    const benchObj = INTEL.find((b) => b.id === activeBench);
+    document.getElementById("intelTitle").textContent = activeBench === "AVG"
+      ? t("Standard-Benchmarks · Gesamt-Ø", "Standard Benchmarks · Overall Avg")
+      : t(`Standard-Benchmark · ${benchObj ? benchObj.title : activeBench}`, `Standard Benchmark · ${benchObj ? benchObj.title : activeBench}`);
+    document.getElementById("intelSub").textContent = activeBench === "AVG"
+      ? t(`Durchschnittliche Accuracy (%) über bis zu ${INTEL.length} Benchmarks (sortiert: Best → Worst)`, `Average accuracy (%) across up to ${INTEL.length} benchmarks (sorted: Best → Worst)`)
+      : t("Accuracy (%) je Modell und Thinking-Modus (sortiert: Best → Worst)", "Accuracy (%) per model and thinking mode (sorted: Best → Worst)");
+
+    const barsEl = document.getElementById("intelBars");
+    if (!pts.length) {
+      barsEl.innerHTML = `<p style="color:var(--muted);margin:8px 0;">${t("Keine Ergebnisse für diese Filterkombination vorhanden.", "No results available for this filter combination.")}</p>`;
+    } else {
+      barsEl.innerHTML = pts.map((p) => {
+        const w = Math.max(0, Math.min(100, p.y));
+        const op = p.info.thinkMode === "no-think" ? 0.65 : 0.95;
+        return `
+          <div class="batch-row" style="grid-template-columns:255px 1fr 78px;">
+            <div class="batch-name" title="${esc(p.note)}">
+              <span class="dot" style="background:${esc(p.info.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+              <span style="overflow:hidden;text-overflow:ellipsis;">${esc(p.info.displayName)}</span>
+              ${modeBadgeHtml(p.info)}
+            </div>
+            <div class="batch-bars">
+              <div class="batch-bar-line" style="grid-template-columns:1fr 56px;">
+                <div class="bar-track">
+                  <div class="bar-fill ${p.info.isCloud ? "is-cloud" : ""}" style="width:${w.toFixed(1)}%;background:${esc(p.info.color)};color:${esc(p.info.color)};opacity:${op};"></div>
+                </div>
+                <span class="batch-val-lbl" style="color:var(--text);font-weight:700;">${p.y}%</span>
+              </div>
+            </div>
+            <div class="mono" style="text-align:right;font-size:11.5px;color:var(--muted);">
+              ${p.x != null ? `${p.x}m` : "—"}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // Scatter Plot (Accuracy vs Runtime)
+    const svg = document.getElementById("scatterSvg");
+    const validScatter = pts.filter((p) => p.x != null && p.y != null);
+    document.getElementById("scatterTitle").textContent = activeBench === "AVG"
+      ? t("Accuracy vs. Gesamtlaufzeit (alle gemessenen Benchmarks)", "Accuracy vs. Total Runtime (all measured benchmarks)")
+      : t(`Accuracy vs. Laufzeit · ${benchObj ? benchObj.title : activeBench}`, `Accuracy vs. Runtime · ${benchObj ? benchObj.title : activeBench}`);
+
+    if (!validScatter.length) {
+      svg.innerHTML = `<text x="460" y="160" text-anchor="middle" fill="var(--muted)" font-size="13">${t("Keine Laufzeitdaten für diesen Filter.", "No runtime data for this filter.")}</text>`;
+      return;
+    }
+
+    const W = 920, H = 320, pad = { l: 52, r: 28, t: 20, b: 38 };
+    const plotW = W - pad.l - pad.r;
+    const plotH = H - pad.t - pad.b;
+
+    const minY = Math.max(0, Math.floor(Math.min(...validScatter.map((p) => p.y)) / 10) * 10 - 5);
+    const maxY = 100;
+    const maxX = Math.max(10, Math.ceil(Math.max(...validScatter.map((p) => p.x)) * 1.08));
+
+    const xAt = (x) => pad.l + (x / maxX) * plotW;
+    const yAt = (y) => pad.t + plotH - ((y - minY) / Math.max(1, maxY - minY)) * plotH;
+
+    let grid = "";
+    for (let yv = minY; yv <= 100; yv += 10) {
+      if (yv < minY) continue;
+      const y = yAt(yv);
+      grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+      grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="var(--subtle)" font-size="11" font-family="var(--mono)">${yv}%</text>`;
+    }
+    const xTicks = 5;
+    for (let i = 0; i <= xTicks; i++) {
+      const xv = Math.round((maxX / xTicks) * i);
+      const x = xAt(xv);
+      grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3" />`;
+      grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">${xv}m</text>`;
+    }
+
+    const dots = validScatter.map((p) => {
+      const cx = +xAt(p.x).toFixed(1);
+      const cy = +yAt(p.y).toFixed(1);
+      const isNoThink = p.info.thinkMode === "no-think";
+      const label = `${p.info.displayName} (${p.info.isCloud ? "Cloud" : (p.info.bestMix || p.info.thinkMode)})`;
+      if (p.info.isCloud) {
+        const r = 6.2;
+        const ptsAttr = `${cx},${(cy - r).toFixed(1)} ${(cx + r).toFixed(1)},${cy} ${cx},${(cy + r).toFixed(1)} ${(cx - r).toFixed(1)},${cy}`;
+        return `<polygon class="scatter-pt" points="${ptsAttr}" fill="${esc(p.info.color)}" stroke="var(--surface)" stroke-width="1.2" data-label="${esc(label)}" data-acc="${p.y}" data-time="${p.x}" data-note="${esc(p.note)}" style="cursor:pointer;" />`;
+      }
+      return `<circle class="scatter-pt" cx="${cx}" cy="${cy}" r="5" fill="${isNoThink ? "var(--surface)" : esc(p.info.color)}" stroke="${esc(p.info.color)}" stroke-width="${isNoThink ? 2.2 : 1.5}" data-label="${esc(label)}" data-acc="${p.y}" data-time="${p.x}" data-note="${esc(p.note)}" style="cursor:pointer;" />`;
+    }).join("");
+
+    svg.innerHTML = grid + dots;
+  }
+
+  function renderIntelTable() {
+    const benchIds = INTEL.map((b) => b.id);
+    const shortName = (id) => id.replace("_CHALLENGE", "").replace("_", "-");
+
+    document.getElementById("intelHeadRow").innerHTML = `
+      <th data-icol="displayName" style="text-align:left;">${t("Modell", "Model")}</th>
+      <th data-icol="mode" style="text-align:left;">${t("Modus", "Mode")}</th>
+      <th data-icol="avg">${t("Gesamt-Ø", "Overall Avg")}</th>
+      <th data-icol="time">${t("Σ Zeit", "Σ Time")}</th>
+      ${benchIds.map((id) => `<th data-icol="${esc(id)}">${esc(shortName(id))}</th>`).join("")}
+    `;
+
+    // Matrix-Zeilen aufbauen (respektiert Quelle, Modus inkl. Best-of, Modellfamilien-Filter)
+    const rowMap = new Map();
+    for (const b of INTEL) {
+      for (const pt of (b.points || [])) {
+        const info = parseRunVariant(pt.model);
+        if (!passesResFilter(info, true)) continue;
+        const rowKey = resThink === "best" ? info.base : info.raw;
+        if (!rowMap.has(rowKey)) {
+          rowMap.set(rowKey, {
+            info: { ...info },
+            scores: {},
+            times: {},
+            tCount: 0,
+            ntCount: 0,
+          });
+        }
+        const row = rowMap.get(rowKey);
+        const curScore = row.scores[b.id];
+        const curTime = row.times[b.id];
+        if (
+          curScore == null ||
+          (pt.y ?? -1) > curScore ||
+          ((pt.y ?? -1) === curScore && (pt.x ?? 9999) < (curTime ?? 9999))
+        ) {
+          if (resThink === "best" && curScore != null) {
+            // alten Zähler korrigieren nicht nötig, wir zählen unten sauber
+          }
+          row.scores[b.id] = pt.y;
+          row.times[b.id] = pt.x;
+          row[`mode_${b.id}`] = info.thinkMode;
+        }
+      }
+    }
+
+    const rows = [];
+    for (const [, r] of rowMap) {
+      const vals = benchIds.map((id) => r.scores[id]).filter((v) => v != null);
+      if (!vals.length) continue;
+      const avg = +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+      const tVals = benchIds.map((id) => r.times[id]).filter((v) => v != null);
+      const time = tVals.length ? +(tVals.reduce((a, b) => a + b, 0)).toFixed(1) : null;
+
+      if (resThink === "best" && !r.info.isCloud) {
+        let tc = 0, ntc = 0;
+        for (const id of benchIds) {
+          if (r.scores[id] == null) continue;
+          if (r[`mode_${id}`] === "no-think") ntc++; else tc++;
+        }
+        r.info.bestMix = ntc === 0 ? "Think" : (tc === 0 ? "No-Think" : `${tc}T/${ntc}NT`);
+      }
+
+      rows.push({
+        ...r,
+        displayName: r.info.displayName,
+        mode: r.info.isCloud ? "Cloud" : (r.info.bestMix || r.info.thinkMode),
+        avg,
+        time,
+      });
+    }
+
+    rows.sort((a, b) => {
+      const col = intelTableSort.col;
+      let va, vb;
+      if (col === "displayName" || col === "mode") {
+        va = a[col]; vb = b[col];
+        return intelTableSort.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      }
+      if (col === "avg" || col === "time") {
+        va = a[col]; vb = b[col];
+      } else {
+        va = a.scores[col]; vb = b.scores[col];
+      }
+      return intelTableSort.asc
+        ? (va ?? 99999) - (vb ?? 99999)
+        : (vb ?? -1) - (va ?? -1);
+    });
+
+    const tbody = document.getElementById("intelTableBody");
+    if (!rows.length) {
+      tbody.innerHTML = `<tr><td colspan="${4 + benchIds.length}" style="text-align:left;color:var(--muted);">${t("Keine Ergebnisse für diese Filterkombination.", "No results for this filter combination.")}</td></tr>`;
+      return;
+    }
+
+    // Relative Platzierung innerhalb der aktuell gefilterten `rows` berechnen (Competition Ranking: 1, 1, 3)
+    const rankMap = {};
+    const calcRanks = (key, getter, lowerIsBetter = false) => {
+      const vals = rows.map((r) => getter(r)).filter((v) => v != null);
+      vals.sort((a, b) => (lowerIsBetter ? a - b : b - a));
+      rankMap[key] = new Map();
+      rows.forEach((r) => {
+        const v = getter(r);
+        if (v != null) rankMap[key].set(r, vals.indexOf(v) + 1);
+      });
+    };
+    calcRanks("avg", (r) => r.avg, false);
+    calcRanks("time", (r) => r.time, true);
+    benchIds.forEach((id) => calcRanks(id, (r) => r.scores[id], false));
+
+    const fmtRank = (r, key) => {
+      const rk = rankMap[key].get(r);
+      if (rk == null) return "—";
+      if (rk === 1) return `<span style="color:var(--accent-text);font-weight:700;">#1</span>`;
+      if (rk <= 3) return `<span style="color:var(--text);font-weight:600;">#${rk}</span>`;
+      return `<span style="color:var(--muted);">#${rk}</span>`;
+    };
+
+    tbody.innerHTML = rows.map((r) => `
+      <tr>
+        <td style="font-weight:600;"><span class="dot" style="background:${esc(r.info.color)};margin-right:6px;"></span>${esc(r.displayName)}</td>
+        <td style="text-align:left;">${modeBadgeHtml(r.info)}</td>
+        <td class="mono"><strong>${intelTableView === "rank" ? fmtRank(r, "avg") : `${r.avg}%`}</strong></td>
+        <td class="mono" style="color:var(--muted);">${intelTableView === "rank" ? fmtRank(r, "time") : (r.time != null ? `${r.time}m` : "—")}</td>
+        ${benchIds.map((id) => `<td class="mono">${intelTableView === "rank" ? fmtRank(r, id) : (r.scores[id] != null ? `${r.scores[id]}%` : "—")}</td>`).join("")}
+      </tr>
+    `).join("");
+  }
+
+  function parseCaseScore(c) {
+    if (!c) return { pts: 0, max: 0, text: "—" };
+    const m = String(c.score || "").match(/(\d+)\s*\/\s*(\d+)/);
+    if (m) return { pts: parseInt(m[1], 10), max: parseInt(m[2], 10), text: `${m[1]}/${m[2]}` };
+    return { pts: c.passed ? 1 : 0, max: 1, text: c.passed ? "1/1" : "0/1" };
+  }
+
+  function enrichPraxisRun(r, info) {
+    let ptsSum = 0;
+    let maxSum = 0;
+    for (const cid of PRAXIS_CASE_IDS) {
+      const c = (r.cases || {})[cid];
+      if (!c) continue;
+      const sc = parseCaseScore(c);
+      ptsSum += sc.pts;
+      maxSum += sc.max;
+    }
+    const ptsPct = maxSum > 0 ? +((ptsSum / maxSum) * 100).toFixed(1) : (r.pct || 0);
+    return { ...r, info, ptsSum, maxSum, ptsPct };
+  }
+
+  let activePraxisCase = "ALL";
+  let praxisTableView = "score";
+  let praxisTableSort = { col: "ptsPct", asc: false };
+  const praxisPinnedModels = new Set();
+
+  const PRAXIS_BASE_MODELS = (() => {
+    const map = new Map();
+    for (const r of PRAXIS) {
+      const info = parseRunVariant(r.model);
+      if (EXCLUDED_MODELS.has(info.base) || EXCLUDED_MODELS.has(info.raw)) continue;
+      if (!map.has(info.base)) {
+        map.set(info.base, {
+          base: info.base,
+          displayName: info.displayName,
+          family: getResFamily(info.base),
+          color: info.color,
+          isCloud: info.isCloud,
+        });
+      }
+    }
+    return Array.from(map.values());
+  })();
+
+  function renderPraxisFamilyFilter() {
+    const families = RES_FAMILY_ORDER.filter((f) => PRAXIS_BASE_MODELS.some((m) => m.family === f));
+    const resetBtn = document.getElementById("resetPraxisPins");
+    resetBtn.style.display = praxisPinnedModels.size > 0 ? "inline-flex" : "none";
+    document.getElementById("praxisPinStatus").textContent = praxisPinnedModels.size > 0
+      ? t(`(${praxisPinnedModels.size} ausgewählt)`, `(${praxisPinnedModels.size} selected)`)
+      : t("(Alle)", "(All)");
+
+    document.getElementById("praxisFamilyTable").innerHTML = families.map((fam) => {
+      const famModels = PRAXIS_BASE_MODELS
+        .filter((m) => m.family === fam)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" }));
+      const allPinned = famModels.every((m) => praxisPinnedModels.has(m.base));
+      const btns = famModels.map((m) => {
+        const isPinned = praxisPinnedModels.has(m.base);
+        const dimmed = praxisPinnedModels.size > 0 && !isPinned;
+        return `
+          <button class="m-chip ${isPinned ? "pinned" : ""} ${dimmed ? "dimmed" : ""}" data-praxmodel="${esc(m.base)}" title="${esc(m.displayName)}" type="button">
+            <span class="dot" style="background:${esc(m.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+            <span>${esc(m.displayName)}</span>
+          </button>
+        `;
+      }).join("");
+      return `
+        <div class="family-col">
+          <button class="fam-hdr-btn ${allPinned ? "active" : ""}" data-praxfam="${esc(fam)}" type="button">
+            <span>${esc(fam)}</span>
+            <span style="opacity:0.7;font-family:var(--mono);">${famModels.length}</span>
+          </button>
+          <div class="fam-col-list">${btns}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function renderPraxisCaseTabs() {
+    const tabs = [{ id: "ALL", label: t("Gesamt", "Overall") }].concat(PRAXIS_CASE_IDS.map((cid) => ({ id: cid, label: cid })));
+    document.getElementById("praxisCaseTabs").innerHTML = tabs.map((tab) =>
+      `<button class="seg-btn ${activePraxisCase === tab.id ? "active" : ""}" data-pcase="${esc(tab.id)}" type="button">${esc(tab.label)}</button>`
+    ).join("");
+  }
+
+  function getFilteredPraxisRuns() {
+    const byKey = new Map();
+    for (const r of PRAXIS) {
+      const info = parseRunVariant(r.model);
+      if (!passesResFilter(info, false)) continue;
+      if (praxisPinnedModels.size > 0 && !praxisPinnedModels.has(info.base)) continue;
+      const enriched = enrichPraxisRun(r, info);
+      const key = resThink === "best" ? info.base : `${info.base}__${info.thinkMode}`;
+      const existing = byKey.get(key);
+      if (!existing) {
+        byKey.set(key, enriched);
+      } else {
+        const better = (enriched.ptsPct > existing.ptsPct) ||
+          (enriched.ptsPct === existing.ptsPct && enriched.cutoffs < existing.cutoffs) ||
+          (enriched.ptsPct === existing.ptsPct && enriched.cutoffs === existing.cutoffs && enriched.e2e_sum_s < existing.e2e_sum_s);
+        if (better) byKey.set(key, enriched);
+      }
+    }
+    return Array.from(byKey.values());
+  }
+
+  function renderPraxisSection() {
+    const runs = getFilteredPraxisRuns();
+
+    // 1. Balken & Scatter für Gesamt oder gewählten Testcase
+    const barPts = runs.map((r) => {
+      if (activePraxisCase === "ALL") {
+        return {
+          info: r.info,
+          pct: r.ptsPct,
+          labelVal: `${r.ptsSum}/${r.maxSum} (${r.ptsPct}%)`,
+          timeS: r.e2e_sum_s,
+          note: `${r.passed}/${r.total} Cases · ${r.cutoffs} Cutoffs · Σ ${r.e2e_sum_s}s`,
+        };
+      }
+      const c = (r.cases || {})[activePraxisCase];
+      if (!c) return null;
+      const sc = parseCaseScore(c);
+      const pct = sc.max > 0 ? +((sc.pts / sc.max) * 100).toFixed(1) : 0;
+      const timeS = c.e2e_s != null ? +c.e2e_s.toFixed(1) : null;
+      return {
+        info: r.info,
+        pct,
+        labelVal: `${sc.text} (${pct}%)`,
+        timeS,
+        note: `${activePraxisCase}: ${c.score || sc.text} · ${timeS ?? "?"}s · ${c.finish_reason || ""}`,
+      };
+    }).filter(Boolean).sort((a, b) => (b.pct - a.pct) || ((a.timeS ?? 99999) - (b.timeS ?? 99999)));
+
+    const tcObj = TESTCASES.find((tc) => tc.id === activePraxisCase);
+    document.getElementById("praxisBarTitle").textContent = activePraxisCase === "ALL"
+      ? t("Praxis-Suite · Gesamtpunkte (%)", "Practice Suite · Total Score (%)")
+      : t(`Praxis-Suite · ${activePraxisCase}${tcObj ? ` (${tcObj.title})` : ""}`, `Practice Suite · ${activePraxisCase}${tcObj ? ` (${tcObj.title})` : ""}`);
+    document.getElementById("praxisBarSub").textContent = activePraxisCase === "ALL"
+      ? t("Erreichte Punkte über alle 11 Tasks (sortiert: Best → Worst)", "Points achieved across all 11 tasks (sorted: Best → Worst)")
+      : t("Erreichte Teilpunkte je Modell (sortiert: Best → Worst)", "Partial points achieved per model (sorted: Best → Worst)");
+
+    const barsEl = document.getElementById("praxisBars");
+    if (!barPts.length) {
+      barsEl.innerHTML = `<p style="color:var(--muted);margin:8px 0;">${t("Keine Ergebnisse für diese Filterkombination vorhanden.", "No results available for this filter combination.")}</p>`;
+    } else {
+      barsEl.innerHTML = barPts.map((p) => {
+        const w = Math.max(0, Math.min(100, p.pct));
+        const op = p.info.thinkMode === "no-think" ? 0.65 : 0.95;
+        return `
+          <div class="batch-row" style="grid-template-columns:255px 1fr 78px;">
+            <div class="batch-name" title="${esc(p.note)}">
+              <span class="dot" style="background:${esc(p.info.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+              <span style="overflow:hidden;text-overflow:ellipsis;">${esc(p.info.displayName)}</span>
+              ${modeBadgeHtml(p.info)}
+            </div>
+            <div class="batch-bars">
+              <div class="batch-bar-line" style="grid-template-columns:1fr 98px;">
+                <div class="bar-track">
+                  <div class="bar-fill ${p.info.isCloud ? "is-cloud" : ""}" style="width:${w.toFixed(1)}%;background:${esc(p.info.color)};color:${esc(p.info.color)};opacity:${op};"></div>
+                </div>
+                <span class="batch-val-lbl" style="color:var(--text);font-weight:700;">${esc(p.labelVal)}</span>
+              </div>
+            </div>
+            <div class="mono" style="text-align:right;font-size:11.5px;color:var(--muted);">
+              ${p.timeS != null ? `${p.timeS}s` : "—"}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // 2. Scatter-Plot (Punkte % vs. E2E-Laufzeit s)
+    const svg = document.getElementById("praxisScatterSvg");
+    const validScatter = barPts.filter((p) => p.timeS != null);
+    document.getElementById("praxisScatterTitle").textContent = activePraxisCase === "ALL"
+      ? t("Punkte (%) vs. Gesamtlaufzeit (Σ E2E)", "Score (%) vs. Total Runtime (Σ E2E)")
+      : t(`Punkte (%) vs. Laufzeit · ${activePraxisCase}`, `Score (%) vs. Runtime · ${activePraxisCase}`);
+
+    if (!validScatter.length) {
+      svg.innerHTML = `<text x="460" y="160" text-anchor="middle" fill="var(--muted)" font-size="13">${t("Keine Laufzeitdaten für diesen Filter.", "No runtime data for this filter.")}</text>`;
+    } else {
+      const W = 920, H = 320, pad = { l: 52, r: 28, t: 20, b: 38 };
+      const plotW = W - pad.l - pad.r;
+      const plotH = H - pad.t - pad.b;
+      const minY = Math.max(0, Math.floor(Math.min(...validScatter.map((p) => p.pct)) / 10) * 10 - 10);
+      const maxY = 100;
+      const maxX = Math.max(10, Math.ceil(Math.max(...validScatter.map((p) => p.timeS)) * 1.08));
+      const xAt = (x) => pad.l + (x / maxX) * plotW;
+      const yAt = (y) => pad.t + plotH - ((y - minY) / Math.max(1, maxY - minY)) * plotH;
+
+      let grid = "";
+      for (let yv = minY; yv <= 100; yv += 20) {
+        const y = yAt(yv);
+        grid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="var(--border)" stroke-width="1" />`;
+        grid += `<text x="${pad.l - 8}" y="${y + 4}" text-anchor="end" fill="var(--subtle)" font-size="11" font-family="var(--mono)">${yv}%</text>`;
+      }
+      const xTicks = 5;
+      for (let i = 0; i <= xTicks; i++) {
+        const xv = Math.round((maxX / xTicks) * i);
+        const x = xAt(xv);
+        grid += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${H - pad.b}" stroke="var(--border)" stroke-width="1" stroke-dasharray="2,3" />`;
+        grid += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="var(--muted)" font-size="11" font-family="var(--mono)">${xv}s</text>`;
+      }
+      const dots = validScatter.map((p) => {
+        const cx = +xAt(p.timeS).toFixed(1);
+        const cy = +yAt(p.pct).toFixed(1);
+        const isNoThink = p.info.thinkMode === "no-think";
+        const label = `${p.info.displayName} (${p.info.isCloud ? "Cloud" : p.info.thinkMode})`;
+        if (p.info.isCloud) {
+          const r = 6.2;
+          const ptsAttr = `${cx},${(cy - r).toFixed(1)} ${(cx + r).toFixed(1)},${cy} ${cx},${(cy + r).toFixed(1)} ${(cx - r).toFixed(1)},${cy}`;
+          return `<polygon class="praxis-scatter-pt" points="${ptsAttr}" fill="${esc(p.info.color)}" stroke="var(--surface)" stroke-width="1.2" data-label="${esc(label)}" data-acc="${p.pct}" data-time="${p.timeS}" data-note="${esc(p.note)}" style="cursor:pointer;" />`;
+        }
+        return `<circle class="praxis-scatter-pt" cx="${cx}" cy="${cy}" r="5" fill="${isNoThink ? "var(--surface)" : esc(p.info.color)}" stroke="${esc(p.info.color)}" stroke-width="${isNoThink ? 2.2 : 1.5}" data-label="${esc(label)}" data-acc="${p.pct}" data-time="${p.timeS}" data-note="${esc(p.note)}" style="cursor:pointer;" />`;
+      }).join("");
+      svg.innerHTML = grid + dots;
+    }
+
+    // 3. Vollständige Ergebnistabelle (sortierbar + Ergebnis/Platzierung)
+    const sorted = [...runs].sort((a, b) => {
+      const col = praxisTableSort.col;
+      let va, vb;
+      if (col === "displayName" || col === "mode") {
+        va = col === "displayName" ? a.info.displayName : (a.info.isCloud ? "Cloud" : a.info.thinkMode);
+        vb = col === "displayName" ? b.info.displayName : (b.info.isCloud ? "Cloud" : b.info.thinkMode);
+        return praxisTableSort.asc ? va.localeCompare(vb) : vb.localeCompare(va);
+      }
+      if (col === "ptsPct" || col === "passed" || col === "cutoffs" || col === "e2e_sum_s" || col === "avg_tps") {
+        va = a[col]; vb = b[col];
+      } else {
+        const ca = (a.cases || {})[col], cb = (b.cases || {})[col];
+        const sa = ca ? parseCaseScore(ca) : null, sb = cb ? parseCaseScore(cb) : null;
+        va = sa && sa.max > 0 ? sa.pts / sa.max : null;
+        vb = sb && sb.max > 0 ? sb.pts / sb.max : null;
+      }
+      const cmp = praxisTableSort.asc ? ((va ?? 99999) - (vb ?? 99999)) : ((vb ?? -1) - (va ?? -1));
+      return cmp !== 0 ? cmp : ((b.ptsPct - a.ptsPct) || (a.cutoffs - b.cutoffs) || (a.e2e_sum_s - b.e2e_sum_s));
+    });
+
+    document.getElementById("praxisHeadRow").innerHTML = `
+      <th data-pcol="displayName" style="text-align:left;">${t("Modell", "Model")}</th>
+      <th data-pcol="mode" style="text-align:left;">${t("Modus", "Mode")}</th>
+      <th data-pcol="ptsPct">${t("Punkte", "Points")}</th>
+      <th data-pcol="passed">Cases</th>
+      <th data-pcol="cutoffs">Cutoffs</th>
+      <th data-pcol="e2e_sum_s">Σ E2E</th>
+      <th data-pcol="avg_tps">Ø TG</th>
+      ${PRAXIS_CASE_IDS.map((cid) => `<th data-pcol="${esc(cid)}" style="text-align:center;">${esc(cid)}</th>`).join("")}
+    `;
+
+    const tbody = document.getElementById("praxisTableBody");
+    if (!sorted.length) {
+      tbody.innerHTML = `<tr><td colspan="${7 + PRAXIS_CASE_IDS.length}" style="text-align:left;color:var(--muted);">${t("Keine Praxis-Läufe für diese Filterkombination vorhanden.", "No practice runs available for this filter combination.")}</td></tr>`;
+      return;
+    }
+
+    const pRanks = {};
+    const calcPRank = (key, getter, lowerIsBetter = false) => {
+      const vals = sorted.map((r) => getter(r)).filter((v) => v != null);
+      vals.sort((a, b) => (lowerIsBetter ? a - b : b - a));
+      pRanks[key] = new Map();
+      sorted.forEach((r) => {
+        const v = getter(r);
+        if (v != null) pRanks[key].set(r, vals.indexOf(v) + 1);
+      });
+    };
+    calcPRank("ptsPct", (r) => r.ptsPct, false);
+    calcPRank("passed", (r) => r.passed, false);
+    calcPRank("cutoffs", (r) => r.cutoffs, true);
+    calcPRank("e2e_sum_s", (r) => r.e2e_sum_s, true);
+    calcPRank("avg_tps", (r) => r.avg_tps, false);
+    PRAXIS_CASE_IDS.forEach((cid) => calcPRank(cid, (r) => {
+      const c = (r.cases || {})[cid];
+      if (!c) return null;
+      const sc = parseCaseScore(c);
+      return sc.max > 0 ? +(sc.pts / sc.max).toFixed(4) : null;
+    }, false));
+
+    const fmtPRank = (r, key) => {
+      const rk = pRanks[key].get(r);
+      if (rk == null) return "—";
+      if (rk === 1) return `<span style="color:var(--accent-text);font-weight:700;">#1</span>`;
+      if (rk <= 3) return `<span style="color:var(--text);font-weight:600;">#${rk}</span>`;
+      return `<span style="color:var(--muted);">#${rk}</span>`;
+    };
+
+    tbody.innerHTML = sorted.map((r) => {
+      const caseCells = PRAXIS_CASE_IDS.map((cid) => {
+        if (praxisTableView === "rank") {
+          return `<td class="mono" style="text-align:center;">${fmtPRank(r, cid)}</td>`;
+        }
+        const c = (r.cases || {})[cid];
+        if (!c) return `<td style="text-align:center;color:var(--subtle);">—</td>`;
+        const sc = parseCaseScore(c);
+        const isCut = c.finish_reason === "length";
+        const cls = sc.pts >= sc.max ? "tc-pass" : (sc.pts > 0 ? "tc-partial" : "tc-fail");
+        const label = isCut && sc.pts === 0 ? `${sc.text} cut` : sc.text;
+        const tip = `${cid}: ${c.score || sc.text} (${c.e2e_s ?? "?"}s, ${c.finish_reason || ""})`;
+        return `<td style="text-align:center;"><span class="tc-cell ${cls}" title="${esc(tip)}">${esc(label)}</span></td>`;
+      }).join("");
+
+      return `
+        <tr>
+          <td style="font-weight:600;"><span class="dot" style="background:${esc(r.info.color)};margin-right:6px;"></span>${esc(r.info.displayName)}</td>
+          <td style="text-align:left;">${modeBadgeHtml(r.info)}</td>
+          <td class="mono">${praxisTableView === "rank" ? `<strong>${fmtPRank(r, "ptsPct")}</strong>` : `<strong>${r.ptsSum}/${r.maxSum}</strong> <span style="color:var(--muted);">(${r.ptsPct}%)</span>`}</td>
+          <td class="mono" style="color:var(--muted);">${praxisTableView === "rank" ? fmtPRank(r, "passed") : `${r.passed}/${r.total}`}</td>
+          <td class="mono" style="color:${r.cutoffs > 0 ? "var(--warn-text)" : "var(--muted)"};">${praxisTableView === "rank" ? fmtPRank(r, "cutoffs") : r.cutoffs}</td>
+          <td class="mono">${praxisTableView === "rank" ? fmtPRank(r, "e2e_sum_s") : `${r.e2e_sum_s}s`}</td>
+          <td class="mono">${praxisTableView === "rank" ? fmtPRank(r, "avg_tps") : r.avg_tps}</td>
+          ${caseCells}
+        </tr>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("praxisCaseTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    activePraxisCase = btn.dataset.pcase;
+    renderPraxisCaseTabs();
+    renderPraxisSection();
+  });
+
+  document.getElementById("praxisTableViewTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    praxisTableView = btn.dataset.pview;
+    document.querySelectorAll("#praxisTableViewTabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderPraxisSection();
+  });
+
+  document.querySelector("#praxisTable thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-pcol]");
+    if (!th) return;
+    const col = th.dataset.pcol;
+    praxisTableSort = {
+      col,
+      asc: praxisTableSort.col === col ? !praxisTableSort.asc : (col === "displayName" || col === "mode" || col === "cutoffs" || col === "e2e_sum_s"),
+    };
+    renderPraxisSection();
+  });
+
+  document.getElementById("praxisScatterSvg").addEventListener("mousemove", (e) => {
+    const pt = e.target.closest(".praxis-scatter-pt");
+    if (!pt) { tooltip.style.display = "none"; return; }
+    tooltip.innerHTML = `<strong>${esc(pt.dataset.label)}</strong><br/>${t("Punkte", "Score")}: <strong>${esc(pt.dataset.acc)}%</strong> · ${t("Dauer", "Duration")}: <strong>${esc(pt.dataset.time)}s</strong>${pt.dataset.note ? `<br/><span style="color:var(--muted);font-size:11px;">${esc(pt.dataset.note)}</span>` : ""}`;
+    tooltip.style.display = "block";
+    tooltip.style.left = `${e.clientX + 12}px`;
+    tooltip.style.top = `${e.clientY - 12}px`;
+  });
+  document.getElementById("praxisScatterSvg").addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+
+  document.getElementById("resetPraxisPins").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    praxisPinnedModels.clear();
+    renderPraxisFamilyFilter();
+    renderPraxisSection();
+  });
+
+  document.getElementById("praxisFamilyTable").addEventListener("click", (e) => {
+    const famBtn = e.target.closest(".fam-hdr-btn[data-praxfam]");
+    if (famBtn) {
+      const famModels = PRAXIS_BASE_MODELS.filter((m) => m.family === famBtn.dataset.praxfam);
+      const allPinned = famModels.every((m) => praxisPinnedModels.has(m.base));
+      famModels.forEach((m) => (allPinned ? praxisPinnedModels.delete(m.base) : praxisPinnedModels.add(m.base)));
+    } else {
+      const mBtn = e.target.closest(".m-chip[data-praxmodel]");
+      if (!mBtn) return;
+      const m = mBtn.dataset.praxmodel;
+      if (praxisPinnedModels.has(m)) praxisPinnedModels.delete(m); else praxisPinnedModels.add(m);
+    }
+    renderPraxisFamilyFilter();
+    renderPraxisSection();
+  });
+
+  function syncResFilters() {
+    document.querySelectorAll("#resSourceTabs .seg-btn, #praxisSourceTabs .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.src === resSource));
+    document.querySelectorAll("#resThinkTabs .seg-btn, #praxisThinkTabs .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.think === resThink));
+  }
+
+  ["resSourceTabs", "praxisSourceTabs"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      resSource = btn.dataset.src;
+      syncResFilters();
+      renderIntelSection();
+      renderIntelTable();
+      renderPraxisSection();
+    });
+  });
+
+  ["resThinkTabs", "praxisThinkTabs"].forEach((id) => {
+    document.getElementById(id).addEventListener("click", (e) => {
+      const btn = e.target.closest(".seg-btn");
+      if (!btn) return;
+      resThink = btn.dataset.think;
+      syncResFilters();
+      renderIntelSection();
+      renderIntelTable();
+      renderPraxisSection();
+    });
+  });
+
+  document.getElementById("intelTableViewTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    intelTableView = btn.dataset.iview;
+    document.querySelectorAll("#intelTableViewTabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderIntelTable();
+  });
+
+  document.querySelector("#intelTable thead").addEventListener("click", (e) => {
+    const th = e.target.closest("th[data-icol]");
+    if (!th) return;
+    const col = th.dataset.icol;
+    intelTableSort = {
+      col,
+      asc: intelTableSort.col === col ? !intelTableSort.asc : (col === "displayName" || col === "mode" || col === "time"),
+    };
+    renderIntelTable();
+  });
+
+  document.getElementById("intelBenchTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    activeBench = btn.dataset.bench;
+    renderIntelTabs();
+    renderIntelSection();
+  });
+
+  document.getElementById("scatterSvg").addEventListener("mousemove", (e) => {
+    const pt = e.target.closest(".scatter-pt");
+    if (!pt) { tooltip.style.display = "none"; return; }
+    tooltip.innerHTML = `<strong>${esc(pt.dataset.label)}</strong><br/>Accuracy: <strong>${esc(pt.dataset.acc)}%</strong> · ${t("Laufzeit", "Runtime")}: <strong>${esc(pt.dataset.time)}m</strong>${pt.dataset.note ? `<br/><span style="color:var(--muted);font-size:11px;">${esc(pt.dataset.note)}</span>` : ""}`;
+    tooltip.style.display = "block";
+    tooltip.style.left = `${e.clientX + 12}px`;
+    tooltip.style.top = `${e.clientY - 12}px`;
+  });
+  document.getElementById("scatterSvg").addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+
+  document.getElementById("resetResPins").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    resPinnedModels.clear();
+    renderResFamilyFilter();
+    renderIntelSection();
+    renderIntelTable();
+  });
+
+  document.getElementById("resFamilyTable").addEventListener("click", (e) => {
+    const famBtn = e.target.closest(".fam-hdr-btn[data-resfam]");
+    if (famBtn) {
+      const famModels = RES_BASE_MODELS.filter((m) => m.family === famBtn.dataset.resfam);
+      const allPinned = famModels.every((m) => resPinnedModels.has(m.base));
+      famModels.forEach((m) => (allPinned ? resPinnedModels.delete(m.base) : resPinnedModels.add(m.base)));
+    } else {
+      const mBtn = e.target.closest(".m-chip[data-resmodel]");
+      if (!mBtn) return;
+      const m = mBtn.dataset.resmodel;
+      if (resPinnedModels.has(m)) resPinnedModels.delete(m); else resPinnedModels.add(m);
+    }
+    renderResFamilyFilter();
+    renderIntelSection();
+    renderIntelTable();
+  });
+
+  renderResFamilyFilter();
+  renderIntelTabs();
+  renderIntelSection();
+  renderIntelTable();
+  renderPraxisFamilyFilter();
+  renderPraxisCaseTabs();
+  renderPraxisSection();
+
+  // ---------------- Page 6: LLM-Vergleich (3 Spiderdiagramme) ----------------
+  let cmpThink = "best";
+  const cmpSelected = new Set([
+    "gemma-4-31B-it-oQ4e-mtp",
+    "Qwen3.8-Flash-Next-oQ4e-mtp",
+    "claude-opus-5.5 (Kiro)",
+  ]);
+
+  const CMP_ALL_MODELS = (() => {
+    const map = new Map();
+    for (const m of [...RES_BASE_MODELS, ...PRAXIS_BASE_MODELS]) {
+      if (!map.has(m.base)) map.set(m.base, m);
+    }
+    for (const s of SPEED) {
+      if (!EXCLUDED_MODELS.has(s.name) && !map.has(s.name)) {
+        map.set(s.name, {
+          base: s.name,
+          displayName: s.displayName,
+          family: getResFamily(s.name),
+          color: s.color,
+          isCloud: false,
+        });
+      }
+    }
+    return Array.from(map.values());
+  })();
+
+  function renderCmpFamilyFilter() {
+    const families = RES_FAMILY_ORDER.filter((f) => CMP_ALL_MODELS.some((m) => m.family === f));
+    const resetBtn = document.getElementById("resetCmpPins");
+    resetBtn.style.display = cmpSelected.size > 0 ? "inline-flex" : "none";
+    const atLimit = cmpSelected.size >= 3;
+    document.getElementById("cmpPinStatus").textContent = cmpSelected.size > 0
+      ? t(`(${cmpSelected.size}/3 ausgewählt · max. 3)`, `(${cmpSelected.size}/3 selected · max 3)`)
+      : t("(keine – nur Flottendurchschnitt)", "(none – fleet average only)");
+
+    document.getElementById("cmpFamilyTable").innerHTML = families.map((fam) => {
+      const famModels = CMP_ALL_MODELS
+        .filter((m) => m.family === fam)
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" }));
+      const allSel = famModels.every((m) => cmpSelected.has(m.base));
+      const btns = famModels.map((m) => {
+        const isSel = cmpSelected.has(m.base);
+        const dimmed = atLimit && !isSel;
+        return `
+          <button class="m-chip ${isSel ? "pinned" : ""} ${dimmed ? "dimmed" : ""}" data-cmpmodel="${esc(m.base)}" title="${esc(dimmed ? t("Maximal 3 LLMs gleichzeitig auswählbar", "Maximum 3 LLMs selectable at once") : m.displayName)}" type="button">
+            <span>${esc(m.displayName)}</span>
+          </button>
+        `;
+      }).join("");
+      return `
+        <div class="family-col">
+          <button class="fam-hdr-btn ${allSel ? "active" : ""}" data-cmpfam="${esc(fam)}" type="button">
+            <span>${esc(fam)}</span>
+            <span style="opacity:0.7;font-family:var(--mono);">${famModels.length}</span>
+          </button>
+          <div class="fam-col-list">${btns}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  const CMP_LINE_STYLES = [
+    { color: "#FACC15", dash: "",        css: "solid"  }, // 1. LLM: Gelb durchgehend
+    { color: "#EF4444", dash: "9,5",     css: "dashed" }, // 2. LLM: Rot gestrichelt
+    { color: "#3B82F6", dash: "2.6,4.8", css: "dotted" }, // 3. LLM: Blau gepunktet
+  ];
+
+  function renderRadarSvg(svgId, axes, fleetVals, modelSeries) {
+    const svg = document.getElementById(svgId);
+    svg.setAttribute("viewBox", "-32 0 604 440");
+    const cx = 270, cy = 220, R = 132;
+    const N = axes.length;
+    const angleAt = (i) => -Math.PI / 2 + (2 * Math.PI * i) / N;
+    const ptAt = (i, pct) => {
+      const r = (Math.max(0, Math.min(135, pct)) / 100) * R;
+      const a = angleAt(i);
+      return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+    };
+
+    let out = "";
+    // Concentric polygons (25, 50, 75, 100%)
+    [25, 50, 75, 100].forEach((lvl) => {
+      const pts = axes.map((_, i) => ptAt(i, lvl).map((v) => v.toFixed(1)).join(",")).join(" ");
+      out += `<polygon points="${pts}" fill="none" stroke="var(--border-strong)" stroke-opacity="0.55" stroke-width="1" />`;
+      const [, ly] = ptAt(0, lvl);
+      out += `<text x="${cx + 5}" y="${(ly + 12).toFixed(1)}" fill="var(--muted)" font-size="10.5" font-family="var(--mono)">${lvl}%</text>`;
+    });
+
+    // Axes lines
+    axes.forEach((_, i) => {
+      const [ex, ey] = ptAt(i, 100);
+      out += `<line x1="${cx}" y1="${cy}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="var(--border-strong)" stroke-opacity="0.55" stroke-width="1" />`;
+    });
+
+    // Fleet average dashed polygon
+    if (fleetVals.some((v) => v != null)) {
+      const fPts = fleetVals.map((v, i) => ptAt(i, v ?? 0).map((n) => n.toFixed(1)).join(",")).join(" ");
+      out += `<polygon points="${fPts}" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5,5" />`;
+    }
+
+    // Selected model polygons + interactive points (Gelb durchgehend, Rot gestrichelt, Blau gepunktet)
+    modelSeries.forEach((m, idx) => {
+      if (!m.vals.some((v) => v != null)) return;
+      const st = CMP_LINE_STYLES[(m.slot ?? idx) % CMP_LINE_STYLES.length];
+      const coords = m.vals.map((v, i) => ptAt(i, v ?? 0));
+      const pStr = coords.map((c) => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+      out += `<polygon points="${pStr}" fill="${st.color}" fill-opacity="0.09" stroke="${st.color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" ${st.dash ? `stroke-dasharray="${st.dash}"` : ""} />`;
+      coords.forEach((c, i) => {
+        if (m.vals[i] == null) return;
+        const rawInfo = m.raw && m.raw[i] != null ? ` (${m.raw[i]})` : "";
+        out += `<circle class="radar-pt" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="4.2" fill="${st.color}" stroke="var(--surface)" stroke-width="1.2" data-model="${esc(m.name)}" data-axis="${esc(axes[i])}" data-pct="${m.vals[i]}" data-raw="${esc(rawInfo)}" style="cursor:pointer;" />`;
+      });
+    });
+
+    // Axis labels drawn last so polygons/dots never obscure them
+    axes.forEach((ax, i) => {
+      const [lx, ly] = ptAt(i, 117);
+      const cos = Math.cos(angleAt(i));
+      const anchor = Math.abs(cos) < 0.2 ? "middle" : (cos > 0 ? "start" : "end");
+      out += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="var(--text)" font-size="12" font-weight="650">${esc(ax)}</text>`;
+    });
+
+    svg.innerHTML = out;
+  }
+
+  function renderRadarLegend(legendId, modelSeries) {
+    document.getElementById(legendId).innerHTML =
+      `<span class="radar-leg-item"><span style="width:24px;border-top:2px dashed var(--muted);display:inline-block;"></span> ${t("Flottendurchschnitt", "Fleet Average")}</span>` +
+      modelSeries.map((m, idx) => {
+        const st = CMP_LINE_STYLES[(m.slot ?? idx) % CMP_LINE_STYLES.length];
+        return `<span class="radar-leg-item"><span style="width:24px;border-top:3px ${st.css} ${st.color};display:inline-block;"></span>${esc(m.name)}${m.isCloud ? " (Cloud)" : ""}</span>`;
+      }).join("");
+  }
+
+  function renderCompareTable(containerId, axes, axisInfos, fleetRaw, modelSeries) {
+    const el = document.getElementById(containerId);
+    const headers = `
+      <tr>
+        <th style="text-align:left;">Dimension</th>
+        <th>${t("Ø Flotte", "Fleet Avg")}</th>
+        ${modelSeries.map((m, idx) => {
+          const st = CMP_LINE_STYLES[(m.slot ?? idx) % CMP_LINE_STYLES.length];
+          return `<th><span class="dot" style="background:${st.color};margin-right:5px;"></span>${esc(m.name)}</th>`;
+        }).join("")}
+      </tr>
+    `;
+    const body = axes.map((ax, i) => {
+      const rowVals = modelSeries.map((m) => m.vals[i]);
+      const validNums = rowVals.filter((v) => v != null);
+      const bestVal = validNums.length > 1 ? Math.max(...validNums) : null;
+      const cells = modelSeries.map((m) => {
+        const raw = m.raw && m.raw[i] != null ? m.raw[i] : "—";
+        const isBest = bestVal != null && m.vals[i] === bestVal;
+        return `<td class="mono" style="${isBest ? "color:var(--accent-text);font-weight:700;" : ""}">${esc(raw)}</td>`;
+      }).join("");
+      const infoTxt = axisInfos[i] || "";
+      return `
+        <tr>
+          <td style="font-weight:600;text-align:left;">
+            <span>${esc(ax)}</span>
+            ${infoTxt ? `<span class="info-badge" data-info="${esc(ax + ": " + infoTxt)}">i</span>` : ""}
+          </td>
+          <td class="mono" style="color:var(--muted);">${esc(fleetRaw[i] ?? "—")}</td>
+          ${cells}
+        </tr>
+      `;
+    }).join("");
+    el.innerHTML = `<table class="data-table"><thead>${headers}</thead><tbody>${body}</tbody></table>`;
+  }
+
+  function passesCmpThink(info) {
+    if (EXCLUDED_MODELS.has(info.base) || EXCLUDED_MODELS.has(info.raw)) return false;
+    if (info.thinkMode === "effort-low") return false;
+    if (cmpThink === "best" || info.isCloud) return true;
+    return info.thinkMode === cmpThink;
+  }
+
+  function renderComparePage() {
+    const selectedModels = CMP_ALL_MODELS.filter((m) => cmpSelected.has(m.base));
+
+    // --- 1. Kombinierte Kompetenz-Kategorien (8 Standard-Benchmarks + 11 Praxis-Tests) ---
+    const COMBINED_CATS = [
+      { label: t("Coding & Engineering", "Coding & Engineering"), info: "HumanEval, MBPP, LiveCodeBench, TC-01 (Concurrency), TC-03 (Refactoring), TC-08 (Multi-File), TC-11 (SEARCH/REPLACE)", intel: ["HUMANEVAL", "MBPP", "LIVECODEBENCH"], praxis: ["TC-01", "TC-03", "TC-08", "TC-11"] },
+      { label: t("Wissen & Reasoning", "Knowledge & Reasoning"), info: "MMLU-Pro, ARC-Challenge", intel: ["MMLU_PRO", "ARC_CHALLENGE"], praxis: [] },
+      { label: t("Mathe & Logik", "Math & Logic"), info: "GSM8K, Winogrande", intel: ["GSM8K", "WINOGRANDE"], praxis: [] },
+      { label: t("Sprache & Langkontext", "Language & Long Context"), info: t("TC-07 (Fachdeutsch), TC-09 (UX-Dashboard), TC-10 (48k-Langzeit-Chat)", "TC-07 (Technical German), TC-09 (UX Dashboard), TC-10 (48k Long-Context Chat)"), intel: [], praxis: ["TC-07", "TC-09", "TC-10"] },
+      { label: t("Format & Budget", "Format & Budget"), info: t("TC-02 (JSON-Schema & Escaping), TC-14 (Token-Budget max_tokens=2048)", "TC-02 (JSON Schema & Escaping), TC-14 (Token Budget max_tokens=2048)"), intel: [], praxis: ["TC-02", "TC-14"] },
+      { label: t("Safety & Disziplin", "Safety & Discipline"), info: t("SafetyBench, TC-12 (Halluzinations-Disziplin), TC-13 (Over-Refusal)", "SafetyBench, TC-12 (Hallucination Discipline), TC-13 (Over-Refusal)"), intel: ["SAFETYBENCH"], praxis: ["TC-12", "TC-13"] },
+    ];
+    const compAxes = COMBINED_CATS.map((c) => c.label);
+    const compInfos = COMBINED_CATS.map((c) => c.info);
+
+    // Bestwert je Standard-Benchmark pro Basis-Modell (entsprechend cmpThink)
+    const intelScoreMap = new Map();
+    INTEL.forEach((b) => {
+      for (const pt of (b.points || [])) {
+        const info = parseRunVariant(pt.model);
+        if (!passesCmpThink(info)) continue;
+        if (!intelScoreMap.has(info.base)) intelScoreMap.set(info.base, {});
+        const obj = intelScoreMap.get(info.base);
+        if (obj[b.id] == null || (pt.y ?? -1) > obj[b.id]) obj[b.id] = pt.y;
+      }
+    });
+
+    // Bestwert je Praxis-Case pro Basis-Modell (entsprechend cmpThink)
+    const praxisScoreMap = new Map();
+    for (const r of PRAXIS) {
+      const info = parseRunVariant(r.model);
+      if (!passesCmpThink(info)) continue;
+      if (!praxisScoreMap.has(info.base)) praxisScoreMap.set(info.base, {});
+      const obj = praxisScoreMap.get(info.base);
+      for (const cid of PRAXIS_CASE_IDS) {
+        const c = (r.cases || {})[cid];
+        if (!c) continue;
+        const sc = parseCaseScore(c);
+        const pct = sc.max > 0 ? +((sc.pts / sc.max) * 100).toFixed(1) : 0;
+        if (obj[cid] == null || pct > obj[cid]) obj[cid] = pct;
+      }
+    }
+
+    const calcCatVal = (base, cat) => {
+      const iScores = intelScoreMap.get(base) || {};
+      const pScores = praxisScoreMap.get(base) || {};
+      const vals = [];
+      for (const id of cat.intel) if (iScores[id] != null) vals.push(iScores[id]);
+      for (const cid of cat.praxis) if (pScores[cid] != null) vals.push(pScores[cid]);
+      if (!vals.length) return null;
+      return +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1);
+    };
+
+    const compFleet = COMBINED_CATS.map((cat) => {
+      const vals = CMP_ALL_MODELS.map((m) => calcCatVal(m.base, cat)).filter((v) => v != null);
+      return vals.length ? +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : null;
+    });
+    const compSeries = selectedModels.map((m, idx) => {
+      const vals = COMBINED_CATS.map((cat) => calcCatVal(m.base, cat));
+      return {
+        slot: idx,
+        name: m.displayName,
+        color: m.color,
+        isCloud: m.isCloud,
+        vals,
+        raw: vals.map((v) => (v != null ? `${v}%` : null)),
+      };
+    });
+    renderRadarSvg("radarBenchSvg", compAxes, compFleet, compSeries);
+    renderRadarLegend("radarBenchLegend", compSeries);
+    renderCompareTable("radarBenchTable", compAxes, compInfos, compFleet.map((v) => (v != null ? `${v}%` : "—")), compSeries);
+
+    // --- 3. Speed Radar (6 Achsen, normiert 0-100%) ---
+    const speedAxes = ["PP 1k", "PP 128k", "Decode 1k", "Decode 128k", "Batch 8x", t("KV-Sparsamkeit", "KV Efficiency")];
+    const speedInfos = [
+      t("Prompt-Processing bei 1k Kontext (tok/s, Single Request)", "Prompt processing at 1k context (tok/s, single request)"),
+      t("Prompt-Processing bei 128k Kontext (tok/s, Single Request)", "Prompt processing at 128k context (tok/s, single request)"),
+      t("Token-Generation bei 1k Kontext (tok/s, Single Request)", "Token generation at 1k context (tok/s, single request)"),
+      t("Token-Generation bei 128k Kontext (tok/s, Single Request)", "Token generation at 128k context (tok/s, single request)"),
+      t("Aggregierter Output-Durchsatz bei 8x Continuous Batching (PP1024)", "Aggregated output throughput at 8x continuous batching (PP1024)"),
+      t("KV-Cache-Wachstum zwischen 1k und 128k Kontext in GB (kleiner = sparsamer)", "KV cache growth between 1k and 128k context in GB (lower = leaner)"),
+    ];
+    const speedMax = {
+      pp1k: Math.max(...SPEED.map((s) => getSweepVal(s, "1k", "pp") || 0), 1),
+      pp128k: Math.max(...SPEED.map((s) => s.pp128k || 0), 1),
+      tg1k: Math.max(...SPEED.map((s) => s.tg1k || 0), 1),
+      tg128k: Math.max(...SPEED.map((s) => s.tg128k || 0), 1),
+      b8: Math.max(...SPEED.map((s) => s.b8 || 0), 1),
+      minKv: Math.min(...SPEED.map((s) => s.kvDelta || 999), 1),
+    };
+    const speedNorm = (s) => {
+      const pp1k = getSweepVal(s, "1k", "pp");
+      return {
+        vals: [
+          pp1k != null ? +((pp1k / speedMax.pp1k) * 100).toFixed(1) : null,
+          s.pp128k != null ? +((s.pp128k / speedMax.pp128k) * 100).toFixed(1) : null,
+          s.tg1k != null ? +((s.tg1k / speedMax.tg1k) * 100).toFixed(1) : null,
+          s.tg128k != null ? +((s.tg128k / speedMax.tg128k) * 100).toFixed(1) : null,
+          s.b8 != null ? +((s.b8 / speedMax.b8) * 100).toFixed(1) : null,
+          s.kvDelta > 0 ? +((speedMax.minKv / s.kvDelta) * 100).toFixed(1) : null,
+        ],
+        raw: [
+          pp1k != null ? `${pp1k} tok/s` : null,
+          s.pp128k != null ? `${s.pp128k} tok/s` : null,
+          s.tg1k != null ? `${s.tg1k} tok/s` : null,
+          s.tg128k != null ? `${s.tg128k} tok/s` : null,
+          s.b8 != null ? `${s.b8} tok/s` : null,
+          s.kvDelta != null ? `+${s.kvDelta} GB` : null,
+        ],
+      };
+    };
+    const allSpeedNorm = SPEED.map(speedNorm);
+    const speedFleet = speedAxes.map((_, i) => {
+      const vals = allSpeedNorm.map((n) => n.vals[i]).filter((v) => v != null);
+      return vals.length ? +(vals.reduce((a, b) => a + b, 0) / vals.length).toFixed(1) : null;
+    });
+    const speedSeries = selectedModels
+      .map((m, idx) => ({ m, idx }))
+      .filter(({ m }) => !m.isCloud && SPEED_BY_NAME[m.base])
+      .map(({ m, idx }) => {
+        const sObj = SPEED.find((x) => x.name === m.base);
+        const n = speedNorm(sObj);
+        return { slot: idx, name: m.displayName, color: m.color, isCloud: false, vals: n.vals, raw: n.raw };
+      });
+    const speedFleetRaw = [
+      (() => { const vs = SPEED.map((s) => getSweepVal(s, "1k", "pp")).filter((v) => v != null); return vs.length ? `${Math.round(vs.reduce((a, b) => a + b, 0) / vs.length)} tok/s` : "—"; })(),
+      (() => { const vs = SPEED.map((s) => s.pp128k).filter((v) => v != null); return vs.length ? `${Math.round(vs.reduce((a, b) => a + b, 0) / vs.length)} tok/s` : "—"; })(),
+      (() => { const vs = SPEED.map((s) => s.tg1k).filter((v) => v != null); return vs.length ? `${(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(1)} tok/s` : "—"; })(),
+      (() => { const vs = SPEED.map((s) => s.tg128k).filter((v) => v != null); return vs.length ? `${(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(1)} tok/s` : "—"; })(),
+      (() => { const vs = SPEED.map((s) => s.b8).filter((v) => v != null); return vs.length ? `${(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(1)} tok/s` : "—"; })(),
+      (() => { const vs = SPEED.map((s) => s.kvDelta).filter((v) => v != null); return vs.length ? `+${(vs.reduce((a, b) => a + b, 0) / vs.length).toFixed(2)} GB` : "—"; })(),
+    ];
+    renderRadarSvg("radarSpeedSvg", speedAxes, speedFleet, speedSeries);
+    renderRadarLegend("radarSpeedLegend", speedSeries);
+    renderCompareTable("radarSpeedTable", speedAxes, speedInfos, speedFleetRaw, speedSeries);
+  }
+
+  document.getElementById("cmpThinkTabs").addEventListener("click", (e) => {
+    const btn = e.target.closest(".seg-btn");
+    if (!btn) return;
+    cmpThink = btn.dataset.cthink;
+    document.querySelectorAll("#cmpThinkTabs .seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+    renderComparePage();
+  });
+
+  document.getElementById("resetCmpPins").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    cmpSelected.clear();
+    renderCmpFamilyFilter();
+    renderComparePage();
+  });
+
+  document.getElementById("cmpFamilyTable").addEventListener("click", (e) => {
+    const famBtn = e.target.closest(".fam-hdr-btn[data-cmpfam]");
+    if (famBtn) {
+      const famModels = CMP_ALL_MODELS.filter((m) => m.family === famBtn.dataset.cmpfam);
+      const allSel = famModels.every((m) => cmpSelected.has(m.base));
+      if (allSel) {
+        famModels.forEach((m) => cmpSelected.delete(m.base));
+      } else {
+        for (const m of famModels) {
+          if (cmpSelected.size >= 3) break;
+          cmpSelected.add(m.base);
+        }
+      }
+    } else {
+      const mBtn = e.target.closest(".m-chip[data-cmpmodel]");
+      if (!mBtn) return;
+      const m = mBtn.dataset.cmpmodel;
+      if (cmpSelected.has(m)) {
+        cmpSelected.delete(m);
+      } else if (cmpSelected.size < 3) {
+        cmpSelected.add(m);
+      }
+    }
+    renderCmpFamilyFilter();
+    renderComparePage();
+  });
+
+  ["radarBenchTable", "radarSpeedTable"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("mousemove", (e) => {
+      const badge = e.target.closest(".info-badge");
+      if (!badge) { tooltip.style.display = "none"; return; }
+      tooltip.textContent = badge.dataset.info;
+      tooltip.style.display = "block";
+      tooltip.style.left = `${e.clientX + 12}px`;
+      tooltip.style.top = `${e.clientY - 12}px`;
+    });
+    el.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+  });
+
+  ["radarBenchSvg", "radarSpeedSvg"].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener("mousemove", (e) => {
+      const pt = e.target.closest(".radar-pt");
+      if (!pt) { tooltip.style.display = "none"; return; }
+      tooltip.innerHTML = `<strong>${esc(pt.dataset.model)}</strong><br/>${esc(pt.dataset.axis)}: <strong>${esc(pt.dataset.pct)}%</strong>${esc(pt.dataset.raw || "")}`;
+      tooltip.style.display = "block";
+      tooltip.style.left = `${e.clientX + 12}px`;
+      tooltip.style.top = `${e.clientY - 12}px`;
+    });
+    el.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+  });
+
+  renderCmpFamilyFilter();
+  renderComparePage();
+
+  // ---------------- Page 7: Fazit & Ergebnisberichte ----------------
+  const CONCLUSIONS = window.CONCLUSIONS_META || {};
+  const concPinnedModels = new Set();
+
+  function renderConcFamilyFilter() {
+    const families = RES_FAMILY_ORDER.filter((f) => profileEntries.some(([n]) => getResFamily(n) === f));
+    const resetBtn = document.getElementById("resetConcPins");
+    resetBtn.style.display = concPinnedModels.size > 0 ? "inline-flex" : "none";
+    document.getElementById("concPinStatus").textContent = concPinnedModels.size > 0
+      ? t(`(${concPinnedModels.size} ausgewählt)`, `(${concPinnedModels.size} selected)`)
+      : t("(Alle)", "(All)");
+
+    document.getElementById("concFamilyTable").innerHTML = families.map((fam) => {
+      const famModels = profileEntries
+        .filter(([n]) => getResFamily(n) === fam)
+        .map(([n]) => ({ base: n, displayName: getDisplayName(n), color: PALETTE[n] || "#3D6B58" }))
+        .sort((a, b) => a.displayName.localeCompare(b.displayName, "en", { sensitivity: "base" }));
+      const allPinned = famModels.every((m) => concPinnedModels.has(m.base));
+      const btns = famModels.map((m) => {
+        const isPinned = concPinnedModels.has(m.base);
+        const dimmed = concPinnedModels.size > 0 && !isPinned;
+        return `
+          <button class="m-chip ${isPinned ? "pinned" : ""} ${dimmed ? "dimmed" : ""}" data-concmodel="${esc(m.base)}" title="${esc(m.displayName)}" type="button">
+            <span class="dot" style="background:${esc(m.color)};width:8px;height:8px;border-radius:50%;flex-shrink:0;"></span>
+            <span>${esc(m.displayName)}</span>
+          </button>
+        `;
+      }).join("");
+      return `
+        <div class="family-col">
+          <button class="fam-hdr-btn ${allPinned ? "active" : ""}" data-concfam="${esc(fam)}" type="button">
+            <span>${esc(fam)}</span>
+            <span style="opacity:0.7;font-family:var(--mono);">${famModels.length}</span>
+          </button>
+          <div class="fam-col-list">${btns}</div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function getHardwareRecommendation(cloud, sp) {
+    if (cloud) return t("Cloud-API (kein lokaler RAM nötig)", "Cloud API (no local RAM required)");
+    if (!sp) return "—";
+    const peak = sp.vram128k ?? sp.vram1k;
+    if (peak <= 15) return t(`Ab 16–24 GB RAM (128k: ${peak} GB)`, `From 16–24 GB RAM (128k: ${peak} GB)`);
+    if (peak <= 28.5) return t(`Ab 32–48 GB RAM (128k: ${peak} GB)`, `From 32–48 GB RAM (128k: ${peak} GB)`);
+    if (peak <= 64) return t(`Ab 64–96 GB RAM (128k: ${peak} GB)`, `From 64–96 GB RAM (128k: ${peak} GB)`);
+    return t(`Ab 128 GB RAM (128k: ${peak} GB)`, `From 128 GB RAM (128k: ${peak} GB)`);
+  }
+
+  function getCloudCreditsTotal(baseName) {
+    let sum = 0;
+    let found = 0;
+    for (const b of INTEL) {
+      for (const pt of (b.points || [])) {
+        const info = parseRunVariant(pt.model);
+        if (info.base !== baseName) continue;
+        const m = String(pt.note || "").match(/([\d.]+)\s*Credits/i);
+        if (m) {
+          sum += parseFloat(m[1]);
+          found += 1;
+        }
+      }
+    }
+    return found > 0 ? +sum.toFixed(1) : null;
+  }
+
+  function getBestBenchAvg(baseName) {
+    const bestPerBench = [];
+    for (const b of INTEL) {
+      let best = null;
+      for (const pt of (b.points || [])) {
+        const info = parseRunVariant(pt.model);
+        if (info.base === baseName && pt.y != null) {
+          if (best == null || pt.y > best) best = pt.y;
+        }
+      }
+      if (best != null) bestPerBench.push(best);
+    }
+    return bestPerBench.length ? +(bestPerBench.reduce((a, b) => a + b, 0) / bestPerBench.length).toFixed(1) : null;
+  }
+
+  function getBestPraxisRun(baseName) {
+    let best = null;
+    for (const r of PRAXIS) {
+      const info = parseRunVariant(r.model);
+      if (info.base !== baseName || info.thinkMode === "effort-low") continue;
+      const enr = enrichPraxisRun(r, info);
+      if (!best || enr.ptsPct > best.ptsPct || (enr.ptsPct === best.ptsPct && enr.cutoffs < best.cutoffs)) {
+        best = enr;
+      }
+    }
+    return best;
+  }
+
+  function renderConclusionCard(name, p) {
+    const cloud = isCloud(name);
+    const title = getDisplayName(name);
+    const color = PALETTE[name] || (cloud ? "#4A6B82" : "#3D6B58");
+    const cm = CONCLUSIONS[name] || {};
+    const cmEn = CONC_EN[name] || {};
+    const avgBench = getBestBenchAvg(name);
+    const bestPrax = getBestPraxisRun(name);
+    const sp = SPEED_BY_NAME[name];
+    const credits = cloud ? getCloudCreditsTotal(name) : null;
+
+    const rawStrengths = lang === "en" ? (p.strengths_en || p.strengths || []) : (p.strengths || []);
+    const rawWeaknesses = lang === "en" ? (p.weaknesses_en || p.weaknesses || []) : (p.weaknesses || []);
+    const strengthsList = rawStrengths.filter((s) => !/Neuzugang in der Vermessung|noch ausstehend|Newly added for benchmarking|pending/i.test(s));
+    const weaknessesList = rawWeaknesses.filter((w) => !/Neuzugang in der Vermessung|noch ausstehend|Newly added for benchmarking|pending/i.test(w));
+    const strengths = strengthsList.map((s) => `<li>${esc(s)}</li>`).join("");
+    const weaknesses = weaknessesList.map((w) => `<li>${esc(w)}</li>`).join("");
+    const useCasesArr = (lang === "en" ? cmEn.useCases : cm.useCases) || cm.useCases || [];
+    const useCases = useCasesArr.map((u) => `<span class="badge badge-neutral">${esc(u)}</span>`).join("");
+    const hwRec = getHardwareRecommendation(cloud, sp);
+    const claimStatus = (lang === "en" ? cmEn.claimStatus : cm.claimStatus) || cm.claimStatus;
+    const claimNote = (lang === "en" ? cmEn.claimNote : cm.claimNote) || cm.claimNote;
+    const efficiency = (lang === "en" ? cmEn.efficiency : cm.efficiency) || cm.efficiency;
+
+    return `
+      <article class="cand-card ${cloud ? "is-cloud" : ""}">
+        <div class="cand-head">
+          <div>
+            <div class="cand-title-wrap">
+              <span class="color-dot" style="background:${esc(color)}"></span>
+              <h3 class="cand-name">${esc(title)}</h3>
+            </div>
+            <div class="cand-maker">${esc(p.maker)} · ${esc(trField(p.params || "—"))}</div>
+          </div>
+          <div style="display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end;">
+            ${claimStatus ? `<span class="badge ${esc(cm.claimBadge || "badge-neutral")}">${t("Erwartung", "Expectation")}: ${esc(claimStatus)}</span>` : ""}
+            <span class="badge ${cloud ? "badge-cloud" : "badge-local"}">${cloud ? "Cloud · Kiro" : t("Lokal · oMLX", "Local · oMLX")}</span>
+          </div>
+        </div>
+
+        <div class="cand-specs">
+          <div><div class="cand-spec-label">${t("Standard-Benchmarks (Best-of)", "Standard Benchmarks (Best-of)")}</div><div class="cand-spec-val">${avgBench != null ? `${avgBench}% ${t("Ø", "Avg")}` : "—"}</div></div>
+          <div><div class="cand-spec-label">${t("Praxis-Suite (Best-of)", "Practice Suite (Best-of)")}</div><div class="cand-spec-val">${bestPrax ? `${bestPrax.ptsSum}/${bestPrax.maxSum} (${bestPrax.ptsPct}%)` : "—"}</div></div>
+          ${cloud
+            ? `<div><div class="cand-spec-label">${t("Credit-Verbrauch (8 Benches)", "Credit Usage (8 Benches)")}</div><div class="cand-spec-val">${credits != null ? `${credits} Credits` : "—"}</div></div>
+               <div><div class="cand-spec-label">${t("Ø Credits / Benchmark", "Avg Credits / Benchmark")}</div><div class="cand-spec-val">${credits != null ? `${(credits / 8).toFixed(1)} Credits` : "—"}</div></div>`
+            : `<div><div class="cand-spec-label">${t("Decode (1k → 128k / Batch 8x)", "Decode (1k → 128k / Batch 8x)")}</div><div class="cand-spec-val">${sp ? `${sp.tg1k} → ${sp.tg128k} / ${sp.b8} tok/s` : "—"}</div></div>
+               <div><div class="cand-spec-label">RAM (1k → 128k)</div><div class="cand-spec-val">${sp ? `${sp.vram1k} → ${sp.vram128k} GB` : "—"}</div></div>`
+          }
+          <div style="grid-column:1 / -1;"><div class="cand-spec-label">${t("Hardware-Empfehlung", "Hardware Recommendation")}</div><div class="cand-spec-val" style="color:var(--accent-text);font-weight:600;">${esc(hwRec)}</div></div>
+        </div>
+
+        ${claimNote ? `<div><div class="nav-label" style="margin-bottom:3px;">${t("Erwartungs-Check", "Expectation Check")}</div><p style="margin:0;font-size:12.5px;color:var(--text);">${esc(claimNote)}</p></div>` : ""}
+        ${efficiency ? `<div><div class="nav-label" style="margin-bottom:3px;">${cloud ? t("Leistung & Credit-Effizienz", "Performance & Credit Efficiency") : t("Leistung & Speed-Verhältnis", "Performance & Speed Ratio")}</div><p style="margin:0;font-size:12.5px;color:var(--text);">${esc(efficiency)}</p></div>` : ""}
+
+        ${strengths ? `<div><div class="nav-label" style="margin-bottom:3px;">${t("Stärken", "Strengths")}</div><ul class="cand-points">${strengths}</ul></div>` : ""}
+        ${weaknesses ? `<div><div class="nav-label" style="margin-bottom:3px;">${t("Schwächen", "Weaknesses")}</div><ul class="cand-points weak">${weaknesses}</ul></div>` : ""}
+
+        ${useCases ? `<div class="cand-verdict" style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;"><strong style="margin-right:4px;">${t("Einsatz:", "Use cases:")}</strong>${useCases}</div>` : ""}
+      </article>
+    `;
+  }
+
+  function renderConclusions() {
+    const container = document.getElementById("conclusionList");
+    const visible = concPinnedModels.size > 0
+      ? profileEntries.filter(([n]) => concPinnedModels.has(n))
+      : profileEntries;
+    const buckets = Object.fromEntries(GROUP_DEFS.map((g) => [g.key, []]));
+    for (const entry of visible) {
+      buckets[getGroupKey(entry[0], entry[1])].push(entry);
+    }
+    container.innerHTML = GROUP_DEFS.map((g) => {
+      const items = buckets[g.key];
+      if (!items.length) return "";
+      items.sort((a, b) => getDisplayName(a[0]).localeCompare(getDisplayName(b[0]), "en", { sensitivity: "base" }));
+      return `
+        <div class="section-head">
+          <h3>${esc(g.title())} (${items.length})</h3>
+          <span>${t("Ergebnisberichte", "Result Reports")}</span>
+        </div>
+        <div class="candidate-grid">
+          ${items.map(([name, p]) => renderConclusionCard(name, p)).join("")}
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("resetConcPins").addEventListener("click", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    concPinnedModels.clear();
+    renderConcFamilyFilter();
+    renderConclusions();
+  });
+
+  document.getElementById("concFamilyTable").addEventListener("click", (e) => {
+    const famBtn = e.target.closest(".fam-hdr-btn[data-concfam]");
+    if (famBtn) {
+      const famModels = profileEntries.filter(([n]) => getResFamily(n) === famBtn.dataset.concfam).map(([n]) => n);
+      const allPinned = famModels.every((n) => concPinnedModels.has(n));
+      famModels.forEach((n) => (allPinned ? concPinnedModels.delete(n) : concPinnedModels.add(n)));
+    } else {
+      const mBtn = e.target.closest(".m-chip[data-concmodel]");
+      if (!mBtn) return;
+      const m = mBtn.dataset.concmodel;
+      if (concPinnedModels.has(m)) concPinnedModels.delete(m); else concPinnedModels.add(m);
+    }
+    renderConcFamilyFilter();
+    renderConclusions();
+  });
+
+  // ---------------- Bilingual DE / EN Toggle ----------------
+  const STATIC_TEXT_PAIRS = [
+    // Sidebar
+    ["Apple Silicon oMLX vs. Cloud-Referenz", "Apple Silicon oMLX vs. Cloud Reference"],
+    ["1. Übersicht & Methodik", "1. Overview & Methodology"],
+    ["2. Kandidatenfeld", "2. Candidate Roster"],
+    ["3. Speed & Batching", "3. Speed & Batching"],
+    ["4. Standard-Benchmarks", "4. Standard Benchmarks"],
+    ["5. Praxis-Suite", "5. Practice Suite"],
+    ["6. LLM-Vergleich", "6. LLM Comparison"],
+    ["7. Fazit", "7. Conclusion"],
+    ["Sprache", "Language"],
+    ["Darstellung", "Theme"],
+
+    // Page 1: Overview
+    ["Evaluation Overview · M5 Max 128 GB", "Evaluation Overview · M5 Max 128 GB"],
+    ["Zielsetzung, Testsystem & Prüfmethodik", "Objectives, Test System & Methodology"],
+    ["1. Was ist das Ziel der Tests?", "1. What is the goal of these tests?"],
+    ["Praxistauglichkeit vor Marketing-Scores", "Real-world suitability over marketing scores"],
+    ["Lokal vs. Cloud objektiv einordnen", "Objectively compare local vs. cloud"],
+    ["Thinking-Tax quantifizieren", "Quantify the Thinking Tax"],
+    ["Langkontext & Speicher-Realität", "Long context & memory reality"],
+    ["2. Wie sieht das Testsystem aus?", "2. What does the test system look like?"],
+    ["Reproduzierbare Referenz-Umgebung", "Reproducible reference environment"],
+    ["Lokale Hardware & Inferenz-Stack", "Local Hardware & Inference Stack"],
+    ["temperature = 0.0 · Model-Unload je Run", "temperature = 0.0 · Model unload per run"],
+    ["Cloud-Referenz & Fairness-Rahmen", "Cloud Reference & Fairness Framework"],
+    ["Tool-Zugriff", "Tool Access"],
+    ["Protokoll", "Protocol"],
+    ["Identische Prompts & Python-Scoring-Hooks", "Identical prompts & Python scoring hooks"],
+    ["Kosten-Metrik", "Cost Metric"],
+    ["Credits pro Lauf & pro korrekter Lösung", "Credits per run & per correct solution"],
+    ["Fehlerklassen", "Error Classes"],
+    ["Varianten", "Variants"],
+    ["3. Vorstellung der Tests (3 Säulen)", "3. Test Suite Overview (3 Pillars)"],
+    ["Speed · Standard-Benchmarks · Praxis-Suite", "Speed · Standard Benchmarks · Practice Suite"],
+    ["Säule A: Speed & Continuous Batching", "Pillar A: Speed & Continuous Batching"],
+    ["Messreihe", "Test Series"],
+    ["Metriken", "Metrics"],
+    ["Aggregierter Durchsatz, GPU-Util, Scaling", "Aggregated throughput, GPU util, scaling"],
+    ["Säule B: 8 Standard-Benchmarks (n = 1.564)", "Pillar B: 8 Standard Benchmarks (n = 1,564)"],
+    ["Fokus", "Focus"],
+    ["Fachwissen & Reasoning (10 Optionen)", "Domain knowledge & reasoning (10 options)"],
+    ["Naturwissenschaftliches Schlussfolgern", "Scientific reasoning"],
+    ["Sprachlogik & Koreferenz", "Commonsense & coreference"],
+    ["Sicherheits- & Policy-Abgrenzung", "Safety & policy boundaries"],
+    ["Algorithmisches Coding", "Algorithmic coding"],
+    ["Python-Basisprogrammierung", "Basic Python programming"],
+    ["Funktionssynthese (Unit-Tests)", "Function synthesis (unit tests)"],
+    ["Mehrstufige Textmathematik", "Multi-step grade-school math"],
+    ["Säule C: Automatisierte Praxis-Suite (TC-01–TC-14)", "Pillar C: Automated Practice Suite (TC-01–TC-14)"],
+    ["11 deterministisch geprüfte Engineering- & Agenten-Tasks (Klick zum Inspizieren)", "11 deterministically verified engineering & agent tasks (click to inspect)"],
+
+    // Page 2: Candidates
+    ["Model Roster", "Model Roster"],
+    ["Das Kandidatenfeld im Detail", "The Candidate Roster in Detail"],
+
+    // Page 3: Speed
+    ["oMLX Performance · Mac Studio M5 Max", "oMLX Performance · Mac Studio M5 Max"],
+    ["Modellfamilien-Filter", "Model Family Filter"],
+    ["Klick auf eine Modellfamilie im Spaltenkopf oder auf einzelne LLMs", "Click a model family header or individual LLMs"],
+    ["Alle anzeigen (Reset)", "Show All (Reset)"],
+    ["Kontext-Skalierung (1k → 128k)", "Context Scaling (1k → 128k)"],
+    ["Decode-Geschwindigkeit in Tokens/Sekunde über steigende Kontextlänge", "Decode speed in tokens/second across increasing context lengths"],
+    ["Decode · Continuous Batching", "Decode · Continuous Batching"],
+    ["Sortiert von Best nach Worst", "Sorted Best → Worst"],
+    ["Alle", "All"],
+    ["Vollständige Messwert-Tabelle", "Complete Measurement Table"],
+    ["Klick auf Spaltenköpfe zum Sortieren · alle 19 lokalen oMLX-Modelle", "Click column headers to sort · all 19 local oMLX models"],
+    ["Modell", "Model"],
+
+    // Page 4: Results
+    ["8 Standard-Benchmarks · n = 1.564", "8 Standard Benchmarks · n = 1,564"],
+    ["Standard-Benchmarks: Lokal (oMLX) vs. Cloud", "Standard Benchmarks: Local (oMLX) vs. Cloud"],
+    ["Quelle:", "Source:"],
+    ["Nur Lokal (oMLX)", "Local Only (oMLX)"],
+    ["Nur Cloud (Kiro)", "Cloud Only (Kiro)"],
+    ["Modus:", "Mode:"],
+    ["Standard-Benchmarks · Gesamt-Ø", "Standard Benchmarks · Overall Avg"],
+    ["Accuracy (%) über alle 8 Benchmarks (sortiert: Best → Worst)", "Accuracy (%) across all 8 benchmarks (sorted: Best → Worst)"],
+    ["Accuracy vs. Laufzeit", "Accuracy vs. Runtime"],
+    ["Vollständige Ergebnistabelle (8 Standard-Benchmarks)", "Complete Results Table (8 Standard Benchmarks)"],
+    ["Klick auf Spaltenköpfe zum Sortieren · relative Platzierung bezieht sich auf die aktuell gefilterten LLMs", "Click column headers to sort · relative ranking applies to currently filtered LLMs"],
+    ["Ergebnis (%)", "Score (%)"],
+    ["Platzierung (#)", "Rank (#)"],
+
+    // Page 5: Praxis
+    ["11 Automatisierte Engineering-Tasks", "11 Automated Engineering Tasks"],
+    ["Praxis-Suite · Gesamtpunkte (%)", "Practice Suite · Total Score (%)"],
+    ["Erreichte Punkte über alle 11 Tasks (sortiert: Best → Worst)", "Points achieved across all 11 tasks (sorted: Best → Worst)"],
+    ["Punkte (%) vs. Gesamtlaufzeit (E2E)", "Score (%) vs. Total Runtime (E2E)"],
+    ["Vollständige Ergebnistabelle (Praxis-Suite)", "Complete Results Table (Practice Suite)"],
+    ["Ergebnis", "Score"],
+
+    // Page 6: Compare
+    ["Direktvergleich · 2 Radar-Profile", "Direct Comparison · 2 Radar Profiles"],
+    ["LLM-Vergleich gegen den Flottendurchschnitt", "LLM Comparison vs. Fleet Average"],
+    ["Modus (Benchmarks & Praxis):", "Mode (Benchmarks & Practice):"],
+    ["Modelle zum Vergleich auswählen", "Select Models to Compare"],
+    ["Klick auf Modellfamilie oder einzelne LLMs (maximal 3 LLMs gleichzeitig)", "Click a model family or individual LLMs (max 3 LLMs at once)"],
+    ["Auswahl leeren", "Clear Selection"],
+    ["1. Gesamt-Kompetenz (8 Standard-Benchmarks + 11 Praxis-Tests)", "1. Overall Capability (8 Standard Benchmarks + 11 Practice Tests)"],
+    ["Kombinierte Fähigkeits-Kategorien in % (Coding, Wissen, Mathe & Logik, Sprache & Langkontext, Format & Budget, Safety & Disziplin)", "Combined capability categories in % (Coding, Knowledge, Math & Logic, Language & Long Context, Format & Budget, Safety & Discipline)"],
+    ["2. Speed & KV-Sparsamkeit", "2. Speed & KV Efficiency"],
+    ["Normiert auf Flotten-Bestwert (100 % = Bestwert · nur lokal)", "Normalized to fleet best (100% = best · local only)"],
+
+    // Page 7: Conclusion
+    ["Gesamtfazit · Einzelberichte", "Overall Conclusion · Individual Reports"],
+    ["Fazit & LLM-Ergebnisberichte", "Conclusion & LLM Result Reports"],
+    ["Top-Empfehlungen nach Einsatzkategorie", "Top Recommendations by Use Case"],
+    ["Direkte Ableitung aus Standard-Benchmarks, Praxis-Suite, Speed & Credits", "Derived directly from standard benchmarks, practice suite, speed & credits"],
+    ["Stärkstes Cloud-LLM", "Strongest Cloud LLM"],
+    ["94.2% Ø · 27/27 Praxis", "94.2% Avg · 27/27 Practice"],
+    ["Bestes Preis-/Leistungsverhältnis (Cloud)", "Best Price/Performance (Cloud)"],
+    ["91.4% Ø · 6.6 Credits", "91.4% Avg · 6.6 Credits"],
+    ["Stärkstes lokales Heavyweight (128 GB)", "Strongest Local Heavyweight (128 GB)"],
+    ["93.3% Ø · 27/27 Praxis", "93.3% Avg · 27/27 Practice"],
+    ["Bester lokaler Allrounder (32 GB Sweetspot)", "Best Local All-Rounder (32 GB Sweet Spot)"],
+    ["90.7% Ø · 111.3 tok/s @ 128k", "90.7% Avg · 111.3 tok/s @ 128k"],
+    ["Höchste lokale Intelligenz (≤ 32k Kontext)", "Highest Local Intelligence (≤ 32k Context)"],
+    ["94.3% Ø · 26/27 Praxis", "94.3% Avg · 26/27 Practice"],
+    ["Bestes LLM unter 16 GB RAM", "Best LLM under 16 GB RAM"],
+    ["91.1% Ø · 8.4–15.8 GB", "91.1% Avg · 8.4–15.8 GB"],
+    ["Praxis-Überraschung (No-Think)", "Practice Surprise (No-Think)"],
+    ["27/27 Praxis · 90.8% Ø", "27/27 Practice · 90.8% Avg"],
+    ["Bester Batch- & KV-Scaler (64 GB+)", "Best Batch & KV Scaler (64 GB+)"],
+  ];
+
+  const STATIC_HTML_PAIRS = [
+    [
+      "Systematischer Realitätsabgleich für lokale Open-Weights-Modelle unter <strong>oMLX</strong> gegen aktuelle Cloud-Frontier-Modelle. Statt isolierter Hersteller-Scores misst diese Suite das reale Verhalten bei Langkontext bis <code>128k</code>, Continuous Batching, Thinking-Overhead und automatisierten Engineering-Tasks.",
+      "Systematic reality check for local open-weights models under <strong>oMLX</strong> against current cloud frontier models. Instead of isolated vendor scores, this suite measures real-world behavior across long context up to <code>128k</code>, continuous batching, thinking overhead, and automated engineering tasks."
+    ],
+    [
+      "Wo erreichen lokale 4-Bit-MoEs auf Apple Silicon Parität zu Cloud-Modellen – und ab welcher Aufgabenkomplexität führt die Cloud weiterhin?",
+      "Where do local 4-bit MoEs on Apple Silicon reach parity with cloud models — and at what task complexity does the cloud still lead?"
+    ],
+    [
+      "Wie viel Genauigkeit bringt explizites Reasoning (<code>think</code>) gegenüber <code>no-think</code> oder <code>effort=low</code> – und wie hoch ist der Preis bei Latenz und Token-Cutoffs?",
+      "How much accuracy does explicit reasoning (<code>think</code>) add over <code>no-think</code> or <code>effort=low</code> — and what is the cost in latency and token cutoffs?"
+    ],
+    [
+      "Welche Modelle bleiben bis <code>128k</code> Kontext und <code>8x</code> Continuous Batching innerhalb des 112-GB-GPU-Budgets stabil, ohne beim Decode einzubrechen?",
+      "Which models stay stable up to <code>128k</code> context and <code>8x</code> continuous batching within the 112 GB GPU budget without collapsing on decode?"
+    ],
+    [
+      "Automatisierte <code>oMLX</code>-Sweeps über das Profil <code>code_mixed</code>.",
+      "Automated <code>oMLX</code> sweeps using the <code>code_mixed</code> profile."
+    ],
+    [
+      "Standardisierte Stichproben aus <code>benchmarks/data/*.jsonl</code>.",
+      "Standardized samples from <code>benchmarks/data/*.jsonl</code>."
+    ],
+    [
+      "Alle lokal auf dem Mac Studio (<code>oMLX</code>) angetretenen Open-Weights-Modelle sowie die Cloud-Referenzen (<code>Kiro</code>) – mit Architektur-Steckbrief, Einordnung und der jeweiligen <strong>Erwartung vor dem Testlauf</strong> (ohne Vorwegnahme von Messwerten).",
+      "All open-weights models tested locally on Mac Studio (<code>oMLX</code>) alongside the cloud references (<code>Kiro</code>) — with architecture specs, classification, and the respective <strong>pre-test expectation</strong> (without anticipating measurements)."
+    ],
+    [
+      "Single-Request-Skalierung über sieben Kontextstufen (<code>1k</code> bis <code>128k</code>, Profil <code>code_mixed</code>) sowie Continuous-Batching-Durchsatz bei <code>1x</code>, <code>2x</code>, <code>4x</code> und <code>8x</code> parallelen Streams. Klicke auf Modelle in der Chip-Leiste, um gezielt einzelne Verläufe hervorzuheben.",
+      "Single-request scaling across seven context lengths (<code>1k</code> to <code>128k</code>, profile <code>code_mixed</code>) as well as continuous batching throughput at <code>1x</code>, <code>2x</code>, <code>4x</code>, and <code>8x</code> parallel streams. Click models in the chip bar to highlight individual curves."
+    ],
+    [
+      "Qualitäts- und Laufzeitvergleich über alle <strong>8 Standard-Benchmarks</strong> (<code>MMLU-Pro</code>, <code>ARC-Challenge</code>, <code>Winogrande</code>, <code>GSM8K</code>, <code>HumanEval</code>, <code>MBPP</code>, <code>LiveCodeBench</code>, <code>SafetyBench</code>). Nutze die Filter für <strong>Cloud-LLMs</strong> und <strong>Thinking / No-Thinking</strong>.",
+      "Quality and runtime comparison across all <strong>8 standard benchmarks</strong> (<code>MMLU-Pro</code>, <code>ARC-Challenge</code>, <code>Winogrande</code>, <code>GSM8K</code>, <code>HumanEval</code>, <code>MBPP</code>, <code>LiveCodeBench</code>, <code>SafetyBench</code>). Use the filters for <strong>Cloud LLMs</strong> and <strong>Thinking / No-Thinking</strong>."
+    ],
+    [
+      "Sweetspot oben links: hohe Accuracy bei kurzer Laufzeit (Hover für Details) · <strong>●</strong> Lokal Think · <strong>○</strong> Lokal No-Think · <strong>◆</strong> Cloud",
+      "Sweet spot top-left: high accuracy with short runtime (hover for details) · <strong>●</strong> Local Think · <strong>○</strong> Local No-Think · <strong>◆</strong> Cloud"
+    ],
+    [
+      "Praxis-Test-Suite (<code>TC-01</code>–<code>TC-03</code>, <code>TC-07</code>–<code>TC-14</code>)",
+      "Practice Test Suite (<code>TC-01</code>–<code>TC-03</code>, <code>TC-07</code>–<code>TC-14</code>)"
+    ],
+    [
+      "Deterministische End-to-End-Prüfung realer Coding-, Schema-, Refactoring-, Langzeit-Chat-, Halluzinations- und Token-Budget-Aufgaben. Nutze die Filter für <strong>Cloud-LLMs</strong>, <strong>Thinking / No-Thinking</strong> und <strong>Modellfamilien</strong>.",
+      "Deterministic end-to-end verification of real coding, schema, refactoring, long-context chat, hallucination, and token-budget tasks. Use the filters for <strong>Cloud LLMs</strong>, <strong>Thinking / No-Thinking</strong>, and <strong>Model Families</strong>."
+    ],
+    [
+      "Sweetspot oben links: hohe Punktzahl bei kurzer Gesamtdauer (Hover für Details) · <strong>●</strong> Lokal Think · <strong>○</strong> Lokal No-Think · <strong>◆</strong> Cloud",
+      "Sweet spot top-left: high score with short total duration (hover for details) · <strong>●</strong> Local Think · <strong>○</strong> Local No-Think · <strong>◆</strong> Cloud"
+    ],
+    [
+      "Wähle ein oder mehrere Modelle aus dem Kandidatenfeld, um ihre Stärkenprofile über <strong>6 kombinierte Kompetenz-Kategorien</strong> (aus allen 8 Standard-Benchmarks &amp; 11 Praxis-Tests) sowie <strong>Speed &amp; KV-Sparsamkeit</strong> direkt gegen den <strong>Flottendurchschnitt</strong> (gestrichelte Linie) zu vergleichen.",
+      "Select up to three models from the roster to compare their capability profiles across <strong>6 combined competency categories</strong> (from all 8 standard benchmarks &amp; 11 practice tests) as well as <strong>Speed &amp; KV Efficiency</strong> directly against the <strong>Fleet Average</strong> (dashed line)."
+    ],
+    [
+      "Einordnung der gemessenen Ergebnisse gegen die Vorab-Erwartungen: Verhältnis aus Leistung, Speed bzw. Cloud-Credits, Hardware-Anforderung (Unified Memory) sowie konkrete Einsatzempfehlungen für alle 28 Modelle.",
+      "Assessment of measured results against pre-test expectations: ratio of performance, speed or cloud credits, hardware requirements (Unified Memory), and concrete use-case recommendations for all 28 models."
+    ],
+    [
+      "Führt als verlässlichster Cloud-Anker in Standard-Benchmarks und Praxis-Suite (0 Cutoffs). Ideal als Qualitäts-Eskalation für komplexe Architektur- und Concurrency-Reviews – allerdings mit ~131 Credits über 8 Benchmarks entsprechend teuer.",
+      "Leads as the most reliable cloud anchor in both standard benchmarks and the practice suite (0 cutoffs). Ideal as a quality escalation for complex architecture and concurrency reviews — though pricey at ~131 credits across 8 benchmarks."
+    ],
+    [
+      "Erreicht 94.5% in LiveCodeBench und 25/27 in der Praxis-Suite bei nur 6.6 Credits gesamt (~20× günstiger als Opus, ~67× günstiger als GPT-5.6 Terra). Unschlagbar für hochfrequente Agenten-Subtasks und CI-Checks.",
+      "Achieves 94.5% on LiveCodeBench and 25/27 on the practice suite at just 6.6 credits total (~20× cheaper than Opus, ~67× cheaper than GPT-5.6 Terra). Unbeatable for high-frequency agent subtasks and CI checks."
+    ],
+    [
+      "Mit <code>effort=low</code> 100% in der Praxis-Suite und mit 45.6s TTFT / 67.5 tok/s das schnellste 128k-Heavyweight (~73–79 GB RAM). Schlägt mehrere Cloud-Modelle und ersetzt auf 128-GB-Macs einen Cloud-Allrounder für große Codebases.",
+      "With <code>effort=low</code>, 100% on the practice suite and the fastest 128k heavyweight at 45.6s TTFT / 67.5 tok/s (~73–79 GB RAM). Beats several cloud models and replaces a cloud all-rounder for large codebases on 128 GB Macs."
+    ],
+    [
+      "Liefert den schnellsten 128k-Decode im gesamten Testfeld (111.3 tok/s) und 374 tok/s im 8x-Batch bei nur 21.6–26.0 GB RAM. Wer noch höhere Praxis-Treffer sucht (25/27), greift zum Architektur-Zwilling <code>Ornith 1.5 35B-A3B</code>.",
+      "Delivers the fastest 128k decode in the entire test field (111.3 tok/s) and 374 tok/s in 8x batch on only 21.6–26.0 GB RAM. Those seeking even higher practice scores (25/27) can pick its architectural twin <code>Ornith 1.5 35B-A3B</code>."
+    ],
+    [
+      "Beide liefern über 90% Ø, 24–25/27 in der Praxis-Suite und über 100 tok/s selbst bei 128k Kontext auf nur ~20–26 GB RAM. <code>Qwen 3.6</code> führt beim Durchsatz, <code>Ornith 1.5</code> beim KV-Budget und Agenten-Coding.",
+      "Both deliver over 90% avg, 24–25/27 on the practice suite, and over 100 tok/s even at 128k context on only ~20–26 GB RAM. <code>Qwen 3.6</code> leads in throughput; <code>Ornith 1.5</code> leads in KV budget and agentic coding."
+    ],
+    [
+      "Höchster Benchmark-Durchschnitt aller 28 Modelle (95.0% LiveCodeBench) auf ~21 GB Basis-RAM – bricht aber ab 64k stark ein (15.1 tok/s @ 128k). Für Langkontext oder Batching ist das MoE <code>Gemma 4 26B-A4B</code> (92.9% Ø) die bessere Wahl.",
+      "Highest benchmark average across all 28 models (95.0% LiveCodeBench) on ~21 GB base RAM — but drops sharply from 64k onward (15.1 tok/s @ 128k). For long context or batching, the MoE <code>Gemma 4 26B-A4B</code> (92.9% avg) is the better choice."
+    ],
+    [
+      "<code>Gemma 4 12B</code> erreicht beeindruckende 91.1% Ø und 24/27 in der Praxis-Suite bei 8.4 GB Basis-RAM (15.8 GB @ 128k). Wer bei 16 GB System-RAM noch mehr Spielraum und schnelle 1k-Antworten braucht, wählt <code>GPT-OSS 20B</code> (11.3–14.6 GB).",
+      "<code>Gemma 4 12B</code> achieves an impressive 91.1% avg and 24/27 on the practice suite at 8.4 GB base RAM (15.8 GB @ 128k). If you need more headroom on 16 GB system RAM and fast 1k responses, choose <code>GPT-OSS 20B</code> (11.3–14.6 GB)."
+    ],
+    [
+      "Schafft im No-Think-Modus volle 27/27 (100%) in der Praxis-Suite bei nur 18.2–23.7 GB RAM und 89.5 tok/s @ 128k. Vermeidet damit den eigenen Loop-Thinking-Overhead und übertrifft deutlich größere Modelle.",
+      "Achieves a full 27/27 (100%) on the practice suite in No-Think mode using just 18.2–23.7 GB RAM and 89.5 tok/s @ 128k — avoiding its own loop-thinking overhead and outperforming much larger models."
+    ],
+    [
+      "Höchster Continuous-Batching-Speedup im Feld (3.81× auf 230.6 tok/s @ 8x) bei minimalem KV-Zuwachs (+3.89 GB auf 49.4 GB @ 128k) und 89.5% Best-of Ø. Stark für parallele Langkontext-Pipelines auf 64–96 GB Macs.",
+      "Highest continuous batching speedup in the field (3.81× to 230.6 tok/s @ 8x) with minimal KV growth (+3.89 GB to 49.4 GB @ 128k) and 89.5% best-of avg. Strong for parallel long-context pipelines on 64–96 GB Macs."
+    ]
+  ];
+
+  const DYNAMIC_CONTAINER_IDS = new Set([
+    "testcaseList", "candidateGrid", "speedFamilyTable", "batchMatrix", "speedTableBody",
+    "resFamilyTable", "intelBars", "intelTableBody", "praxisFamilyTable", "praxisBars",
+    "praxisTableBody", "cmpFamilyTable", "radarBenchLegend", "radarBenchTable",
+    "radarSpeedLegend", "radarSpeedTable", "concFamilyTable", "conclusionList"
+  ]);
+
+  function isInsideDynamic(node) {
+    let el = node.nodeType === 1 ? node : node.parentElement;
+    while (el) {
+      if (el.id && DYNAMIC_CONTAINER_IDS.has(el.id)) return true;
+      el = el.parentElement;
+    }
+    return false;
+  }
+
+  function applyStaticI18n() {
+    document.documentElement.lang = lang;
+    document.getElementById("langLabel").textContent = lang.toUpperCase();
+
+    const textMap = new Map(STATIC_TEXT_PAIRS.map(([de, en]) => (lang === "en" ? [de, en] : [en, de])));
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (!node.nodeValue || !node.nodeValue.trim() || isInsideDynamic(node)) continue;
+      const trimmed = node.nodeValue.replace(/\s+/g, " ").trim();
+      const repl = textMap.get(trimmed);
+      if (repl) {
+        const lead = node.nodeValue.match(/^\s*/)[0];
+        const trail = node.nodeValue.match(/\s*$/)[0];
+        node.nodeValue = `${lead}${repl}${trail}`;
+      }
+    }
+
+    const htmlMap = new Map(STATIC_HTML_PAIRS.map(([de, en]) => (lang === "en" ? [de, en] : [en, de])));
+    document.querySelectorAll("p, h2").forEach((el) => {
+      if (isInsideDynamic(el)) return;
+      const norm = el.innerHTML.replace(/\s+/g, " ").trim();
+      const repl = htmlMap.get(norm);
+      if (repl) el.innerHTML = repl;
+    });
+  }
+
+  function applyLanguage(nextLang) {
+    lang = nextLang === "en" ? "en" : "de";
+    localStorage.setItem("llm_research_lang", lang);
+    applyTheme(root.getAttribute("data-theme") || "light");
+    applyStaticI18n();
+    renderTestcases();
+    renderCandidates();
+    renderSpeedChips();
+    renderSweepChart();
+    renderBatchMatrix();
+    renderSpeedTable();
+    renderResFamilyFilter();
+    renderIntelTabs();
+    renderIntelSection();
+    renderIntelTable();
+    renderPraxisFamilyFilter();
+    renderPraxisCaseTabs();
+    renderPraxisSection();
+    renderCmpFamilyFilter();
+    renderComparePage();
+    renderConcFamilyFilter();
+    renderConclusions();
+  }
+
+  document.getElementById("langToggle").addEventListener("click", () => {
+    applyLanguage(lang === "de" ? "en" : "de");
+  });
+
+  if (lang === "en") {
+    applyLanguage("en");
+  } else {
+    renderConcFamilyFilter();
+    renderConclusions();
+  }
+})();
+</script>
+</body>
+</html>
