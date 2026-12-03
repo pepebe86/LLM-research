@@ -38,13 +38,13 @@ def export_repo() -> Path:
             dst.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(src, dst)
 
-    # docs/ without docs/archive/
+    # docs/ without docs/archive/ and LINKEDIN_SERIE.md
     docs_src = ROOT / "docs"
     if docs_src.is_dir():
         shutil.copytree(
             docs_src,
             OUT / "docs",
-            ignore=shutil.ignore_patterns("archive", ".DS_Store"),
+            ignore=shutil.ignore_patterns("archive", "LINKEDIN_SERIE.md", ".DS_Store"),
         )
 
     for rel in INCLUDE_DIRS:
@@ -53,7 +53,7 @@ def export_repo() -> Path:
             shutil.copytree(
                 src,
                 OUT / rel,
-                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store"),
+                ignore=shutil.ignore_patterns("__pycache__", "*.pyc", ".DS_Store", "generate_linkedin_*.py"),
             )
 
     return OUT

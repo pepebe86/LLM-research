@@ -7,6 +7,8 @@ dist/
 
 # Interne Arbeitsdokumente & Archiv
 docs/archive/
+docs/LINKEDIN_SERIE.md
+tools/generate_linkedin_*.py
 README_GITHUB.md
 HARDWARE_ENTSCHEIDUNG_UND_INFRASTRUKTUR.md
 KEY_FINDINGS_LLM_EVALUATION.md
