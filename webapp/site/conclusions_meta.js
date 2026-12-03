@@ -194,5 +194,19 @@ window.CONCLUSIONS_META = {
     claimNote: "Schnellstes Modell im 8x-Batch (592.4 tok/s) bei winzigen 5.3–10.0 GB RAM; 73.1% Ø und 18/27 (66.7%) in der Praxis-Suite markieren realistisch die Edge-Untergrenze.",
     efficiency: "Ideal als ultra-leichter Edge-Worker, für anspruchsvolles Coding jedoch zu klein.",
     useCases: ["Edge-Geräte & 8–16 GB RAM", "Einfaches Routing, Klassifikation & JSON-Extraktion"]
+  },
+  "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-oQ4e-mtp": {
+    claimStatus: "Erfüllt",
+    claimBadge: "badge-local",
+    claimNote: "Bestätigt den High-Speed-Mamba-MoE-Claim: 254.0 tok/s @ 128k bei nur +1.8 GB KV-Zuwachs (22.5 → 24.3 GB), 371.7 tok/s im 8x-Batch und 87.7% Ø im Think-Modus (vs. 70.9% No-Think). Praxis-Suite: 7/11 (Think) bzw. 5/11 (No-Think).",
+    efficiency: "Herausragender Durchsatz bis 128k auf 32-GB-Macs, verliert aber in der Praxis-Suite und durch 60 Cutoffs @ 32k in LiveCodeBench (Think) gegenüber Qwen 3.6 35B-A3B.",
+    useCases: ["Sehr schnelle Langkontext-Generierung bis 128k auf 32-GB-Macs", "Batching-Worker und Standard-Coding im Think-Modus"]
+  },
+  "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx": {
+    claimStatus: "Teilweise erfüllt",
+    claimBadge: "badge-warn",
+    claimNote: "Stark bei GSM8K (96.0%), ARC-C (90.5%), HumanEval (84.1%) und 8x-Batch-Scaling (6.31× auf 224.1 tok/s), fällt aber bei 128k (13.3 tok/s, 208.8s TTFT), MMLU-Pro (47.0%) und in der Praxis-Suite (4/11) deutlich ab.",
+    efficiency: "Kompakter 15.3-GB-Footprint für kurze Prompts, bei Langkontext und Agenten-Praxis jedoch modernen 26B–35B-MoEs unterlegen.",
+    useCases: ["Kurzkontext-Code- und Mathe-Aufgaben ohne Thinking-Overhead", "Batch-Verarbeitung mit kompaktem Basis-RAM"]
   }
 };

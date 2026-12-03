@@ -1068,6 +1068,7 @@
     "Groot-19B-A3B-261023-oQ4e-fp16-mtp": "#854D0E",
     // Nemotron -> Grün
     "NVIDIA-Nemotron-3.5-Bolt-74B-A9B-MLX-4bit": "#16A34A",
+    "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-oQ4e-mtp": "#22C55E",
     // GPT-LLMs -> Rot (Luna = OSS 20B, Terra = OSS 120B)
     "gpt-oss-20b-MXFP4-Q8": "#F87171",
     "gpt-oss-120b-MXFP4-Q8": "#DC2626",
@@ -1077,6 +1078,7 @@
     "Inkling-2-Mini-oQ4e-mtp": "#A855F7",
     "Muse-Glimmer-30B-oQ4e": "#EC4899",
     "Mistral-Small-3.2-24B-Instruct-2506-MLX-4bit": "#06B6D4",
+    "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx": "#0284C7",
     "Llama-3.3-70B-Instruct-4bit": "#14B8A6",
     "claude-opus-5.5 (Kiro)": "#7C3AED",
     "claude-sonnet-5.5 (Kiro)": "#8B5CF6",
@@ -1323,7 +1325,7 @@
     if (/nemotron/i.test(name)) return "NVIDIA";
     if (/inkling/i.test(name)) return "Thinking Machines Lab";
     if (/llama|muse/i.test(name)) return "Meta";
-    if (/mistral/i.test(name)) return "MistralAI";
+    if (/mistral|devstral/i.test(name)) return "MistralAI";
     return "Sonstige";
   }
 
@@ -1757,7 +1759,7 @@
     if (/nemotron/i.test(baseName)) return "NVIDIA";
     if (/inkling/i.test(baseName)) return "Thinking Machines Lab";
     if (/llama|muse/i.test(baseName)) return "Meta";
-    if (/mistral/i.test(baseName)) return "MistralAI";
+    if (/mistral|devstral/i.test(baseName)) return "MistralAI";
     if (/deepseek/i.test(baseName)) return "DeepSeek";
     if (/glm/i.test(baseName)) return "Z.ai";
     if (/minimax/i.test(baseName)) return "MiniMax";
@@ -1769,6 +1771,7 @@
     "Qwen3-Coder-Next-MLX-4bit",
     "Llama-3.3-70B-Instruct-4bit",
     "Mistral-Small-3.2-24B-Instruct-2506-MLX-4bit",
+    "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx",
   ]);
 
   // Alle eindeutigen Basis-Modelle aus INTEL sammeln (unter Berücksichtigung von EXCLUDED_MODELS)

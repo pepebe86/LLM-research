@@ -139,6 +139,16 @@ window.I18N_DATA = {
       category: "Cloud Reference (Moonshot AI)",
       intro: "Moonshot AI's Kimi K3 with high reasoning effort via Kiro CLI.",
       expectation: "Tests Moonshot's high-effort reasoning claim: expected is maximum depth on complex logic and math – while tracking latency and credit consumption."
+    },
+    "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-oQ4e-mtp": {
+      category: "Mamba-MoE Hybrid + MTP",
+      intro: "NVIDIA's 30B-A3B hybrid model (52 Mamba-Attention-MoE layers) with Multi-Token Prediction (MTP) in oQ4e quantization.",
+      expectation: "Tests NVIDIA's speed and KV-cache claim in the 30B tier: expected are flat RAM usage up to 128k, 250+ tok/s decode with MTP, and a strong quality boost in thinking mode."
+    },
+    "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx": {
+      category: "24B Dense Coder (Mistral)",
+      intro: "Mistral AI's compact 24B coding specialist (mistral3 dense) in mixed 4/6-bit MLX quantization without thinking mode.",
+      expectation: "Tests Mistral's pure non-thinking approach for code and math: expected are solid short-context answers and high batch scaling on a compact 15 GB footprint."
     }
   },
   conclusions_en: {
@@ -309,6 +319,18 @@ window.I18N_DATA = {
       claimNote: "Fastest model in 8x batching (592.4 tok/s) on tiny 5.3–10.0 GB RAM; 73.1% avg and 18/27 (66.7%) praxis realistically mark the edge lower bound.",
       efficiency: "Ideal as an ultra-light edge worker, though too small for demanding coding.",
       useCases: ["Edge devices & 8–16 GB RAM", "Simple routing, classification & JSON extraction"]
+    },
+    "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-oQ4e-mtp": {
+      claimStatus: "Fulfilled",
+      claimNote: "Validates the high-speed Mamba-MoE claim: 254.0 tok/s @ 128k with only +1.8 GB KV growth (22.5 → 24.3 GB), 371.7 tok/s in 8x batch, and 87.7% avg in think mode (vs 70.9% no-think). Praxis suite: 7/11 (think) / 5/11 (no-think).",
+      efficiency: "Outstanding throughput up to 128k on 32 GB Macs, though trailing Qwen 3.6 35B-A3B on the practical suite and hitting 60 cutoffs @ 32k on LiveCodeBench (think).",
+      useCases: ["Very fast long-context generation up to 128k on 32 GB Macs", "Batching worker and standard coding in think mode"]
+    },
+    "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx": {
+      claimStatus: "Partially Fulfilled",
+      claimNote: "Strong on GSM8K (96.0%), ARC-C (90.5%), HumanEval (84.1%), and 8x batch scaling (6.31x to 224.1 tok/s), but drops sharply at 128k (13.3 tok/s, 208.8s TTFT), MMLU-Pro (47.0%), and on the practical suite (4/11).",
+      efficiency: "Compact 15.3 GB footprint for short prompts, but outperformed at long context and agentic workflows by modern 26B–35B MoEs.",
+      useCases: ["Short-context code and math tasks without thinking overhead", "Batch processing under tight base RAM"]
     }
   }
 };

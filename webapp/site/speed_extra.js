@@ -104,5 +104,17 @@ window.SPEED_EXTRA = {
   "Qwen3.8-9B-Distill-uncensored-heretic-oQ4e-mtp": {
     "pp1": 2807.3,
     "pp8": 2610.2
+  },
+  "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-oQ4e-mtp": {
+    "pp1": 1311.2,
+    "pp2": 3072.2,
+    "pp4": 2990.7,
+    "pp8": 3085.7
+  },
+  "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx": {
+    "pp1": 1237.2,
+    "pp2": 1172.9,
+    "pp4": 1191.2,
+    "pp8": 1152.8
   }
 };

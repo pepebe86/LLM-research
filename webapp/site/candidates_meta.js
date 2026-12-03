@@ -172,5 +172,17 @@ window.CANDIDATES_META = {
     category: "Cloud-Referenz (Moonshot AI)",
     intro: "Moonshot AIs Kimi K3 mit hohem Reasoning-Effort über Kiro-CLI.",
     expectation: "Prüft Moonshots Reasoning-Claim im High-Effort-Modus: Erwartet wird maximale Tiefe bei komplexen Logik- und Mathe-Aufgaben – bei Beobachtung des Latenz- und Credit-Verbrauchs."
+  },
+  "NVIDIA-Nemotron-3.5-Lightning-30B-A3B-oQ4e-mtp": {
+    displayName: "Nemotron 3.5 Lightning 30B-A3B",
+    category: "Mamba-MoE Hybrid + MTP",
+    intro: "NVIDIAs 30B-A3B Hybrid-Modell (52 Layer Mamba-Attention-MoE) mit Multi-Token Prediction (MTP) im oQ4e-Format.",
+    expectation: "Prüft NVIDIAs Geschwindigkeits- und KV-Cache-Claim im 30B-Segment: Erwartet werden konstanter RAM-Bedarf bis 128k, über 250 tok/s Decode dank MTP und ein deutlicher Qualitätssprung im Think-Modus."
+  },
+  "Devstral-Small-2-24B-Instruct-2512-mixed46-mlx": {
+    displayName: "Devstral Small 2 (24B)",
+    category: "24B Dense Coder (Mistral)",
+    intro: "Mistral AIs kompakter 24B-Coding-Spezialist (mistral3 Dense) in gemischter 4/6-bit MLX-Quantisierung ohne Thinking-Modus.",
+    expectation: "Prüft Mistrals reinen Non-Thinking-Ansatz für Code und Mathe: Erwartet werden solide Kurzkontext-Antworten und hohes Batch-Scaling bei kleinem 15-GB-Footprint."
   }
 };
